@@ -1,0 +1,2912 @@
+<!DOCTYPE html>
+<html lang="lo">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>ທຣີໂອ ບິວຕີ້ & ຣີແລັກ | ລະບົບເຊັກອິນພະນັກງານ</title>
+
+  <!-- Google Fonts: Noto Sans Lao & Playfair Display -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Lao:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Icons (Lucide) -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+
+  <!-- QR Code Generator (qrcodejs) -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+
+  <!-- QR Code Scanner (html5-qrcode) -->
+  <script src="https://unpkg.com/html5-qrcode@2.3.8/html5-qrcode.min.js"></script>
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            gold: {
+              DEFAULT: '#C5A059',
+              light: '#E5C98B',
+              bright: '#D4AF37',
+              dark: '#9E7B38',
+              pale: '#FBF7EE',
+            },
+            charcoal: '#2C2C2C',
+          },
+          fontFamily: {
+            lao: ['"Noto Sans Lao"', 'sans-serif'],
+            serif: ['"Playfair Display"', 'serif'],
+          },
+        },
+      },
+    };
+  </script>
+
+  <style>
+    /* Luxury White Marble Background */
+    body {
+      font-family: 'Noto Sans Lao', sans-serif;
+      color: #2C2C2C;
+      background-color: #F7F7F5;
+      background-image:
+        radial-gradient(ellipse at 15% 20%, rgba(212, 175, 55, 0.08) 0%, transparent 50%),
+        radial-gradient(ellipse at 85% 75%, rgba(197, 160, 89, 0.07) 0%, transparent 50%),
+        linear-gradient(125deg, rgba(255, 255, 255, 0.92) 0%, rgba(235, 235, 232, 0.65) 35%, rgba(255, 255, 255, 0.9) 55%, rgba(226, 226, 223, 0.55) 75%, rgba(250, 249, 246, 0.95) 100%);
+      background-attachment: fixed;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    /* Frosted Luxury Card */
+    .marble-card {
+      background: rgba(255, 255, 255, 0.88);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border: 1px solid rgba(197, 160, 89, 0.25);
+      box-shadow: 0 8px 24px -6px rgba(44, 44, 44, 0.06), 0 2px 6px rgba(197, 160, 89, 0.08);
+    }
+
+    /* Gold Gradient Button */
+    .btn-gold {
+      background: linear-gradient(135deg, #D4AF37 0%, #C5A059 55%, #B08B43 100%);
+      color: #FFFFFF;
+      box-shadow: 0 4px 14px rgba(197, 160, 89, 0.35);
+      transition: all 0.2s ease;
+    }
+    .btn-gold:active {
+      transform: scale(0.98);
+    }
+    .btn-gold:disabled {
+      opacity: 0.55;
+      cursor: not-allowed;
+    }
+
+    /* Subtle scrollbar */
+    ::-webkit-scrollbar {
+      width: 5px;
+      height: 5px;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: rgba(197, 160, 89, 0.4);
+      border-radius: 999px;
+    }
+
+    /* Print styles for Payslip & QR */
+    @media print {
+      body * {
+        visibility: hidden;
+      }
+      #print-area, #print-area * {
+        visibility: visible;
+      }
+      #print-area {
+        position: fixed;
+        left: 0;
+        top: 0;
+        width: 100%;
+        background: white !important;
+        padding: 20px;
+      }
+      .no-print {
+        display: none !important;
+      }
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+  </style>
+</head>
+<body class="min-h-screen selection:bg-gold/20 sm:py-4 sm:px-2">
+
+  <!-- ==================== MOBILE-SIZED 1-PAGE APP SHELL ==================== -->
+  <div class="w-full max-w-[420px] mx-auto min-h-screen sm:min-h-[calc(100vh-2rem)] bg-[#FAF9F6]/90 sm:rounded-[28px] sm:border sm:border-gold/35 sm:shadow-[0_20px_50px_-15px_rgba(44,44,44,0.18)] overflow-x-clip flex flex-col">
+
+    <!-- ==================== COMPACT STICKY HEADER & QUICK JUMP ==================== -->
+    <header class="sticky top-0 z-30 bg-white/95 backdrop-blur-md border-b border-gold/25 shadow-sm">
+      <div class="px-3.5 pt-2.5 pb-2 space-y-2">
+        <!-- Brand & Live Sync Row -->
+        <div class="flex items-center justify-between gap-2">
+          <div class="flex items-center gap-2.5 min-w-0">
+            <div class="w-9 h-9 rounded-full border-2 border-gold bg-gradient-to-br from-white via-gold-pale to-gold/20 flex flex-col items-center justify-center shadow-sm shrink-0">
+              <span class="font-serif font-bold text-[10px] tracking-wider text-gold-dark leading-none">TRIO</span>
+              <span class="text-[6px] uppercase tracking-wider text-gold font-semibold">Beauty</span>
+            </div>
+            <div class="min-w-0">
+              <h1 class="font-bold text-sm text-charcoal leading-tight truncate">ທຣີໂອ ບິວຕີ້ &amp; ຣີແລັກ</h1>
+              <p class="text-[10px] text-neutral-500 truncate">ບ້ານວັງວຽງ • ເຊັກອິນພະນັກງານ</p>
+            </div>
+          </div>
+          <div id="sync-status" class="flex items-center gap-1 px-2 py-0.5 rounded-full bg-gold-pale border border-gold/30 text-[10px] text-gold-dark font-medium shrink-0">
+            <span class="w-1.5 h-1.5 rounded-full bg-amber-400 animate-pulse" id="sync-dot"></span>
+            <span id="sync-text">ເຊື່ອມຕໍ່</span>
+          </div>
+        </div>
+
+        <!-- Single-Page Quick-Jump Pills -->
+        <div class="grid grid-cols-4 gap-1 bg-neutral-100/90 p-1 rounded-xl">
+          <button type="button" id="jump-checkin" onclick="jumpToSection('checkin')"
+            class="py-1.5 rounded-lg text-[11px] font-bold bg-white text-gold-dark shadow-sm flex items-center justify-center gap-1 transition">
+            <i data-lucide="scan-face" class="w-3.5 h-3.5"></i>
+            <span>ເຊັກອິນ</span>
+          </button>
+          <button type="button" id="jump-history" onclick="jumpToSection('history')"
+            class="py-1.5 rounded-lg text-[11px] font-medium text-neutral-500 flex items-center justify-center gap-1 transition">
+            <i data-lucide="clipboard-list" class="w-3.5 h-3.5"></i>
+            <span>ປະຫວັດ</span>
+          </button>
+          <button type="button" id="jump-leave" onclick="jumpToSection('leave')"
+            class="py-1.5 rounded-lg text-[11px] font-medium text-neutral-500 flex items-center justify-center gap-1 transition">
+            <i data-lucide="calendar-off" class="w-3.5 h-3.5"></i>
+            <span>ລາພັກ</span>
+          </button>
+          <button type="button" id="jump-admin" onclick="jumpToSection('admin')"
+            class="py-1.5 rounded-lg text-[11px] font-medium text-neutral-500 flex items-center justify-center gap-1 transition">
+            <i data-lucide="crown" class="w-3.5 h-3.5"></i>
+            <span>ແອັດມິນ</span>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <!-- ==================== SINGLE-PAGE CONTENT ==================== -->
+    <main class="px-3 py-3 space-y-3 flex-1 pb-8">
+
+      <!-- ======================================================= -->
+      <!-- SECTION 1: CHECK-IN / CHECK-OUT (ເຊັກອິນ)                -->
+      <!-- ======================================================= -->
+      <section id="sec-checkin" class="scroll-mt-28 space-y-2.5">
+        <!-- Compact Live Clock Strip -->
+        <div class="marble-card rounded-2xl px-3.5 py-2.5 flex items-center justify-between gap-2 relative overflow-hidden">
+          <div class="absolute top-0 left-0 w-full h-0.5 bg-gradient-to-r from-transparent via-gold to-transparent opacity-70"></div>
+          <div class="min-w-0">
+            <p id="live-date" class="text-[11px] text-neutral-500 font-medium truncate">ກຳລັງໂຫຼດວັນທີ...</p>
+            <p class="text-[10px] text-gold-dark font-serif font-semibold tracking-wider uppercase">Trio Beauty &amp; Relax</p>
+          </div>
+          <div id="live-clock" class="font-serif text-2xl font-bold tracking-wider text-charcoal shrink-0">
+            00:00:00
+          </div>
+        </div>
+
+        <!-- Compact Check-in Form Card -->
+        <div class="marble-card rounded-2xl p-3 space-y-3">
+          <!-- 1. Action Toggle: Check-In vs Check-Out -->
+          <div class="grid grid-cols-2 gap-2">
+            <button type="button" id="btn-action-in" onclick="setCheckAction('IN')"
+              class="py-2.5 px-2 rounded-xl font-bold text-xs flex items-center justify-center gap-1.5 border-2 transition-all bg-emerald-600 text-white border-emerald-600 shadow-sm">
+              <i data-lucide="log-in" class="w-4 h-4"></i>
+              <span>ເຂົ້າວຽກ (In)</span>
+            </button>
+            <button type="button" id="btn-action-out" onclick="setCheckAction('OUT')"
+              class="py-2.5 px-2 rounded-xl font-bold text-xs flex items-center justify-center gap-1.5 border-2 transition-all bg-white text-neutral-600 border-neutral-200 hover:border-gold/50">
+              <i data-lucide="log-out" class="w-4 h-4"></i>
+              <span>ເລີກວຽກ (Out)</span>
+            </button>
+          </div>
+
+          <!-- 2. Staff Selector (1 compact row of 4) + QR Scan -->
+          <div>
+            <div class="flex items-center justify-between mb-1.5">
+              <label class="text-[11px] font-semibold text-neutral-500">1. ເລືອກພະນັກງານ <span class="font-normal text-[10px] text-neutral-400">(ກົດຮູບກ້ອງເພື່ອໃສ່ຮູບ)</span></label>
+              <button type="button" onclick="openQrScanner()"
+                class="text-[11px] font-semibold text-gold-dark bg-gold-pale hover:bg-gold/20 border border-gold/40 px-2 py-0.5 rounded-lg flex items-center gap-1 transition">
+                <i data-lucide="qr-code" class="w-3 h-3"></i>
+                <span>ສະແກນ QR</span>
+              </button>
+            </div>
+            <div id="checkin-staff-grid" class="grid grid-cols-4 gap-1.5">
+              <!-- Populated dynamically -->
+            </div>
+            <div id="qr-verified-badge" class="hidden mt-1.5 text-[11px] text-emerald-700 bg-emerald-50 border border-emerald-200 rounded-lg px-2.5 py-1 flex items-center gap-1.5">
+              <i data-lucide="check-circle-2" class="w-3.5 h-3.5"></i>
+              <span>ຢືນຢັນ QR Code ຮ້ານ ທຣີໂອ ແລ້ວ</span>
+            </div>
+          </div>
+
+          <!-- 3. Shift Selector -->
+          <div>
+            <label class="block text-[11px] font-semibold text-neutral-500 mb-1.5">2. ເລືອກກະເຮັດວຽກ</label>
+            <div class="grid grid-cols-2 gap-2">
+              <button type="button" id="btn-shift-1" onclick="setShift('1')"
+                class="px-2.5 py-2 rounded-xl border-2 text-left transition-all border-gold bg-gold-pale/70 flex items-center justify-between">
+                <span class="font-bold text-xs text-charcoal">ກະ 1</span>
+                <span class="text-[11px] text-neutral-500">09:00–20:00</span>
+              </button>
+              <button type="button" id="btn-shift-2" onclick="setShift('2')"
+                class="px-2.5 py-2 rounded-xl border-2 text-left transition-all border-neutral-200 bg-white flex items-center justify-between">
+                <span class="font-bold text-xs text-charcoal">ກະ 2</span>
+                <span class="text-[11px] text-neutral-500">10:00–21:00</span>
+              </button>
+            </div>
+            <div id="late-preview" class="mt-1.5 text-[11px] rounded-lg px-2.5 py-1 hidden"></div>
+          </div>
+
+          <!-- 4. Compact GPS Verification -->
+          <div class="rounded-xl border border-gold/25 bg-neutral-50/90 px-2.5 py-2 space-y-1">
+            <div class="flex items-center justify-between gap-2">
+              <div class="flex items-center gap-1 text-[11px] font-semibold text-charcoal">
+                <i data-lucide="map-pin" class="w-3.5 h-3.5 text-gold-dark"></i>
+                <span>3. ພິກັດ GPS ຮ້ານ</span>
+                <span id="gps-radius-badge" class="text-[10px] font-semibold px-1.5 py-0.5 rounded-full bg-gold-pale border border-gold/30 text-gold-dark">
+                  20 ມ.
+                </span>
+              </div>
+              <button type="button" onclick="checkGpsLocation()"
+                class="text-[10px] px-2 py-0.5 rounded-lg bg-white border border-neutral-200 hover:border-gold text-charcoal font-medium shrink-0 flex items-center gap-1">
+                <i data-lucide="refresh-cw" class="w-3 h-3"></i>
+                <span>ກວດໃໝ່</span>
+              </button>
+            </div>
+            <div id="gps-status-text" class="text-[11px] text-neutral-600 leading-snug">
+              ກຳລັງຄົ້ນຫາຕຳແໜ່ງ...
+            </div>
+          </div>
+
+          <!-- 5. Compact Selfie Camera with Watermark -->
+          <div class="rounded-xl border border-gold/25 bg-neutral-50/90 p-2.5 space-y-2">
+            <div class="flex items-center justify-between">
+              <div class="flex items-center gap-1 text-[11px] font-semibold text-charcoal">
+                <i data-lucide="camera" class="w-3.5 h-3.5 text-gold-dark"></i>
+                <span>4. ຖ່າຍຮູບເຊວຟີ (ມີລາຍນ້ຳ)</span>
+              </div>
+              <span id="photo-status-badge" class="text-[10px] px-2 py-0.5 rounded-full bg-neutral-200 text-neutral-600 font-medium">ຍັງບໍ່ມີຮູບ</span>
+            </div>
+
+            <!-- Compact Preview Row (Expands automatically when camera is active) -->
+            <div id="camera-layout" class="flex items-center gap-2.5">
+              <div id="camera-box" class="relative w-20 h-20 bg-neutral-900 rounded-xl overflow-hidden flex items-center justify-center shrink-0 border border-gold/30 transition-all">
+                <video id="camera-video" autoplay playsinline muted class="w-full h-full object-cover hidden"></video>
+                <img id="captured-preview" alt="Selfie Preview" onclick="openLightbox(this.src)" class="w-full h-full object-cover hidden cursor-pointer" />
+                <div id="camera-placeholder" class="text-center p-1 text-neutral-400">
+                  <i data-lucide="user-round" class="w-6 h-6 mx-auto opacity-60"></i>
+                  <p class="text-[9px] leading-tight mt-0.5">ຮູບເຊວຟີ</p>
+                </div>
+              </div>
+
+              <div class="flex-1 grid grid-cols-2 gap-1.5">
+                <button type="button" id="btn-start-camera" onclick="startCamera()"
+                  class="py-2 px-2 rounded-lg bg-charcoal text-white text-[11px] font-medium flex items-center justify-center gap-1">
+                  <i data-lucide="video" class="w-3.5 h-3.5"></i>
+                  <span>ເປີດກ້ອງ</span>
+                </button>
+                <button type="button" id="btn-snap-photo" onclick="captureSelfie()" disabled
+                  class="py-2 px-2 rounded-lg btn-gold text-[11px] font-semibold flex items-center justify-center gap-1">
+                  <i data-lucide="aperture" class="w-3.5 h-3.5"></i>
+                  <span>ຖ່າຍຮູບ</span>
+                </button>
+                <label class="py-1.5 px-2 rounded-lg bg-white border border-neutral-300 text-charcoal text-[11px] font-medium flex items-center justify-center gap-1 cursor-pointer hover:border-gold">
+                  <i data-lucide="upload" class="w-3 h-3"></i>
+                  <span>ອັບໂຫຼດ</span>
+                  <input type="file" accept="image/*" capture="user" onchange="handleFileUpload(event)" class="hidden" />
+                </label>
+                <button type="button" onclick="generateDemoSelfie()"
+                  class="py-1.5 px-2 rounded-lg border border-dashed border-gold/70 bg-gold-pale/40 text-[10px] text-gold-dark hover:bg-gold-pale transition font-semibold">
+                  ✨ ຮູບຕົວຢ່າງ
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Submit Button -->
+          <button type="button" id="btn-submit-checkin" onclick="submitCheckIn()"
+            class="w-full py-3 rounded-xl btn-gold font-bold text-sm flex items-center justify-center gap-2 shadow-md">
+            <i data-lucide="check-circle" class="w-4 h-4"></i>
+            <span>ບັນທຶກການເຊັກອິນ</span>
+          </button>
+        </div>
+
+        <!-- Today's Check-Ins Feed (Visible right below check-in) -->
+        <div class="marble-card rounded-2xl p-3 space-y-2.5">
+          <div class="flex items-center justify-between">
+            <h2 class="font-bold text-xs text-charcoal flex items-center gap-1.5">
+              <i data-lucide="clock" class="w-4 h-4 text-gold-dark"></i>
+              <span>ລາຍການເຊັກອິນມື້ນີ້</span>
+            </h2>
+            <span id="today-count" class="text-[11px] font-semibold px-2 py-0.5 rounded-full bg-gold-pale text-gold-dark">0 ລາຍການ</span>
+          </div>
+          <div id="today-feed" class="space-y-2">
+            <p class="text-xs text-neutral-400 text-center py-3">ຍັງບໍ່ມີການເຊັກອິນໃນມື້ນີ້</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- ======================================================= -->
+      <!-- SECTION 2: ATTENDANCE HISTORY (ປະຫວັດ)                   -->
+      <!-- ======================================================= -->
+      <section id="sec-history" class="scroll-mt-28 marble-card rounded-2xl overflow-hidden">
+        <button type="button" onclick="toggleSection('history')"
+          class="w-full px-3.5 py-3 flex items-center justify-between text-left bg-white/60 hover:bg-gold-pale/30 transition">
+          <div class="flex items-center gap-2">
+            <div class="w-8 h-8 rounded-xl bg-gold-pale border border-gold/30 flex items-center justify-center text-gold-dark">
+              <i data-lucide="history" class="w-4 h-4"></i>
+            </div>
+            <div>
+              <h2 class="font-bold text-sm text-charcoal leading-tight">ປະຫວັດການເຊັກອິນ</h2>
+              <p class="text-[10px] text-neutral-500">ຄົ້ນຫາຕາມເດືອນ / ພະນັກງານ ແລະ ສົ່ງອອກ CSV</p>
+            </div>
+          </div>
+          <i id="chevron-history" data-lucide="chevron-down" class="w-4 h-4 text-neutral-400 transition-transform"></i>
+        </button>
+
+        <div id="body-history" class="hidden px-3 pb-3 pt-1 space-y-2.5 border-t border-gold/15">
+          <div class="flex items-center justify-between gap-2 pt-1">
+            <div class="grid grid-cols-2 gap-2 flex-1">
+              <input type="month" id="history-month-filter" onchange="renderHistoryTab()"
+                class="w-full text-[11px] border border-neutral-200 rounded-xl px-2 py-1.5 bg-white focus:outline-none focus:border-gold" />
+              <select id="history-staff-filter" onchange="renderHistoryTab()"
+                class="w-full text-[11px] border border-neutral-200 rounded-xl px-2 py-1.5 bg-white focus:outline-none focus:border-gold">
+                <option value="ALL">ທັງໝົດ</option>
+              </select>
+            </div>
+            <button type="button" onclick="exportAttendanceCSV()"
+              class="text-[11px] font-semibold px-2.5 py-1.5 rounded-xl bg-emerald-600 text-white hover:bg-emerald-700 flex items-center gap-1 shrink-0 shadow-sm">
+              <i data-lucide="download" class="w-3.5 h-3.5"></i>
+              <span>CSV</span>
+            </button>
+          </div>
+          <div id="history-list" class="space-y-2 max-h-80 overflow-y-auto pr-0.5">
+            <p class="text-xs text-neutral-400 text-center py-4">ບໍ່ພົບຂໍ້ມູນປະຫວັດ</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- ======================================================= -->
+      <!-- SECTION 3: LEAVE MANAGEMENT (ລາພັກ)                      -->
+      <!-- ======================================================= -->
+      <section id="sec-leave" class="scroll-mt-28 marble-card rounded-2xl overflow-hidden">
+        <button type="button" onclick="toggleSection('leave')"
+          class="w-full px-3.5 py-3 flex items-center justify-between text-left bg-white/60 hover:bg-gold-pale/30 transition">
+          <div class="flex items-center gap-2">
+            <div class="w-8 h-8 rounded-xl bg-gold-pale border border-gold/30 flex items-center justify-center text-gold-dark">
+              <i data-lucide="calendar-heart" class="w-4 h-4"></i>
+            </div>
+            <div>
+              <h2 class="font-bold text-sm text-charcoal leading-tight">ຈັດການການລາພັກ</h2>
+              <p class="text-[10px] text-neutral-500">ກວດໂຄຕ້າ 4 ມື້/ເດືອນ ແລະ ບັນທຶກການລາ</p>
+            </div>
+          </div>
+          <i id="chevron-leave" data-lucide="chevron-down" class="w-4 h-4 text-neutral-400 transition-transform"></i>
+        </button>
+
+        <div id="body-leave" class="hidden px-3 pb-3 pt-2 space-y-3 border-t border-gold/15">
+          <!-- Month Filter & Quota Overview -->
+          <div class="space-y-2">
+            <div class="flex items-center justify-between gap-2">
+              <span class="font-bold text-xs text-charcoal">ໂຄຕ້າລາພັກປະຈຳເດືອນ</span>
+              <input type="month" id="leave-month-filter" onchange="renderLeaveTab()"
+                class="text-[11px] border border-gold/40 rounded-lg px-2 py-1 bg-white text-charcoal font-medium focus:outline-none focus:border-gold" />
+            </div>
+            <div id="leave-quota-grid" class="grid grid-cols-2 gap-2">
+              <!-- Populated dynamically -->
+            </div>
+          </div>
+
+          <!-- Submit Leave Form -->
+          <div class="p-3 rounded-xl bg-white/90 border border-gold/20 space-y-2.5">
+            <h3 class="font-bold text-xs text-charcoal">ບັນທຶກການລາພັກ</h3>
+            <div class="grid grid-cols-2 gap-2">
+              <div>
+                <label class="block text-[10px] text-neutral-500 mb-1">ພະນັກງານ</label>
+                <select id="leave-staff-select" class="w-full text-xs border border-neutral-200 rounded-xl px-2.5 py-2 bg-white focus:outline-none focus:border-gold"></select>
+              </div>
+              <div>
+                <label class="block text-[10px] text-neutral-500 mb-1">ວັນທີລາ</label>
+                <input type="date" id="leave-date-input" class="w-full text-xs border border-neutral-200 rounded-xl px-2.5 py-2 bg-white focus:outline-none focus:border-gold" />
+              </div>
+            </div>
+            <div class="grid grid-cols-2 gap-2">
+              <div>
+                <label class="block text-[10px] text-neutral-500 mb-1">ປະເພດການລາ</label>
+                <select id="leave-type-select" class="w-full text-xs border border-neutral-200 rounded-xl px-2.5 py-2 bg-white focus:outline-none focus:border-gold">
+                  <option value="ລາພັກປະຈຳເດືອນ">ລາພັກປະຈຳເດືອນ</option>
+                  <option value="ລາປ່ວຍ">ລາປ່ວຍ</option>
+                  <option value="ລາກິດ">ລາກິດ</option>
+                </select>
+              </div>
+              <div>
+                <label class="block text-[10px] text-neutral-500 mb-1">ໝາຍເຫດ</label>
+                <input type="text" id="leave-note-input" placeholder="ເຊັ່ນ: ກັບບ້ານ..."
+                  class="w-full text-xs border border-neutral-200 rounded-xl px-2.5 py-2 bg-white focus:outline-none focus:border-gold" />
+              </div>
+            </div>
+            <button type="button" onclick="submitLeave()" class="w-full py-2.5 rounded-xl btn-gold font-bold text-xs flex items-center justify-center gap-1.5">
+              <i data-lucide="plus-circle" class="w-4 h-4"></i>
+              <span>ບັນທຶກການລາພັກ</span>
+            </button>
+          </div>
+
+          <!-- Leave List -->
+          <div class="space-y-2">
+            <h3 class="font-bold text-xs text-charcoal">ລາຍການລາພັກໃນເດືອນນີ້</h3>
+            <div id="leave-list" class="space-y-2">
+              <p class="text-xs text-neutral-400 text-center py-3">ບໍ່ມີລາຍການລາພັກ</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ======================================================= -->
+      <!-- SECTION 4: ADMIN & PAYROLL (ແອັດມິນ)                     -->
+      <!-- ======================================================= -->
+      <section id="sec-admin" class="scroll-mt-28 marble-card rounded-2xl overflow-hidden">
+        <button type="button" onclick="toggleSection('admin')"
+          class="w-full px-3.5 py-3 flex items-center justify-between text-left bg-white/60 hover:bg-gold-pale/30 transition">
+          <div class="flex items-center gap-2">
+            <div class="w-8 h-8 rounded-xl bg-gold-pale border border-gold/30 flex items-center justify-center text-gold-dark">
+              <i data-lucide="crown" class="w-4 h-4"></i>
+            </div>
+            <div>
+              <h2 class="font-bold text-sm text-charcoal leading-tight">ແອັດມິນ &amp; ຄິດໄລ່ເງິນເດືອນ</h2>
+              <p class="text-[10px] text-neutral-500">ສະລິບເງິນເດືອນ, ຈັດການພະນັກງານ, ຕັ້ງຄ່າ</p>
+            </div>
+          </div>
+          <i id="chevron-admin" data-lucide="chevron-down" class="w-4 h-4 text-neutral-400 transition-transform"></i>
+        </button>
+
+        <div id="body-admin" class="hidden px-3 pb-3 pt-2 space-y-3 border-t border-gold/15">
+
+          <!-- PIN Lock Overlay -->
+          <div id="admin-pin-screen" class="bg-white/90 rounded-xl p-4 text-center space-y-3 border border-gold/20">
+            <div class="w-11 h-11 mx-auto rounded-full bg-gold-pale border-2 border-gold flex items-center justify-center">
+              <i data-lucide="lock" class="w-5 h-5 text-gold-dark"></i>
+            </div>
+            <div>
+              <h3 class="font-bold text-sm text-charcoal">ເຂົ້າສູ່ລະບົບແອັດມິນ</h3>
+              <p class="text-[11px] text-neutral-500">ໃສ່ລະຫັດ PIN 4 ຫຼັກ (ຄ່າເລີ່ມຕົ້ນ: 1234)</p>
+            </div>
+
+            <!-- PIN Dots -->
+            <div class="flex justify-center gap-3 my-1">
+              <div id="pin-dot-0" class="w-3.5 h-3.5 rounded-full border-2 border-gold/60 bg-white transition-all"></div>
+              <div id="pin-dot-1" class="w-3.5 h-3.5 rounded-full border-2 border-gold/60 bg-white transition-all"></div>
+              <div id="pin-dot-2" class="w-3.5 h-3.5 rounded-full border-2 border-gold/60 bg-white transition-all"></div>
+              <div id="pin-dot-3" class="w-3.5 h-3.5 rounded-full border-2 border-gold/60 bg-white transition-all"></div>
+            </div>
+            <p id="pin-error" class="text-[11px] text-red-500 h-4"></p>
+
+            <!-- Numeric Keypad -->
+            <div class="grid grid-cols-3 gap-2 max-w-[220px] mx-auto">
+              <button type="button" onclick="enterPin('1')" class="h-11 rounded-xl bg-white border border-neutral-200 font-bold text-base text-charcoal hover:border-gold active:scale-95 transition">1</button>
+              <button type="button" onclick="enterPin('2')" class="h-11 rounded-xl bg-white border border-neutral-200 font-bold text-base text-charcoal hover:border-gold active:scale-95 transition">2</button>
+              <button type="button" onclick="enterPin('3')" class="h-11 rounded-xl bg-white border border-neutral-200 font-bold text-base text-charcoal hover:border-gold active:scale-95 transition">3</button>
+              <button type="button" onclick="enterPin('4')" class="h-11 rounded-xl bg-white border border-neutral-200 font-bold text-base text-charcoal hover:border-gold active:scale-95 transition">4</button>
+              <button type="button" onclick="enterPin('5')" class="h-11 rounded-xl bg-white border border-neutral-200 font-bold text-base text-charcoal hover:border-gold active:scale-95 transition">5</button>
+              <button type="button" onclick="enterPin('6')" class="h-11 rounded-xl bg-white border border-neutral-200 font-bold text-base text-charcoal hover:border-gold active:scale-95 transition">6</button>
+              <button type="button" onclick="enterPin('7')" class="h-11 rounded-xl bg-white border border-neutral-200 font-bold text-base text-charcoal hover:border-gold active:scale-95 transition">7</button>
+              <button type="button" onclick="enterPin('8')" class="h-11 rounded-xl bg-white border border-neutral-200 font-bold text-base text-charcoal hover:border-gold active:scale-95 transition">8</button>
+              <button type="button" onclick="enterPin('9')" class="h-11 rounded-xl bg-white border border-neutral-200 font-bold text-base text-charcoal hover:border-gold active:scale-95 transition">9</button>
+              <button type="button" onclick="clearPin()" class="h-11 rounded-xl bg-neutral-100 text-[11px] font-semibold text-neutral-600 active:scale-95 transition">ລ້າງ</button>
+              <button type="button" onclick="enterPin('0')" class="h-11 rounded-xl bg-white border border-neutral-200 font-bold text-base text-charcoal hover:border-gold active:scale-95 transition">0</button>
+              <button type="button" onclick="backspacePin()" class="h-11 rounded-xl bg-neutral-100 text-neutral-600 flex items-center justify-center active:scale-95 transition">
+                <i data-lucide="delete" class="w-4 h-4"></i>
+              </button>
+            </div>
+          </div>
+
+          <!-- Unlocked Admin Content -->
+          <div id="admin-content" class="hidden space-y-3">
+            <!-- Admin Top Bar & Sub-tabs -->
+            <div class="bg-white/90 rounded-xl p-2.5 space-y-2 border border-gold/20">
+              <div class="flex items-center justify-between">
+                <span class="font-bold text-xs text-charcoal flex items-center gap-1.5">
+                  <i data-lucide="shield-check" class="w-4 h-4 text-gold-dark"></i>
+                  <span>ຈັດການລະບົບແອັດມິນ</span>
+                </span>
+                <button type="button" onclick="lockAdmin()"
+                  class="text-[11px] px-2 py-1 rounded-lg bg-neutral-100 hover:bg-red-50 hover:text-red-600 text-neutral-600 font-medium flex items-center gap-1">
+                  <i data-lucide="lock" class="w-3 h-3"></i>
+                  <span>ລັອກ</span>
+                </button>
+              </div>
+              <div class="grid grid-cols-3 gap-1 bg-neutral-100 p-1 rounded-xl">
+                <button type="button" id="subtab-btn-payroll" onclick="switchAdminSubTab('payroll')"
+                  class="py-1.5 rounded-lg text-[11px] font-bold bg-white text-gold-dark shadow-sm transition">ເງິນເດືອນ</button>
+                <button type="button" id="subtab-btn-staff" onclick="switchAdminSubTab('staff')"
+                  class="py-1.5 rounded-lg text-[11px] font-semibold text-neutral-500 transition">ພະນັກງານ &amp; QR</button>
+                <button type="button" id="subtab-btn-settings" onclick="switchAdminSubTab('settings')"
+                  class="py-1.5 rounded-lg text-[11px] font-semibold text-neutral-500 transition">ຕັ້ງຄ່າ</button>
+              </div>
+            </div>
+
+            <!-- ADMIN SUB-TAB 1: PAYROLL (ເງິນເດືອນ) -->
+            <div id="admin-sub-payroll" class="space-y-2.5">
+              <div class="bg-white/90 rounded-xl p-2.5 flex items-center justify-between gap-2 border border-gold/20">
+                <div class="flex items-center gap-1.5">
+                  <label class="text-[11px] font-semibold text-neutral-500">ເດືອນ:</label>
+                  <input type="month" id="payroll-month-filter" onchange="renderPayrollTab()"
+                    class="text-[11px] border border-gold/40 rounded-lg px-2 py-1 bg-white font-medium focus:outline-none focus:border-gold" />
+                </div>
+                <button type="button" onclick="exportPayrollCSV()"
+                  class="text-[11px] font-semibold px-2.5 py-1.5 rounded-lg bg-emerald-600 text-white hover:bg-emerald-700 flex items-center gap-1 shadow-sm">
+                  <i data-lucide="file-spreadsheet" class="w-3.5 h-3.5"></i>
+                  <span>CSV</span>
+                </button>
+              </div>
+
+              <div id="payroll-cards-container" class="space-y-2.5">
+                <!-- Populated dynamically -->
+              </div>
+            </div>
+
+            <!-- ADMIN SUB-TAB 2: STAFF & QR (ພະນັກງານ & QR) -->
+            <div id="admin-sub-staff" class="hidden space-y-3">
+              <!-- Add / Edit Staff -->
+              <div class="bg-white/90 rounded-xl p-3 space-y-2.5 border border-gold/20">
+                <h3 class="font-bold text-xs text-charcoal">ເພີ່ມພະນັກງານໃໝ່</h3>
+                <div class="flex items-center gap-2.5">
+                  <div id="new-staff-avatar-preview" onclick="triggerStaffPhotoUpload('__NEW__')"
+                    class="w-12 h-12 rounded-full border-2 border-dashed border-gold/60 bg-gold-pale/50 flex items-center justify-center overflow-hidden cursor-pointer shrink-0">
+                    <i data-lucide="camera" class="w-4 h-4 text-gold-dark"></i>
+                  </div>
+                  <div class="flex-1">
+                    <div class="text-[11px] font-semibold text-charcoal">ຮູບພາບພະນັກງານ</div>
+                    <div class="flex items-center gap-1.5 mt-1">
+                      <button type="button" onclick="triggerStaffPhotoUpload('__NEW__')"
+                        class="text-[10px] px-2.5 py-1 rounded-lg bg-gold-pale border border-gold/40 text-gold-dark font-semibold">
+                        ເລືອກຮູບພາບ
+                      </button>
+                      <button type="button" id="btn-clear-new-avatar" onclick="clearNewStaffAvatar()"
+                        class="hidden text-[10px] px-2 py-1 rounded-lg bg-neutral-100 text-neutral-500">
+                        ລຶບຮູບ
+                      </button>
+                    </div>
+                  </div>
+                </div>
+                <div class="grid grid-cols-2 gap-2">
+                  <div>
+                    <label class="block text-[10px] text-neutral-500 mb-1">ຊື່ພະນັກງານ</label>
+                    <input type="text" id="new-staff-name" placeholder="ເຊັ່ນ: ນາງ..."
+                      class="w-full text-xs border border-neutral-200 rounded-xl px-2.5 py-2 bg-white focus:outline-none focus:border-gold" />
+                  </div>
+                  <div>
+                    <label class="block text-[10px] text-neutral-500 mb-1">ເງິນເດືອນພື້ນຖານ (ກີບ)</label>
+                    <input type="text" inputmode="numeric" id="new-staff-salary" placeholder="2,500,000" value="2,500,000" oninput="formatMoneyInput(this)"
+                      class="w-full text-xs border border-neutral-200 rounded-xl px-2.5 py-2 bg-white focus:outline-none focus:border-gold" />
+                  </div>
+                </div>
+                <button type="button" onclick="addStaffMember()" class="w-full py-2 rounded-xl btn-gold font-bold text-xs flex items-center justify-center gap-1.5">
+                  <i data-lucide="user-plus" class="w-3.5 h-3.5"></i>
+                  <span>ເພີ່ມພະນັກງານ</span>
+                </button>
+              </div>
+
+              <!-- Staff List -->
+              <div class="bg-white/90 rounded-xl p-3 space-y-2 border border-gold/20">
+                <h3 class="font-bold text-xs text-charcoal">ລາຍຊື່ພະນັກງານທັງໝົດ</h3>
+                <div id="admin-staff-list" class="space-y-2"></div>
+              </div>
+
+              <!-- Shop QR Code Generator -->
+              <div class="bg-white/90 rounded-xl p-4 text-center space-y-2.5 border border-gold/20">
+                <h3 class="font-bold text-xs text-charcoal">QR Code ເຊັກອິນປະຈຳຮ້ານ</h3>
+                <p class="text-[11px] text-neutral-500">ພິມ QR Code ນີ້ຕິດໄວ້ໜ້າຮ້ານເພື່ອໃຫ້ພະນັກງານສະແກນ</p>
+                <div id="shop-qr-container" class="inline-block p-3 bg-white rounded-2xl border-2 border-gold shadow-sm"></div>
+                <p class="font-serif text-[11px] font-bold text-gold-dark tracking-widest">TRIO BEAUTY &amp; RELAX</p>
+                <button type="button" onclick="printShopQR()"
+                  class="px-4 py-2 rounded-xl bg-charcoal text-white text-xs font-semibold inline-flex items-center gap-1.5">
+                  <i data-lucide="printer" class="w-3.5 h-3.5"></i>
+                  <span>ພິມ QR Code</span>
+                </button>
+              </div>
+            </div>
+
+            <!-- ADMIN SUB-TAB 3: SETTINGS (ຕັ້ງຄ່າ) -->
+            <div id="admin-sub-settings" class="hidden space-y-3">
+              <div class="bg-white/90 rounded-xl p-3 space-y-2.5 border border-gold/20">
+                <h3 class="font-bold text-xs text-charcoal">ອັດຕາຄິດໄລ່ເງິນເດືອນ &amp; ກົດລະບຽບ</h3>
+                <div class="grid grid-cols-2 gap-2 text-xs">
+                  <div>
+                    <label class="block text-[10px] text-neutral-500 mb-1">ຜ່ອນຜັນມາຊ້າ (ນາທີ)</label>
+                    <input type="number" id="set-grace" class="w-full border border-neutral-200 rounded-xl px-2.5 py-1.5 bg-white" />
+                  </div>
+                  <div>
+                    <label class="block text-[10px] text-neutral-500 mb-1">ໂຄຕ້າລາພັກ (ມື້/ເດືອນ)</label>
+                    <input type="number" id="set-leave-quota" class="w-full border border-neutral-200 rounded-xl px-2.5 py-1.5 bg-white" />
+                  </div>
+                  <div>
+                    <label class="block text-[10px] text-neutral-500 mb-1">ເງິນກິນເຂົ້າ (ກີບ/ເດືອນ)</label>
+                    <input type="text" inputmode="numeric" id="set-meal" oninput="formatMoneyInput(this)" class="w-full border border-neutral-200 rounded-xl px-2.5 py-1.5 bg-white" />
+                  </div>
+                  <div>
+                    <label class="block text-[10px] text-neutral-500 mb-1">ເງິນຂະຫຍັນ (ກີບ/ເດືອນ)</label>
+                    <input type="text" inputmode="numeric" id="set-bonus" oninput="formatMoneyInput(this)" class="w-full border border-neutral-200 rounded-xl px-2.5 py-1.5 bg-white" />
+                  </div>
+                  <div>
+                    <label class="block text-[10px] text-neutral-500 mb-1">ຄອມມິດຊັນພື້ນຖານ (%)</label>
+                    <input type="number" id="set-comm" class="w-full border border-neutral-200 rounded-xl px-2.5 py-1.5 bg-white" />
+                  </div>
+                  <div>
+                    <label class="block text-[10px] text-neutral-500 mb-1">ຫັກມາຊ້າ (ກີບ/ນາທີ)</label>
+                    <input type="text" inputmode="numeric" id="set-late-deduct" oninput="formatMoneyInput(this)" class="w-full border border-neutral-200 rounded-xl px-2.5 py-1.5 bg-white" />
+                  </div>
+                  <div>
+                    <label class="block text-[10px] text-neutral-500 mb-1">ຫັກຂາດວຽກເຕັມມື້ (ກີບ/ມື້)</label>
+                    <input type="text" inputmode="numeric" id="set-absence-deduct" oninput="formatMoneyInput(this)" class="w-full border border-neutral-200 rounded-xl px-2.5 py-1.5 bg-white" />
+                  </div>
+                  <div>
+                    <label class="block text-[10px] text-neutral-500 mb-1">ຫັກຂາດວຽກເຄິ່ງມື້ (ກີບ/ຄັ້ງ)</label>
+                    <input type="text" inputmode="numeric" id="set-half-absence-deduct" oninput="formatMoneyInput(this)" class="w-full border border-neutral-200 rounded-xl px-2.5 py-1.5 bg-white" />
+                  </div>
+                </div>
+              </div>
+
+              <div class="bg-white/90 rounded-xl p-3 space-y-2.5 border border-gold/20">
+                <div class="flex items-center justify-between">
+                  <h3 class="font-bold text-xs text-charcoal">ພິກັດ GPS ຂອງຮ້ານ</h3>
+                  <button type="button" onclick="captureShopGps()"
+                    class="text-[11px] px-2 py-1 rounded-lg bg-gold-pale border border-gold/40 text-gold-dark font-semibold flex items-center gap-1">
+                    <i data-lucide="crosshair" class="w-3 h-3"></i>
+                    <span>ໃຊ້ພິກັດປັດຈຸບັນ</span>
+                  </button>
+                </div>
+                <div class="grid grid-cols-2 gap-2 text-xs">
+                  <div>
+                    <label class="block text-[10px] text-neutral-500 mb-1">Latitude</label>
+                    <input type="number" step="any" id="set-lat" class="w-full border border-neutral-200 rounded-xl px-2.5 py-1.5 bg-white" />
+                  </div>
+                  <div>
+                    <label class="block text-[10px] text-neutral-500 mb-1">Longitude</label>
+                    <input type="number" step="any" id="set-lng" class="w-full border border-neutral-200 rounded-xl px-2.5 py-1.5 bg-white" />
+                  </div>
+                  <div class="col-span-2">
+                    <label class="block text-[10px] text-neutral-500 mb-1">ລັດສະໝີທີ່ອະນຸຍາດ (ແມັດ)</label>
+                    <input type="number" id="set-radius" class="w-full border border-neutral-200 rounded-xl px-2.5 py-1.5 bg-white" />
+                  </div>
+                </div>
+              </div>
+
+              <div class="bg-white/90 rounded-xl p-3 space-y-2.5 border border-gold/20">
+                <h3 class="font-bold text-xs text-charcoal">ຄວາມປອດໄພ &amp; ຂໍ້ມູນ</h3>
+                <div>
+                  <label class="block text-[10px] text-neutral-500 mb-1">ປ່ຽນລະຫັດ PIN ແອັດມິນ (4 ຫຼັກ)</label>
+                  <input type="text" maxlength="4" pattern="\d{4}" id="set-pin"
+                    class="w-full text-xs border border-neutral-200 rounded-xl px-2.5 py-1.5 bg-white tracking-widest font-bold" />
+                </div>
+                <button type="button" onclick="saveSettings()" class="w-full py-2.5 rounded-xl btn-gold font-bold text-xs flex items-center justify-center gap-1.5">
+                  <i data-lucide="save" class="w-4 h-4"></i>
+                  <span>ບັນທຶກການຕັ້ງຄ່າທັງໝົດ</span>
+                </button>
+                <hr class="border-neutral-200" />
+                <button type="button" onclick="confirmClearLogs()"
+                  class="w-full py-2 rounded-xl bg-red-50 text-red-600 border border-red-200 font-semibold text-xs flex items-center justify-center gap-1.5 hover:bg-red-100 transition">
+                  <i data-lucide="trash-2" class="w-3.5 h-3.5"></i>
+                  <span>ລ້າງຂໍ້ມູນການເຊັກອິນທົດສອບທັງໝົດ</span>
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+    </main>
+  </div>
+
+  <!-- ==================== MODALS ==================== -->
+
+  <!-- Toast Notification -->
+  <div id="toast" class="fixed top-20 left-1/2 -translate-x-1/2 z-50 px-4 py-2.5 rounded-xl shadow-xl text-xs font-semibold text-white bg-charcoal transition-all duration-300 opacity-0 pointer-events-none max-w-[90vw] text-center"></div>
+
+  <!-- Custom Confirm Modal (No browser confirm()) -->
+  <div id="confirm-modal" class="fixed inset-0 z-50 bg-black/50 backdrop-blur-sm hidden items-center justify-center p-4">
+    <div class="bg-white rounded-2xl max-w-sm w-full p-5 space-y-4 shadow-2xl border border-gold/30">
+      <h3 id="confirm-title" class="font-bold text-base text-charcoal">ຢືນຢັນການດຳເນີນການ</h3>
+      <p id="confirm-message" class="text-xs text-neutral-600 leading-relaxed"></p>
+      <div class="grid grid-cols-2 gap-2.5">
+        <button type="button" onclick="closeConfirmModal()" class="py-2.5 rounded-xl bg-neutral-100 text-neutral-700 font-semibold text-xs">ຍົກເລີກ</button>
+        <button type="button" id="confirm-ok-btn" class="py-2.5 rounded-xl bg-red-600 text-white font-semibold text-xs">ຢືນຢັນ</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- QR Scanner Modal -->
+  <div id="qr-modal" class="fixed inset-0 z-50 bg-black/70 backdrop-blur-sm hidden items-center justify-center p-4">
+    <div class="bg-white rounded-2xl max-w-sm w-full p-4 space-y-3 shadow-2xl">
+      <div class="flex items-center justify-between">
+        <h3 class="font-bold text-sm text-charcoal">ສະແກນ QR Code ຮ້ານ</h3>
+        <button type="button" onclick="closeQrScanner()" class="p-1 text-neutral-400 hover:text-charcoal">
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+      </div>
+      <div id="qr-reader" class="w-full rounded-xl overflow-hidden bg-neutral-900 min-h-[220px]"></div>
+      <button type="button" onclick="simulateQrScan()" class="w-full py-2.5 rounded-xl btn-gold text-xs font-bold">
+        ✨ ຈຳລອງການສະແກນ QR ສຳເລັດ (Demo)
+      </button>
+    </div>
+  </div>
+
+  <!-- Selfie Lightbox Modal -->
+  <div id="lightbox-modal" class="fixed inset-0 z-50 bg-black/85 backdrop-blur-sm hidden items-center justify-center p-4" onclick="closeLightbox()">
+    <div class="max-w-md w-full space-y-2" onclick="event.stopPropagation()">
+      <div class="flex justify-end">
+        <button type="button" onclick="closeLightbox()" class="p-2 rounded-full bg-white/20 text-white">
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+      </div>
+      <img id="lightbox-img" src="" alt="Selfie" class="w-full rounded-2xl shadow-2xl border-2 border-gold/50" />
+    </div>
+  </div>
+
+  <!-- Payslip Modal -->
+  <div id="payslip-modal" class="fixed inset-0 z-50 bg-black/60 backdrop-blur-sm hidden items-center justify-center p-3 overflow-y-auto">
+    <div class="bg-white rounded-2xl max-w-md w-full overflow-hidden shadow-2xl border border-gold/40 my-auto">
+      <div id="payslip-content" class="p-5 space-y-4">
+        <!-- Populated dynamically -->
+      </div>
+      <div class="p-4 bg-neutral-50 border-t border-neutral-200 grid grid-cols-2 gap-2.5 no-print">
+        <button type="button" onclick="closePayslip()" class="py-2.5 rounded-xl bg-white border border-neutral-300 text-charcoal font-semibold text-xs">ປິດ</button>
+        <button type="button" onclick="printPayslip()" class="py-2.5 rounded-xl btn-gold font-bold text-xs flex items-center justify-center gap-1.5">
+          <i data-lucide="printer" class="w-4 h-4"></i>
+          <span>ພິມ / ບັນທຶກ PDF</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Hidden Print Container -->
+  <div id="print-area" class="hidden"></div>
+
+  <!-- Hidden Canvas for Watermarking -->
+  <canvas id="watermark-canvas" class="hidden"></canvas>
+
+  <!-- Hidden File Input for Staff Profile Photos -->
+  <input type="file" id="staff-avatar-file-input" accept="image/*" class="hidden" onchange="handleStaffAvatarUpload(event)" />
+
+  <!-- ==================== APP LOGIC (GAS + FIREBASE + LOCAL) ==================== -->
+  <script>
+    // ==================== CONSTANTS & DEFAULT CONFIG ====================
+    const STORAGE_KEY = 'trio_beauty_attendance_v11';
+    const SHOP_QR_CODE_TEXT = 'TRIO_BEAUTY_RELAX_CHECKIN_2026';
+
+    const isGAS =
+      typeof window !== 'undefined' &&
+      typeof window.google !== 'undefined' &&
+      window.google &&
+      window.google.script &&
+      window.google.script.run;
+
+    const appId = typeof window.__app_id !== 'undefined' ? window.__app_id : 'trio-beauty-relax';
+
+    const DEFAULT_SETTINGS = {
+      graceMinutes: 15,
+      leaveQuotaPerMonth: 4,
+      mealAllowance: 600000,
+      attendanceBonus: 300000,
+      commissionRate: 5,
+      lateDeductPerMin: 1000,
+      absenceDeductPerDay: 100000,
+      halfDayAbsenceDeduct: 50000,
+      shopLat: 18.9297646,
+      shopLng: 102.4497356,
+      allowedRadius: 20,
+      adminPin: '1234',
+    };
+
+    const DEFAULT_STAFF = [
+      { id: 'staff_pe', name: 'ເປ້', baseSalary: 4500000, hasComm30: false, avatar: '' },
+      { id: 'staff_chan', name: 'ຈັນ', baseSalary: 3500000, hasComm30: false, avatar: '' },
+      { id: 'staff_nee', name: 'ນີ່', baseSalary: 5000000, hasComm30: true, avatar: '' },
+      { id: 'staff_nou', name: 'ໜູ', baseSalary: 2500000, hasComm30: false, avatar: '' },
+    ];
+
+    // Runtime state
+    const state = {
+      staff: DEFAULT_STAFF.map((s) => ({ ...s })),
+      attendance: [],
+      leaves: [],
+      payrollVars: {},
+      settings: { ...DEFAULT_SETTINGS },
+
+      // Check-in UI state
+      selectedStaffId: 'staff_pe',
+      checkAction: 'IN',
+      selectedShift: '1',
+      qrVerified: false,
+      capturedPhoto: '',
+      gpsValid: false,
+      gpsDistance: null,
+      gpsCoords: null,
+      gpsText: 'ຍັງບໍ່ທັນກວດສອບ GPS',
+
+      // Admin UI state
+      adminUnlocked: false,
+      enteredPin: '',
+      adminSubTab: 'payroll',
+    };
+
+    // Firebase runtime handles (loaded dynamically only if configured)
+    let db = null;
+    let auth = null;
+    let currentUser = null;
+    let fbFns = null;
+
+    // Media & Scanner handles
+    let cameraStream = null;
+    let html5QrScanner = null;
+    let confirmCallback = null;
+    let currentPayslipTarget = null;
+    let avatarUploadTargetId = null;
+    let pendingNewStaffAvatar = '';
+    let toastTimer = null;
+
+    // ==================== HELPER UTILITIES ====================
+    function refreshIcons() {
+      try {
+        if (window.lucide && typeof window.lucide.createIcons === 'function') {
+          window.lucide.createIcons();
+        }
+      } catch (e) {
+        // Ignore icon errors
+      }
+    }
+
+    function escapeHtml(str) {
+      return String(str ?? '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+    }
+
+    function getAvatarLabel(name) {
+      const clean = String(name || '?').trim();
+      return clean.length <= 6 ? clean : clean.slice(0, 6);
+    }
+
+    function formatNumber(n) {
+      const num = Math.round(Number(n) || 0);
+      return num.toLocaleString('en-US');
+    }
+
+    function formatLAK(n) {
+      return `${formatNumber(n)} ກີບ`;
+    }
+
+    function parseMoney(val) {
+      if (typeof val === 'number') return Math.max(0, Math.round(val));
+      const digits = String(val ?? '').replace(/[^\d]/g, '');
+      return digits ? Number(digits) : 0;
+    }
+
+    window.formatMoneyInput = function (el) {
+      if (!el) return 0;
+      const numeric = parseMoney(el.value);
+      el.value = el.value.trim() === '' ? '' : formatNumber(numeric);
+      return numeric;
+    };
+
+    function pad2(n) {
+      return String(n).padStart(2, '0');
+    }
+
+    function getTodayISO(d = new Date()) {
+      return `${d.getFullYear()}-${pad2(d.getMonth() + 1)}-${pad2(d.getDate())}`;
+    }
+
+    function getCurrentMonthISO(d = new Date()) {
+      return `${d.getFullYear()}-${pad2(d.getMonth() + 1)}`;
+    }
+
+    function getCurrentTimeStr(d = new Date()) {
+      return `${pad2(d.getHours())}:${pad2(d.getMinutes())}:${pad2(d.getSeconds())}`;
+    }
+
+    function formatLaoDate(d = new Date()) {
+      const days = ['ວັນອາທິດ', 'ວັນຈັນ', 'ວັນອັງຄານ', 'ວັນພຸດ', 'ວັນພະຫັດ', 'ວັນສຸກ', 'ວັນເສົາ'];
+      const months = [
+        'ມັງກອນ', 'ກຸມພາ', 'ມີນາ', 'ເມສາ', 'ພຶດສະພາ', 'ມິຖຸນາ',
+        'ກໍລະກົດ', 'ສິງຫາ', 'ກັນຍາ', 'ຕຸລາ', 'ພະຈິກ', 'ທັນວາ',
+      ];
+      return `${days[d.getDay()]}, ${d.getDate()} ${months[d.getMonth()]} ${d.getFullYear()}`;
+    }
+
+    function showToast(message, type = 'info') {
+      const el = document.getElementById('toast');
+      if (!el) return;
+      el.textContent = message;
+      const bgClass =
+        type === 'success'
+          ? 'bg-emerald-600'
+          : type === 'error'
+          ? 'bg-rose-600'
+          : 'bg-charcoal';
+      el.className = `fixed top-20 left-1/2 -translate-x-1/2 z-50 px-4 py-2.5 rounded-xl shadow-xl text-xs font-semibold text-white transition-all duration-300 max-w-[90vw] text-center ${bgClass} opacity-100`;
+      if (toastTimer) clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        el.classList.remove('opacity-100');
+        el.classList.add('opacity-0', 'pointer-events-none');
+      }, 2800);
+    }
+
+    function updateSyncStatus(text, color = 'emerald') {
+      const dot = document.getElementById('sync-dot');
+      const lbl = document.getElementById('sync-text');
+      if (lbl) lbl.textContent = text;
+      if (dot) {
+        const cls =
+          color === 'emerald'
+            ? 'bg-emerald-500'
+            : color === 'amber'
+            ? 'bg-amber-400 animate-pulse'
+            : 'bg-sky-500';
+        dot.className = `w-1.5 h-1.5 rounded-full ${cls}`;
+      }
+    }
+
+    // ==================== GOOGLE APPS SCRIPT WRAPPER ====================
+    function gasCall(fnName, ...args) {
+      return new Promise((resolve, reject) => {
+        if (!isGAS) {
+          reject(new Error('Google Apps Script is not available'));
+          return;
+        }
+        window.google.script.run
+          .withSuccessHandler(resolve)
+          .withFailureHandler(reject)[fnName](...args);
+      });
+    }
+
+    // ==================== LOCAL STORAGE PERSISTENCE ====================
+    function createSeedData() {
+      const month = getCurrentMonthISO();
+      return {
+        staff: DEFAULT_STAFF.map((s) => ({ ...s })),
+        attendance: [
+          {
+            id: 'seed_1',
+            date: `${month}-01`,
+            time: '08:56:12',
+            staffId: 'staff_pe',
+            staffName: 'ເປ້',
+            action: 'IN',
+            shift: '1',
+            lateMinutes: 0,
+            gpsText: 'ພາຍໃນຮ້ານ (5 ມ.)',
+            qrVerified: true,
+            timestamp: Date.now() - 86400000 * 5,
+            photo: '',
+          },
+          {
+            id: 'seed_2',
+            date: `${month}-01`,
+            time: '09:58:05',
+            staffId: 'staff_nee',
+            staffName: 'ນີ່',
+            action: 'IN',
+            shift: '2',
+            lateMinutes: 0,
+            gpsText: 'ພາຍໃນຮ້ານ (4 ມ.)',
+            qrVerified: true,
+            timestamp: Date.now() - 86400000 * 5 + 3600000,
+            photo: '',
+          },
+          {
+            id: 'seed_3',
+            date: `${month}-02`,
+            time: '09:20:00',
+            staffId: 'staff_chan',
+            staffName: 'ຈັນ',
+            action: 'IN',
+            shift: '1',
+            lateMinutes: 5,
+            gpsText: 'ພາຍໃນຮ້ານ (8 ມ.)',
+            qrVerified: false,
+            timestamp: Date.now() - 86400000 * 4,
+            photo: '',
+          },
+          {
+            id: 'seed_4',
+            date: `${month}-02`,
+            time: '09:55:30',
+            staffId: 'staff_nou',
+            staffName: 'ໜູ',
+            action: 'IN',
+            shift: '2',
+            lateMinutes: 0,
+            gpsText: 'ພາຍໃນຮ້ານ (6 ມ.)',
+            qrVerified: true,
+            timestamp: Date.now() - 86400000 * 4 + 1800000,
+            photo: '',
+          },
+        ],
+        leaves: [
+          {
+            id: 'seed_lv_1',
+            date: `${month}-05`,
+            staffId: 'staff_chan',
+            staffName: 'ຈັນ',
+            type: 'ລາພັກປະຈຳເດືອນ',
+            note: 'ພັກຜ່ອນ',
+            createdAt: Date.now() - 86400000 * 3,
+          },
+        ],
+        payrollVars: {},
+        settings: { ...DEFAULT_SETTINGS },
+      };
+    }
+
+    function loadLocalState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) {
+          const seed = createSeedData();
+          Object.assign(state, seed);
+          saveLocalState();
+          return;
+        }
+        const parsed = JSON.parse(raw);
+        if (Array.isArray(parsed.staff) && parsed.staff.length > 0) {
+          state.staff = parsed.staff.map((s) => ({
+            avatar: '',
+            hasComm30: false,
+            ...s,
+          }));
+        }
+        if (Array.isArray(parsed.attendance)) state.attendance = parsed.attendance;
+        if (Array.isArray(parsed.leaves)) state.leaves = parsed.leaves;
+        if (parsed.payrollVars && typeof parsed.payrollVars === 'object') {
+          state.payrollVars = parsed.payrollVars;
+        }
+        if (parsed.settings && typeof parsed.settings === 'object') {
+          state.settings = { ...DEFAULT_SETTINGS, ...parsed.settings };
+        }
+      } catch (e) {
+        console.warn('LocalStorage load fallback:', e);
+        const seed = createSeedData();
+        Object.assign(state, seed);
+      }
+
+      if (!state.staff.some((s) => s.id === state.selectedStaffId) && state.staff[0]) {
+        state.selectedStaffId = state.staff[0].id;
+      }
+    }
+
+    function saveLocalState() {
+      try {
+        const payload = {
+          staff: state.staff,
+          attendance: state.attendance,
+          leaves: state.leaves,
+          payrollVars: state.payrollVars,
+          settings: state.settings,
+        };
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(payload));
+      } catch (e) {
+        console.warn('LocalStorage save failed (quota or privacy mode):', e);
+      }
+    }
+
+    // ==================== SINGLE-PAGE NAVIGATION ====================
+    function setActiveJumpPill(sec) {
+      ['checkin', 'history', 'leave', 'admin'].forEach((id) => {
+        const btn = document.getElementById(`jump-${id}`);
+        if (!btn) return;
+        btn.className =
+          id === sec
+            ? 'py-1.5 rounded-lg text-[11px] font-bold bg-white text-gold-dark shadow-sm flex items-center justify-center gap-1 transition'
+            : 'py-1.5 rounded-lg text-[11px] font-medium text-neutral-500 flex items-center justify-center gap-1 transition';
+      });
+    }
+
+    window.toggleSection = function (sec, forceOpen = null) {
+      const body = document.getElementById(`body-${sec}`);
+      const chev = document.getElementById(`chevron-${sec}`);
+      if (!body) return;
+      const willOpen = forceOpen !== null ? forceOpen : body.classList.contains('hidden');
+      body.classList.toggle('hidden', !willOpen);
+      if (chev) {
+        chev.style.transform = willOpen ? 'rotate(180deg)' : 'rotate(0deg)';
+      }
+      if (willOpen) {
+        if (sec === 'history') renderHistoryTab();
+        if (sec === 'leave') renderLeaveTab();
+        if (sec === 'admin') renderAdminView();
+        refreshIcons();
+      }
+    };
+
+    window.jumpToSection = function (sec) {
+      setActiveJumpPill(sec);
+      if (sec !== 'checkin') {
+        toggleSection(sec, true);
+      }
+      const target = document.getElementById(`sec-${sec}`);
+      if (target) {
+        target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
+    };
+
+    // ==================== LIVE CLOCK & LATE CALCULATION ====================
+    function startLiveClock() {
+      function tick() {
+        const now = new Date();
+        const dateEl = document.getElementById('live-date');
+        const clockEl = document.getElementById('live-clock');
+        if (dateEl) dateEl.textContent = formatLaoDate(now);
+        if (clockEl) clockEl.textContent = getCurrentTimeStr(now);
+        updateLatePreview(now);
+      }
+      tick();
+      setInterval(tick, 1000);
+    }
+
+    function calculateLateMinutes(shift, now = new Date()) {
+      const startHour = shift === '2' ? 10 : 9;
+      const grace = Number(state.settings.graceMinutes ?? 15);
+      const nowMins = now.getHours() * 60 + now.getMinutes();
+      const allowedLimit = startHour * 60 + grace;
+      return Math.max(0, nowMins - allowedLimit);
+    }
+
+    function updateLatePreview(now = new Date()) {
+      const el = document.getElementById('late-preview');
+      if (!el) return;
+      if (state.checkAction !== 'IN') {
+        el.classList.add('hidden');
+        return;
+      }
+      const late = calculateLateMinutes(state.selectedShift, now);
+      el.classList.remove('hidden');
+      if (late > 0) {
+        el.className = 'mt-1.5 text-[11px] rounded-lg px-2.5 py-1 bg-amber-50 border border-amber-200 text-amber-800 font-medium';
+        el.textContent = `⏰ ຊ້າກວ່າເວລາຜ່ອນຜັນ ${late} ນາທີ (ຫັກ ${formatLAK(late * Number(state.settings.lateDeductPerMin || 1000))})`;
+      } else {
+        el.className = 'mt-1.5 text-[11px] rounded-lg px-2.5 py-1 bg-emerald-50 border border-emerald-200 text-emerald-700 font-medium';
+        el.textContent = `✓ ຕົງເວລາ (ຜ່ອນຜັນ ${state.settings.graceMinutes} ນາທີ)`;
+      }
+    }
+
+    // ==================== CHECK-IN CONTROLS ====================
+    window.setCheckAction = function (action) {
+      state.checkAction = action;
+      const inBtn = document.getElementById('btn-action-in');
+      const outBtn = document.getElementById('btn-action-out');
+      if (inBtn && outBtn) {
+        if (action === 'IN') {
+          inBtn.className =
+            'py-2.5 px-2 rounded-xl font-bold text-xs flex items-center justify-center gap-1.5 border-2 transition-all bg-emerald-600 text-white border-emerald-600 shadow-sm';
+          outBtn.className =
+            'py-2.5 px-2 rounded-xl font-bold text-xs flex items-center justify-center gap-1.5 border-2 transition-all bg-white text-neutral-600 border-neutral-200 hover:border-gold/50';
+        } else {
+          inBtn.className =
+            'py-2.5 px-2 rounded-xl font-bold text-xs flex items-center justify-center gap-1.5 border-2 transition-all bg-white text-neutral-600 border-neutral-200 hover:border-gold/50';
+          outBtn.className =
+            'py-2.5 px-2 rounded-xl font-bold text-xs flex items-center justify-center gap-1.5 border-2 transition-all bg-rose-600 text-white border-rose-600 shadow-sm';
+        }
+      }
+      updateLatePreview();
+    };
+
+    window.selectStaff = function (staffId) {
+      state.selectedStaffId = staffId;
+      renderStaffGrid();
+    };
+
+    window.setShift = function (shift) {
+      state.selectedShift = shift;
+      const s1 = document.getElementById('btn-shift-1');
+      const s2 = document.getElementById('btn-shift-2');
+      if (s1 && s2) {
+        s1.className =
+          shift === '1'
+            ? 'px-2.5 py-2 rounded-xl border-2 text-left transition-all border-gold bg-gold-pale/70 flex items-center justify-between'
+            : 'px-2.5 py-2 rounded-xl border-2 text-left transition-all border-neutral-200 bg-white flex items-center justify-between';
+        s2.className =
+          shift === '2'
+            ? 'px-2.5 py-2 rounded-xl border-2 text-left transition-all border-gold bg-gold-pale/70 flex items-center justify-between'
+            : 'px-2.5 py-2 rounded-xl border-2 text-left transition-all border-neutral-200 bg-white flex items-center justify-between';
+      }
+      updateLatePreview();
+    };
+
+    function renderStaffGrid() {
+      const grid = document.getElementById('checkin-staff-grid');
+      if (!grid) return;
+      grid.innerHTML = state.staff
+        .map((st) => {
+          const active = st.id === state.selectedStaffId;
+          const avatarInner = st.avatar
+            ? `<img src="${st.avatar}" alt="${escapeHtml(st.name)}" class="w-full h-full object-cover" />`
+            : `<div class="w-full h-full flex items-center justify-center ${
+                active ? 'bg-gold/20 text-gold-dark' : 'bg-neutral-100 text-neutral-400'
+              }"><i data-lucide="user-round" class="w-6 h-6"></i></div>`;
+
+          return `
+            <div role="button" tabindex="0" onclick="selectStaff('${st.id}')"
+              class="py-2 px-1 rounded-xl border-2 transition-all flex flex-col items-center gap-1.5 cursor-pointer select-none ${
+                active
+                  ? 'border-gold bg-gold-pale/80 text-gold-dark shadow-sm'
+                  : 'border-neutral-200 bg-white text-charcoal hover:border-gold/40'
+              }">
+              <div class="relative w-12 h-12 shrink-0">
+                <div class="w-12 h-12 rounded-full overflow-hidden border-2 ${
+                  active ? 'border-gold shadow-sm' : 'border-neutral-200'
+                }">
+                  ${avatarInner}
+                </div>
+                <button type="button" onclick="event.stopPropagation(); triggerStaffPhotoUpload('${st.id}')"
+                  title="ໃສ່ / ປ່ຽນຮູບ ${escapeHtml(st.name)}"
+                  class="absolute -bottom-0.5 -right-0.5 w-5 h-5 rounded-full bg-white border border-gold/60 text-gold-dark hover:bg-gold hover:text-white flex items-center justify-center shadow-sm transition">
+                  <i data-lucide="camera" class="w-3 h-3"></i>
+                </button>
+              </div>
+              <span class="text-xs font-bold leading-tight truncate max-w-full px-0.5">${escapeHtml(st.name)}</span>
+            </div>
+          `;
+        })
+        .join('');
+      refreshIcons();
+    }
+
+    // ==================== STAFF PROFILE PHOTO UPLOAD ====================
+    function resizeImageToSquareAvatar(file) {
+      return new Promise((resolve, reject) => {
+        const reader = new FileReader();
+        reader.onerror = reject;
+        reader.onload = (e) => {
+          const img = new Image();
+          img.onerror = reject;
+          img.onload = () => {
+            const size = 160;
+            const canvas = document.createElement('canvas');
+            canvas.width = size;
+            canvas.height = size;
+            const ctx = canvas.getContext('2d');
+            // ຕັດຮູບເປັນສີ່ຫຼ່ຽມຈະຕຸລັດກາງພາບ (Center Crop)
+            const minSide = Math.min(img.width, img.height);
+            const sx = (img.width - minSide) / 2;
+            const sy = (img.height - minSide) / 2;
+            ctx.drawImage(img, sx, sy, minSide, minSide, 0, 0, size, size);
+            resolve(canvas.toDataURL('image/jpeg', 0.72));
+          };
+          img.src = e.target.result;
+        };
+        reader.readAsDataURL(file);
+      });
+    }
+
+    window.triggerStaffPhotoUpload = function (staffId) {
+      avatarUploadTargetId = staffId;
+      const input = document.getElementById('staff-avatar-file-input');
+      if (input) {
+        input.value = '';
+        input.click();
+      }
+    };
+
+    window.clearNewStaffAvatar = function () {
+      pendingNewStaffAvatar = '';
+      const preview = document.getElementById('new-staff-avatar-preview');
+      const clearBtn = document.getElementById('btn-clear-new-avatar');
+      if (preview) {
+        preview.innerHTML = '<i data-lucide="camera" class="w-4 h-4 text-gold-dark"></i>';
+      }
+      if (clearBtn) clearBtn.classList.add('hidden');
+      refreshIcons();
+    };
+
+    window.handleStaffAvatarUpload = async function (event) {
+      const file = event.target.files?.[0];
+      if (!file || !avatarUploadTargetId) return;
+      try {
+        const dataUrl = await resizeImageToSquareAvatar(file);
+
+        // ກໍລະນີເລືອກຮູບສຳລັບຟອມເພີ່ມພະນັກງານໃໝ່
+        if (avatarUploadTargetId === '__NEW__') {
+          pendingNewStaffAvatar = dataUrl;
+          const preview = document.getElementById('new-staff-avatar-preview');
+          const clearBtn = document.getElementById('btn-clear-new-avatar');
+          if (preview) {
+            preview.innerHTML = `<img src="${dataUrl}" alt="New Staff" class="w-full h-full object-cover" />`;
+          }
+          if (clearBtn) clearBtn.classList.remove('hidden');
+          showToast('ເລືອກຮູບພາບສຳເລັດ!', 'success');
+          return;
+        }
+
+        // ກໍລະນີອັບເດດຮູບພະນັກງານທີ່ມີຢູ່ແລ້ວ
+        const st = state.staff.find((s) => s.id === avatarUploadTargetId);
+        if (!st) return;
+        st.avatar = dataUrl;
+        saveLocalState();
+        renderAll();
+
+        if (isGAS) {
+          await gasCall('apiSaveStaff', st);
+        } else if (db && currentUser && fbFns) {
+          await fbFns.setDoc(fbFns.doc(db, 'artifacts', appId, 'public', 'data', 'staff', st.id), st);
+        }
+        showToast(`ອັບເດດຮູບພາບຂອງ "${st.name}" ສຳເລັດ!`, 'success');
+      } catch (err) {
+        console.error(err);
+        showToast('ບໍ່ສາມາດອັບໂຫຼດຮູບພາບໄດ້', 'error');
+      }
+    };
+
+    window.removeStaffPhoto = function (staffId) {
+      const st = state.staff.find((s) => s.id === staffId);
+      if (!st || !st.avatar) return;
+      openConfirmModal('ລຶບຮູບພະນັກງານ', `ທ່ານຕ້ອງການລຶບຮູບພາບຂອງ "${st.name}" ແທ້ບໍ່?`, async () => {
+        st.avatar = '';
+        saveLocalState();
+        renderAll();
+        try {
+          if (isGAS) {
+            await gasCall('apiSaveStaff', st);
+          } else if (db && currentUser && fbFns) {
+            await fbFns.setDoc(fbFns.doc(db, 'artifacts', appId, 'public', 'data', 'staff', st.id), st);
+          }
+          showToast('ລຶບຮູບພາບແລ້ວ', 'success');
+        } catch (e) {
+          showToast('ເກີດຂໍ້ຜິດພາດ', 'error');
+        }
+      });
+    };
+
+    // ==================== GPS VERIFICATION (REAL GPS ONLY) ====================
+    function haversineMeters(lat1, lon1, lat2, lon2) {
+      const R = 6371000;
+      const toRad = (deg) => (deg * Math.PI) / 180;
+      const dLat = toRad(lat2 - lat1);
+      const dLon = toRad(lon2 - lon1);
+      const a =
+        Math.sin(dLat / 2) * Math.sin(dLat / 2) +
+        Math.cos(toRad(lat1)) * Math.cos(toRad(lat2)) * Math.sin(dLon / 2) * Math.sin(dLon / 2);
+      const c = 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a));
+      return Math.round(R * c);
+    }
+
+    function updateGpsRadiusBadge() {
+      const badge = document.getElementById('gps-radius-badge');
+      if (badge) {
+        badge.textContent = `${Number(state.settings.allowedRadius || 20)} ມ.`;
+      }
+    }
+
+    window.checkGpsLocation = function () {
+      const statusEl = document.getElementById('gps-status-text');
+      updateGpsRadiusBadge();
+      if (!navigator.geolocation) {
+        state.gpsValid = false;
+        state.gpsText = 'ອຸປະກອນບໍ່ຮອງຮັບ GPS';
+        if (statusEl) {
+          statusEl.className = 'text-[11px] text-rose-600 font-medium leading-snug';
+          statusEl.textContent = '✗ ບຣາວເຊີນີ້ບໍ່ຮອງຮັບ GPS ກະລຸນາເປີດຜ່ານມືຖື';
+        }
+        return;
+      }
+
+      if (statusEl) {
+        statusEl.className = 'text-[11px] text-neutral-500 leading-snug';
+        statusEl.textContent = 'ກຳລັງດຶງພິກັດ GPS ຈິງ...';
+      }
+
+      navigator.geolocation.getCurrentPosition(
+        (pos) => {
+          const lat = pos.coords.latitude;
+          const lng = pos.coords.longitude;
+          const dist = haversineMeters(
+            lat,
+            lng,
+            Number(state.settings.shopLat),
+            Number(state.settings.shopLng)
+          );
+          const allowed = Number(state.settings.allowedRadius || 20);
+          state.gpsCoords = { lat, lng };
+          state.gpsDistance = dist;
+          state.gpsValid = dist <= allowed;
+
+          if (state.gpsValid) {
+            state.gpsText = `ພາຍໃນຮ້ານ (${dist} ມ.)`;
+            if (statusEl) {
+              statusEl.className = 'text-[11px] text-emerald-700 font-semibold leading-snug';
+              statusEl.textContent = `✓ ຢູ່ພາຍໃນລັດສະໝີຮ້ານ (${dist} ມ. / ອະນຸຍາດ ${allowed} ມ.)`;
+            }
+          } else {
+            state.gpsText = `ນອກພື້ນທີ່ (${dist} ມ.)`;
+            if (statusEl) {
+              statusEl.className = 'text-[11px] text-rose-600 font-semibold leading-snug';
+              statusEl.textContent = `✗ ຢູ່ໄກຈາກຮ້ານ ${dist} ມ. (ຕ້ອງຢູ່ພາຍໃນ ${allowed} ມ.)`;
+            }
+          }
+        },
+        (err) => {
+          state.gpsValid = false;
+          state.gpsText = 'ບໍ່ສາມາດເຂົ້າເຖິງ GPS ໄດ້';
+          if (statusEl) {
+            statusEl.className = 'text-[11px] text-rose-600 font-medium leading-snug';
+            statusEl.textContent =
+              err.code === 1
+                ? '✗ ກະລຸນາອະນຸຍາດການເຂົ້າເຖິງຕຳແໜ່ງ (Location Permission)'
+                : '✗ ບໍ່ພົບສັນຍານ GPS ກະລຸນາກົດ "ກວດໃໝ່"';
+          }
+        },
+        { enableHighAccuracy: true, timeout: 12000, maximumAge: 0 }
+      );
+    };
+
+    // ==================== CAMERA & WATERMARKED SELFIE ====================
+    function setCameraBoxExpanded(expanded) {
+      const layout = document.getElementById('camera-layout');
+      const box = document.getElementById('camera-box');
+      if (!layout || !box) return;
+      if (expanded) {
+        layout.className = 'flex flex-col gap-2';
+        box.className =
+          'relative w-full aspect-[4/3] bg-neutral-900 rounded-xl overflow-hidden flex items-center justify-center border border-gold/30 transition-all';
+      } else {
+        layout.className = 'flex items-center gap-2.5';
+        box.className =
+          'relative w-20 h-20 bg-neutral-900 rounded-xl overflow-hidden flex items-center justify-center shrink-0 border border-gold/30 transition-all';
+      }
+    }
+
+    function stopCamera() {
+      if (cameraStream) {
+        cameraStream.getTracks().forEach((t) => t.stop());
+        cameraStream = null;
+      }
+      const video = document.getElementById('camera-video');
+      const snapBtn = document.getElementById('btn-snap-photo');
+      if (video) {
+        video.srcObject = null;
+        video.classList.add('hidden');
+      }
+      if (snapBtn) snapBtn.disabled = true;
+    }
+
+    window.startCamera = async function () {
+      try {
+        stopCamera();
+        if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
+          showToast('ອຸປະກອນບໍ່ຮອງຮັບກ້ອງ ກະລຸນາໃຊ້ປຸ່ມ "ອັບໂຫຼດ"', 'error');
+          return;
+        }
+        cameraStream = await navigator.mediaDevices.getUserMedia({
+          video: { facingMode: 'user', width: { ideal: 640 }, height: { ideal: 480 } },
+          audio: false,
+        });
+        setCameraBoxExpanded(true);
+        const video = document.getElementById('camera-video');
+        const preview = document.getElementById('captured-preview');
+        const placeholder = document.getElementById('camera-placeholder');
+        const snapBtn = document.getElementById('btn-snap-photo');
+
+        if (preview) preview.classList.add('hidden');
+        if (placeholder) placeholder.classList.add('hidden');
+        if (video) {
+          video.srcObject = cameraStream;
+          video.classList.remove('hidden');
+        }
+        if (snapBtn) snapBtn.disabled = false;
+      } catch (e) {
+        console.error(e);
+        showToast('ບໍ່ສາມາດເປີດກ້ອງໄດ້ ກະລຸນາອະນຸຍາດກ້ອງ ຫຼື ໃຊ້ "ອັບໂຫຼດ"', 'error');
+      }
+    };
+
+    function applyWatermarkToCanvas(drawSourceFn, srcW, srcH) {
+      const canvas = document.getElementById('watermark-canvas');
+      const maxW = 480;
+      const scale = Math.min(1, maxW / Math.max(1, srcW));
+      const w = Math.round(srcW * scale);
+      const h = Math.round(srcH * scale);
+      canvas.width = w;
+      canvas.height = h;
+
+      const ctx = canvas.getContext('2d');
+      drawSourceFn(ctx, w, h);
+
+      const staffObj = state.staff.find((s) => s.id === state.selectedStaffId);
+      const now = new Date();
+      const actionLabel = state.checkAction === 'IN' ? 'ເຂົ້າວຽກ' : 'ເລີກວຽກ';
+      const line1 = `TRIO BEAUTY & RELAX • ${staffObj ? staffObj.name : ''}`;
+      const line2 = `${actionLabel} (ກະ ${state.selectedShift}) | ${getTodayISO(now)} ${getCurrentTimeStr(now)}`;
+      const line3 = state.gpsText || 'GPS';
+
+      const barH = 62;
+      ctx.fillStyle = 'rgba(20, 20, 20, 0.72)';
+      ctx.fillRect(0, h - barH, w, barH);
+      ctx.fillStyle = '#D4AF37';
+      ctx.fillRect(0, h - barH, w, 2);
+
+      ctx.fillStyle = '#E5C98B';
+      ctx.font = 'bold 13px "Noto Sans Lao", sans-serif';
+      ctx.fillText(line1, 10, h - 41);
+
+      ctx.fillStyle = '#FFFFFF';
+      ctx.font = '12px "Noto Sans Lao", sans-serif';
+      ctx.fillText(line2, 10, h - 24);
+
+      ctx.fillStyle = '#D4D4D4';
+      ctx.font = '11px "Noto Sans Lao", sans-serif';
+      ctx.fillText(line3, 10, h - 9);
+
+      return canvas.toDataURL('image/jpeg', 0.68);
+    }
+
+    function setCapturedPhoto(dataUrl) {
+      state.capturedPhoto = dataUrl;
+      stopCamera();
+      setCameraBoxExpanded(false);
+
+      const preview = document.getElementById('captured-preview');
+      const placeholder = document.getElementById('camera-placeholder');
+      const badge = document.getElementById('photo-status-badge');
+
+      if (preview) {
+        preview.src = dataUrl;
+        preview.classList.remove('hidden');
+      }
+      if (placeholder) placeholder.classList.add('hidden');
+      if (badge) {
+        badge.className = 'text-[10px] px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-700 font-semibold';
+        badge.textContent = '✓ ມີຮູບແລ້ວ';
+      }
+    }
+
+    window.captureSelfie = function () {
+      const video = document.getElementById('camera-video');
+      if (!video || !video.videoWidth) {
+        showToast('ກະລຸນາເປີດກ້ອງກ່ອນ', 'error');
+        return;
+      }
+      const dataUrl = applyWatermarkToCanvas(
+        (ctx, w, h) => ctx.drawImage(video, 0, 0, w, h),
+        video.videoWidth,
+        video.videoHeight
+      );
+      setCapturedPhoto(dataUrl);
+      showToast('ຖ່າຍຮູບເຊວຟີສຳເລັດ!', 'success');
+    };
+
+    window.handleFileUpload = function (event) {
+      const file = event.target.files?.[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = (e) => {
+        const img = new Image();
+        img.onload = () => {
+          const dataUrl = applyWatermarkToCanvas(
+            (ctx, w, h) => ctx.drawImage(img, 0, 0, w, h),
+            img.width,
+            img.height
+          );
+          setCapturedPhoto(dataUrl);
+          showToast('ອັບໂຫຼດຮູບສຳເລັດ!', 'success');
+        };
+        img.src = e.target.result;
+      };
+      reader.readAsDataURL(file);
+    };
+
+    window.generateDemoSelfie = function () {
+      const staffObj = state.staff.find((s) => s.id === state.selectedStaffId);
+      const dataUrl = applyWatermarkToCanvas(
+        (ctx, w, h) => {
+          const grad = ctx.createLinearGradient(0, 0, w, h);
+          grad.addColorStop(0, '#FBF7EE');
+          grad.addColorStop(1, '#E5C98B');
+          ctx.fillStyle = grad;
+          ctx.fillRect(0, 0, w, h);
+
+          ctx.fillStyle = '#FFFFFF';
+          ctx.beginPath();
+          ctx.arc(w / 2, h / 2 - 22, 58, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.lineWidth = 3;
+          ctx.strokeStyle = '#C5A059';
+          ctx.stroke();
+
+          ctx.fillStyle = '#9E7B38';
+          ctx.font = 'bold 28px "Noto Sans Lao", sans-serif';
+          ctx.textAlign = 'center';
+          ctx.fillText(staffObj ? staffObj.name : 'TRIO', w / 2, h / 2 - 12);
+          ctx.textAlign = 'left';
+        },
+        400,
+        300
+      );
+      setCapturedPhoto(dataUrl);
+      showToast('ສ້າງຮູບຕົວຢ່າງສຳເລັດ!', 'success');
+    };
+
+    // ==================== QR SCANNER ====================
+    window.openQrScanner = function () {
+      const modal = document.getElementById('qr-modal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+      refreshIcons();
+
+      try {
+        if (window.Html5Qrcode) {
+          html5QrScanner = new window.Html5Qrcode('qr-reader');
+          html5QrScanner
+            .start(
+              { facingMode: 'environment' },
+              { fps: 10, qrbox: { width: 200, height: 200 } },
+              (decodedText) => {
+                if (decodedText) {
+                  state.qrVerified = true;
+                  document.getElementById('qr-verified-badge')?.classList.remove('hidden');
+                  closeQrScanner();
+                  showToast('ສະແກນ QR ຮ້ານສຳເລັດ!', 'success');
+                }
+              },
+              () => {}
+            )
+            .catch(() => {
+              // Camera permission unavailable, user can click demo button
+            });
+        }
+      } catch (e) {
+        console.warn('QR Scanner init skipped:', e);
+      }
+    };
+
+    window.closeQrScanner = function () {
+      if (html5QrScanner) {
+        try {
+          html5QrScanner.stop().catch(() => {});
+        } catch (e) {
+          // ignore
+        }
+        html5QrScanner = null;
+      }
+      const modal = document.getElementById('qr-modal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    };
+
+    window.simulateQrScan = function () {
+      state.qrVerified = true;
+      document.getElementById('qr-verified-badge')?.classList.remove('hidden');
+      closeQrScanner();
+      showToast('ຢືນຢັນ QR Code ຮ້ານ ທຣີໂອ ແລ້ວ!', 'success');
+    };
+
+    // ==================== SUBMIT CHECK-IN / CHECK-OUT ====================
+    window.submitCheckIn = async function () {
+      const staffObj = state.staff.find((s) => s.id === state.selectedStaffId);
+      if (!staffObj) {
+        showToast('ກະລຸນາເລືອກພະນັກງານ', 'error');
+        return;
+      }
+
+      if (!state.gpsValid) {
+        showToast(`ຕ້ອງຢູ່ພາຍໃນລັດສະໝີຮ້ານ ${state.settings.allowedRadius || 20} ແມັດ ຈຶ່ງຈະເຊັກອິນໄດ້`, 'error');
+        checkGpsLocation();
+        return;
+      }
+
+      const btn = document.getElementById('btn-submit-checkin');
+      if (btn) btn.disabled = true;
+
+      const now = new Date();
+      const lateMinutes = state.checkAction === 'IN' ? calculateLateMinutes(state.selectedShift, now) : 0;
+      const record = {
+        date: getTodayISO(now),
+        time: getCurrentTimeStr(now),
+        staffId: staffObj.id,
+        staffName: staffObj.name,
+        action: state.checkAction,
+        shift: state.selectedShift,
+        lateMinutes,
+        gpsText: state.gpsText,
+        qrVerified: state.qrVerified,
+        timestamp: now.getTime(),
+        photo: state.capturedPhoto || '',
+      };
+
+      try {
+        if (isGAS) {
+          const saved = await gasCall('apiAddAttendance', record);
+          state.attendance.unshift(saved);
+          saveLocalState();
+        } else if (db && currentUser && fbFns) {
+          await fbFns.addDoc(fbFns.collection(db, 'artifacts', appId, 'public', 'data', 'attendance'), record);
+        } else {
+          state.attendance.unshift({ id: 'local_' + Date.now(), ...record });
+          saveLocalState();
+        }
+
+        // Reset selfie & QR badge after successful submission
+        state.capturedPhoto = '';
+        state.qrVerified = false;
+        document.getElementById('qr-verified-badge')?.classList.add('hidden');
+        const preview = document.getElementById('captured-preview');
+        const placeholder = document.getElementById('camera-placeholder');
+        const badge = document.getElementById('photo-status-badge');
+        if (preview) {
+          preview.src = '';
+          preview.classList.add('hidden');
+        }
+        if (placeholder) placeholder.classList.remove('hidden');
+        if (badge) {
+          badge.className = 'text-[10px] px-2 py-0.5 rounded-full bg-neutral-200 text-neutral-600 font-medium';
+          badge.textContent = 'ຍັງບໍ່ມີຮູບ';
+        }
+
+        renderTodayFeed();
+        renderHistoryTab();
+        if (state.adminUnlocked && state.adminSubTab === 'payroll') renderPayrollTab();
+
+        const label = record.action === 'IN' ? 'ເຂົ້າວຽກ' : 'ເລີກວຽກ';
+        showToast(`ບັນທຶກ ${label} ຂອງ ${staffObj.name} ສຳເລັດ!`, 'success');
+      } catch (e) {
+        console.error(e);
+        showToast('ບໍ່ສາມາດບັນທຶກການເຊັກອິນໄດ້ ກະລຸນາລອງໃໝ່', 'error');
+      } finally {
+        if (btn) btn.disabled = false;
+      }
+    };
+
+    function renderTodayFeed() {
+      const today = getTodayISO();
+      const todayItems = state.attendance.filter((a) => a.date === today);
+      const countEl = document.getElementById('today-count');
+      const feedEl = document.getElementById('today-feed');
+      if (countEl) countEl.textContent = `${todayItems.length} ລາຍການ`;
+      if (!feedEl) return;
+
+      if (todayItems.length === 0) {
+        feedEl.innerHTML = '<p class="text-xs text-neutral-400 text-center py-3">ຍັງບໍ່ມີການເຊັກອິນໃນມື້ນີ້</p>';
+        return;
+      }
+      feedEl.innerHTML = todayItems.map(renderAttendanceCard).join('');
+      refreshIcons();
+    }
+
+    function renderAttendanceCard(item) {
+      const isIn = item.action === 'IN';
+      const lateBadge =
+        isIn && item.lateMinutes > 0
+          ? `<span class="text-[10px] px-2 py-0.5 rounded-full bg-amber-100 text-amber-800 font-semibold">ຊ້າ ${item.lateMinutes} ນາທີ</span>`
+          : isIn
+          ? `<span class="text-[10px] px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-700 font-semibold">ຕົງເວລາ</span>`
+          : '';
+      const staffMatch = state.staff.find((s) => s.id === item.staffId);
+      const fallbackAvatar = staffMatch && staffMatch.avatar ? staffMatch.avatar : '';
+      const thumb = item.photo
+        ? `<img src="${item.photo}" alt="Selfie" onclick="openLightbox(this.src)" class="w-12 h-12 rounded-xl object-cover border border-gold/40 cursor-pointer shrink-0" />`
+        : fallbackAvatar
+        ? `<img src="${fallbackAvatar}" alt="${escapeHtml(item.staffName)}" class="w-12 h-12 rounded-xl object-cover border border-gold/30 shrink-0" />`
+        : `<div class="w-12 h-12 rounded-xl bg-gold-pale border border-gold/30 flex items-center justify-center text-gold-dark font-bold text-xs shrink-0">${escapeHtml(
+            getAvatarLabel(item.staffName || '?')
+          )}</div>`;
+
+      return `
+        <div class="flex items-center gap-3 p-3 rounded-xl bg-white border border-neutral-100 shadow-sm">
+          ${thumb}
+          <div class="flex-1 min-w-0">
+            <div class="flex items-center justify-between gap-1">
+              <span class="font-bold text-sm text-charcoal truncate">${escapeHtml(item.staffName)}</span>
+              <span class="text-[10px] font-bold px-2 py-0.5 rounded-full ${
+                isIn ? 'bg-emerald-600 text-white' : 'bg-rose-600 text-white'
+              }">${isIn ? 'ເຂົ້າວຽກ' : 'ເລີກວຽກ'}</span>
+            </div>
+            <div class="text-[11px] text-neutral-500 mt-0.5 flex flex-wrap items-center gap-x-2 gap-y-0.5">
+              <span>${escapeHtml(item.date)} • ${escapeHtml(item.time)}</span>
+              <span>ກະ ${escapeHtml(item.shift)}</span>
+              ${lateBadge}
+            </div>
+            <div class="text-[10px] text-neutral-400 truncate mt-0.5">${escapeHtml(item.gpsText || '')}</div>
+          </div>
+        </div>
+      `;
+    }
+
+    // ==================== SECTION 2: LEAVE MANAGEMENT ====================
+    window.renderLeaveTab = function () {
+      const monthInput = document.getElementById('leave-month-filter');
+      if (monthInput && !monthInput.value) monthInput.value = getCurrentMonthISO();
+      const month = monthInput ? monthInput.value : getCurrentMonthISO();
+
+      const dateInput = document.getElementById('leave-date-input');
+      if (dateInput && !dateInput.value) dateInput.value = getTodayISO();
+
+      const staffSel = document.getElementById('leave-staff-select');
+      if (staffSel) {
+        const prevVal = staffSel.value;
+        staffSel.innerHTML = state.staff
+          .map((s) => `<option value="${s.id}">${escapeHtml(s.name)}</option>`)
+          .join('');
+        if (prevVal && state.staff.some((s) => s.id === prevVal)) staffSel.value = prevVal;
+      }
+
+      const quotaMax = Number(state.settings.leaveQuotaPerMonth || 4);
+      const monthLeaves = state.leaves.filter((l) => (l.date || '').startsWith(month));
+
+      const quotaGrid = document.getElementById('leave-quota-grid');
+      if (quotaGrid) {
+        quotaGrid.innerHTML = state.staff
+          .map((st) => {
+            const used = monthLeaves.filter((l) => l.staffId === st.id).length;
+            const remain = Math.max(0, quotaMax - used);
+            const over = used > quotaMax;
+            return `
+              <div class="p-3 rounded-xl bg-white border ${
+                over ? 'border-red-300 bg-red-50/40' : 'border-gold/25'
+              } space-y-1">
+                <div class="flex items-center justify-between">
+                  <span class="font-bold text-sm text-charcoal">${escapeHtml(st.name)}</span>
+                  <span class="text-[11px] font-bold ${over ? 'text-red-600' : 'text-gold-dark'}">${used}/${quotaMax} ມື້</span>
+                </div>
+                <div class="w-full h-1.5 bg-neutral-100 rounded-full overflow-hidden">
+                  <div class="h-full ${over ? 'bg-red-500' : 'bg-gold'}" style="width:${Math.min(
+                    100,
+                    (used / Math.max(1, quotaMax)) * 100
+                  )}%"></div>
+                </div>
+                <div class="text-[10px] ${over ? 'text-red-600 font-semibold' : 'text-neutral-500'}">
+                  ${over ? `ເກີນໂຄຕ້າ ${used - quotaMax} ມື້` : `ຄົງເຫຼືອ ${remain} ມື້`}
+                </div>
+              </div>
+            `;
+          })
+          .join('');
+      }
+
+      const listEl = document.getElementById('leave-list');
+      if (listEl) {
+        if (monthLeaves.length === 0) {
+          listEl.innerHTML = '<p class="text-xs text-neutral-400 text-center py-4">ບໍ່ມີລາຍການລາພັກໃນເດືອນນີ້</p>';
+        } else {
+          listEl.innerHTML = monthLeaves
+            .map(
+              (lv) => `
+              <div class="flex items-center justify-between gap-2 p-3 rounded-xl bg-white border border-neutral-100 shadow-sm">
+                <div>
+                  <div class="font-bold text-xs text-charcoal">
+                    ${escapeHtml(lv.staffName)}
+                    <span class="ml-1.5 px-2 py-0.5 rounded-full bg-gold-pale text-gold-dark text-[10px]">${escapeHtml(lv.type)}</span>
+                  </div>
+                  <div class="text-[11px] text-neutral-500 mt-0.5">${escapeHtml(lv.date)} ${
+                lv.note ? '• ' + escapeHtml(lv.note) : ''
+              }</div>
+                </div>
+                <button type="button" onclick="deleteLeave('${lv.id}')"
+                  class="p-2 rounded-lg text-neutral-400 hover:text-red-600 hover:bg-red-50 transition">
+                  <i data-lucide="trash-2" class="w-4 h-4"></i>
+                </button>
+              </div>
+            `
+            )
+            .join('');
+        }
+      }
+      refreshIcons();
+    };
+
+    window.submitLeave = async function () {
+      const staffId = document.getElementById('leave-staff-select').value;
+      const date = document.getElementById('leave-date-input').value;
+      const type = document.getElementById('leave-type-select').value;
+      const note = document.getElementById('leave-note-input').value.trim();
+      const staffObj = state.staff.find((s) => s.id === staffId);
+      if (!staffObj || !date) {
+        showToast('ກະລຸນາເລືອກພະນັກງານ ແລະ ວັນທີລາ', 'error');
+        return;
+      }
+
+      const record = { staffId, staffName: staffObj.name, date, type, note, createdAt: Date.now() };
+      try {
+        if (isGAS) {
+          const saved = await gasCall('apiAddLeave', record);
+          state.leaves.unshift(saved);
+          saveLocalState();
+          renderLeaveTab();
+        } else if (db && currentUser && fbFns) {
+          await fbFns.addDoc(fbFns.collection(db, 'artifacts', appId, 'public', 'data', 'leaves'), record);
+        } else {
+          state.leaves.unshift({ id: 'local_l_' + Date.now(), ...record });
+          saveLocalState();
+          renderLeaveTab();
+        }
+        document.getElementById('leave-note-input').value = '';
+        showToast('ບັນທຶກການລາພັກສຳເລັດ!', 'success');
+      } catch (e) {
+        showToast('ບໍ່ສາມາດບັນທຶກໄດ້', 'error');
+      }
+    };
+
+    window.deleteLeave = function (id) {
+      openConfirmModal('ລຶບລາຍການລາພັກ', 'ທ່ານຕ້ອງການລຶບລາຍການລາພັກນີ້ແທ້ບໍ່?', async () => {
+        try {
+          if (isGAS) {
+            await gasCall('apiDeleteLeave', id);
+            state.leaves = state.leaves.filter((l) => l.id !== id);
+            saveLocalState();
+            renderLeaveTab();
+          } else if (db && currentUser && fbFns) {
+            await fbFns.deleteDoc(fbFns.doc(db, 'artifacts', appId, 'public', 'data', 'leaves', id));
+          } else {
+            state.leaves = state.leaves.filter((l) => l.id !== id);
+            saveLocalState();
+            renderLeaveTab();
+          }
+          showToast('ລຶບລາຍການແລ້ວ', 'success');
+        } catch (e) {
+          showToast('ເກີດຂໍ້ຜິດພາດ', 'error');
+        }
+      });
+    };
+
+    // ==================== SECTION 3: HISTORY & CSV EXPORT ====================
+    window.renderHistoryTab = function () {
+      const monthInput = document.getElementById('history-month-filter');
+      if (monthInput && !monthInput.value) monthInput.value = getCurrentMonthISO();
+      const month = monthInput ? monthInput.value : getCurrentMonthISO();
+
+      const staffFilter = document.getElementById('history-staff-filter');
+      if (staffFilter) {
+        const prev = staffFilter.value || 'ALL';
+        staffFilter.innerHTML =
+          '<option value="ALL">ທັງໝົດ</option>' +
+          state.staff.map((s) => `<option value="${s.id}">${escapeHtml(s.name)}</option>`).join('');
+        staffFilter.value = prev;
+      }
+      const selectedStaff = staffFilter ? staffFilter.value : 'ALL';
+
+      const filtered = state.attendance.filter((a) => {
+        const matchMonth = !month || (a.date || '').startsWith(month);
+        const matchStaff = selectedStaff === 'ALL' || a.staffId === selectedStaff;
+        return matchMonth && matchStaff;
+      });
+
+      const listEl = document.getElementById('history-list');
+      if (!listEl) return;
+      if (filtered.length === 0) {
+        listEl.innerHTML = '<p class="text-xs text-neutral-400 text-center py-6">ບໍ່ພົບຂໍ້ມູນປະຫວັດໃນເງື່ອນໄຂທີ່ເລືອກ</p>';
+        return;
+      }
+      listEl.innerHTML = filtered.map(renderAttendanceCard).join('');
+      refreshIcons();
+    };
+
+    function downloadCSV(filename, headers, rows) {
+      const csvLines = [headers, ...rows].map((row) =>
+        row.map((cell) => `"${String(cell ?? '').replace(/"/g, '""')}"`).join(',')
+      );
+      const blob = new Blob(['\uFEFF' + csvLines.join('\r\n')], { type: 'text/csv;charset=utf-8;' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = filename;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+    }
+
+    window.exportAttendanceCSV = function () {
+      const month = document.getElementById('history-month-filter')?.value || getCurrentMonthISO();
+      const selectedStaff = document.getElementById('history-staff-filter')?.value || 'ALL';
+      const filtered = state.attendance.filter((a) => {
+        const matchMonth = !month || (a.date || '').startsWith(month);
+        const matchStaff = selectedStaff === 'ALL' || a.staffId === selectedStaff;
+        return matchMonth && matchStaff;
+      });
+      const headers = ['ວັນທີ', 'ເວລາ', 'ພະນັກງານ', 'ປະເພດ', 'ກະ', 'ມາຊ້າ (ນາທີ)', 'GPS', 'ຢືນຢັນ QR'];
+      const rows = filtered.map((a) => [
+        a.date,
+        a.time,
+        a.staffName,
+        a.action === 'IN' ? 'ເຂົ້າວຽກ' : 'ເລີກວຽກ',
+        `ກະ ${a.shift}`,
+        a.lateMinutes || 0,
+        a.gpsText || '',
+        a.qrVerified ? 'ຢືນຢັນແລ້ວ' : 'ບໍ່ໄດ້ສະແກນ',
+      ]);
+      downloadCSV(`trio_attendance_${month}.csv`, headers, rows);
+      showToast('ສົ່ງອອກໄຟລ໌ CSV ສຳເລັດ!', 'success');
+    };
+
+    // ==================== SECTION 4: ADMIN PIN & SUB-TABS ====================
+    function renderAdminView() {
+      const pinScreen = document.getElementById('admin-pin-screen');
+      const content = document.getElementById('admin-content');
+      if (!pinScreen || !content) return;
+      if (state.adminUnlocked) {
+        pinScreen.classList.add('hidden');
+        content.classList.remove('hidden');
+        switchAdminSubTab(state.adminSubTab);
+      } else {
+        pinScreen.classList.remove('hidden');
+        content.classList.add('hidden');
+        updatePinDots();
+      }
+    }
+
+    function updatePinDots() {
+      for (let i = 0; i < 4; i++) {
+        const dot = document.getElementById(`pin-dot-${i}`);
+        if (!dot) continue;
+        dot.className =
+          i < state.enteredPin.length
+            ? 'w-3.5 h-3.5 rounded-full border-2 border-gold bg-gold transition-all scale-110'
+            : 'w-3.5 h-3.5 rounded-full border-2 border-gold/60 bg-white transition-all';
+      }
+    }
+
+    window.enterPin = function (digit) {
+      if (state.enteredPin.length >= 4) return;
+      state.enteredPin += digit;
+      const errEl = document.getElementById('pin-error');
+      if (errEl) errEl.textContent = '';
+      updatePinDots();
+
+      if (state.enteredPin.length === 4) {
+        const expected = String(state.settings.adminPin || '1234');
+        if (state.enteredPin === expected) {
+          state.adminUnlocked = true;
+          state.enteredPin = '';
+          renderAdminView();
+          showToast('ເຂົ້າສູ່ລະບົບແອັດມິນສຳເລັດ!', 'success');
+        } else {
+          if (errEl) errEl.textContent = 'ລະຫັດ PIN ບໍ່ຖືກຕ້ອງ ກະລຸນາລອງໃໝ່';
+          setTimeout(() => {
+            state.enteredPin = '';
+            updatePinDots();
+          }, 450);
+        }
+      }
+    };
+
+    window.clearPin = function () {
+      state.enteredPin = '';
+      const errEl = document.getElementById('pin-error');
+      if (errEl) errEl.textContent = '';
+      updatePinDots();
+    };
+
+    window.backspacePin = function () {
+      state.enteredPin = state.enteredPin.slice(0, -1);
+      updatePinDots();
+    };
+
+    window.lockAdmin = function () {
+      state.adminUnlocked = false;
+      state.enteredPin = '';
+      renderAdminView();
+    };
+
+    window.switchAdminSubTab = function (sub) {
+      state.adminSubTab = sub;
+      ['payroll', 'staff', 'settings'].forEach((s) => {
+        document.getElementById(`admin-sub-${s}`)?.classList.toggle('hidden', s !== sub);
+        const btn = document.getElementById(`subtab-btn-${s}`);
+        if (btn) {
+          btn.className =
+            s === sub
+              ? 'py-1.5 rounded-lg text-[11px] font-bold bg-white text-gold-dark shadow-sm transition'
+              : 'py-1.5 rounded-lg text-[11px] font-semibold text-neutral-500 transition';
+        }
+      });
+
+      if (sub === 'payroll') renderPayrollTab();
+      if (sub === 'staff') renderAdminStaffTab();
+      if (sub === 'settings') populateSettingsForm();
+      refreshIcons();
+    };
+
+    // ==================== PAYROLL CALCULATION & PAYSLIP ====================
+    function calculateStaffPayroll(month, staffObj) {
+      const key = `${month}_${staffObj.id}`;
+      const vars = state.payrollVars[key] || {};
+
+      const monthAtt = state.attendance.filter(
+        (a) => a.staffId === staffObj.id && (a.date || '').startsWith(month)
+      );
+      const checkIns = monthAtt.filter((a) => a.action === 'IN');
+      const daysWorked = new Set(checkIns.map((a) => a.date)).size;
+      const totalLateMins = checkIns.reduce((sum, a) => sum + (Number(a.lateMinutes) || 0), 0);
+
+      const leaveDays = state.leaves.filter(
+        (l) => l.staffId === staffObj.id && (l.date || '').startsWith(month)
+      ).length;
+      const quota = Number(state.settings.leaveQuotaPerMonth || 4);
+      const extraLeaveDays = Math.max(0, leaveDays - quota);
+      const manualAbsenceDays = Number(vars.absenceDays || 0);
+      const totalAbsenceDays = manualAbsenceDays + extraLeaveDays;
+      const halfAbsenceDays = Number(vars.halfAbsenceDays || 0);
+
+      const baseSalary = Number(staffObj.baseSalary || 0);
+      const mealAllowance =
+        vars.mealAllowance !== undefined && vars.mealAllowance !== ''
+          ? Number(vars.mealAllowance)
+          : Number(state.settings.mealAllowance || 600000);
+
+      const commBaseRate = Number(state.settings.commissionRate || 5);
+      const salesBase = Number(vars.salesBase || 0);
+      const commBase = Math.round(salesBase * (commBaseRate / 100));
+
+      const sales10 = Number(vars.sales10 || 0);
+      const comm10 = Math.round(sales10 * 0.1);
+
+      const hasComm30 = Boolean(staffObj.hasComm30);
+      const sales30 = hasComm30 ? Number(vars.sales30 || 0) : 0;
+      const comm30 = hasComm30 ? Math.round(sales30 * 0.3) : 0;
+      const totalComm = commBase + comm10 + comm30;
+
+      const autoBonusEligible = totalLateMins === 0 && totalAbsenceDays === 0 && halfAbsenceDays === 0;
+      const bonusEnabled = vars.bonusEnabled !== undefined ? Boolean(vars.bonusEnabled) : autoBonusEligible;
+      const bonusValue =
+        vars.bonusAmount !== undefined && vars.bonusAmount !== ''
+          ? Number(vars.bonusAmount)
+          : Number(state.settings.attendanceBonus || 300000);
+      const bonusAmount = bonusEnabled ? bonusValue : 0;
+
+      const lateDeduct = totalLateMins * Number(state.settings.lateDeductPerMin || 1000);
+      const absenceDeduct = totalAbsenceDays * Number(state.settings.absenceDeductPerDay || 100000);
+      const halfAbsenceRate = Number(state.settings.halfDayAbsenceDeduct || 50000);
+      const halfAbsenceDeduct = halfAbsenceDays * halfAbsenceRate;
+      const advance = Number(vars.advance || 0);
+
+      const totalIncome = baseSalary + mealAllowance + totalComm + bonusAmount;
+      const totalDeduct = lateDeduct + absenceDeduct + halfAbsenceDeduct + advance;
+      const netPay = Math.max(0, totalIncome - totalDeduct);
+
+      return {
+        key,
+        vars,
+        daysWorked,
+        totalLateMins,
+        leaveDays,
+        extraLeaveDays,
+        manualAbsenceDays,
+        totalAbsenceDays,
+        halfAbsenceDays,
+        halfAbsenceRate,
+        halfAbsenceDeduct,
+        baseSalary,
+        mealAllowance,
+        commBaseRate,
+        salesBase,
+        commBase,
+        sales10,
+        comm10,
+        hasComm30,
+        sales30,
+        comm30,
+        totalComm,
+        bonusEnabled,
+        bonusValue,
+        bonusAmount,
+        lateDeduct,
+        absenceDeduct,
+        advance,
+        totalIncome,
+        totalDeduct,
+        netPay,
+      };
+    }
+
+    window.renderPayrollTab = function () {
+      const monthInput = document.getElementById('payroll-month-filter');
+      if (monthInput && !monthInput.value) monthInput.value = getCurrentMonthISO();
+      const month = monthInput ? monthInput.value : getCurrentMonthISO();
+
+      const container = document.getElementById('payroll-cards-container');
+      if (!container) return;
+
+      container.innerHTML = state.staff
+        .map((st) => {
+          const p = calculateStaffPayroll(month, st);
+          return `
+            <div class="bg-white/95 rounded-xl p-3 space-y-2.5 border border-gold/25 shadow-sm">
+              <div class="flex items-center justify-between gap-2 border-b border-gold/20 pb-2">
+                <div>
+                  <h4 class="font-bold text-sm text-charcoal">${escapeHtml(st.name)}</h4>
+                  <p class="text-[10px] text-neutral-500">
+                    ມາ ${p.daysWorked} ມື້ • ຊ້າ ${p.totalLateMins} ນາທີ • ລາ ${p.leaveDays} ມື້
+                  </p>
+                </div>
+                <div class="text-right">
+                  <div class="text-[10px] text-neutral-400">ເງິນເດືອນສຸດທິ</div>
+                  <div class="font-bold text-sm text-gold-dark">${formatLAK(p.netPay)}</div>
+                </div>
+              </div>
+
+              <!-- Meal Allowance, Commissions & Absences -->
+              <div class="grid grid-cols-2 gap-2 text-xs">
+                <div>
+                  <label class="block text-[10px] text-neutral-500 mb-0.5">ເງິນກິນເຂົ້າ (ກີບ/ເດືອນ)</label>
+                  <input type="text" inputmode="numeric" value="${formatNumber(p.mealAllowance)}"
+                    oninput="formatMoneyInput(this)"
+                    onchange="updatePayrollVar('${month}', '${st.id}', 'mealAllowance', parseMoney(this.value))"
+                    class="w-full border border-neutral-200 rounded-lg px-2 py-1.5 bg-white font-medium text-xs" />
+                </div>
+                <div>
+                  <label class="block text-[10px] text-neutral-500 mb-0.5">ຍອດຄອມ ${p.commBaseRate}% (${formatNumber(p.commBase)})</label>
+                  <input type="text" inputmode="numeric" value="${formatNumber(p.salesBase)}"
+                    oninput="formatMoneyInput(this)"
+                    onchange="updatePayrollVar('${month}', '${st.id}', 'salesBase', parseMoney(this.value))"
+                    class="w-full border border-neutral-200 rounded-lg px-2 py-1.5 bg-white font-medium text-xs" />
+                </div>
+                <div>
+                  <label class="block text-[10px] text-neutral-500 mb-0.5">ຍອດຄອມ 10% (${formatNumber(p.comm10)})</label>
+                  <input type="text" inputmode="numeric" value="${formatNumber(p.sales10)}"
+                    oninput="formatMoneyInput(this)"
+                    onchange="updatePayrollVar('${month}', '${st.id}', 'sales10', parseMoney(this.value))"
+                    class="w-full border border-neutral-200 rounded-lg px-2 py-1.5 bg-white font-medium text-xs" />
+                </div>
+                ${
+                  p.hasComm30
+                    ? `
+                  <div>
+                    <label class="block text-[10px] text-gold-dark font-semibold mb-0.5">ຍອດຄອມ 30% (${formatNumber(p.comm30)})</label>
+                    <input type="text" inputmode="numeric" value="${formatNumber(p.sales30)}"
+                      oninput="formatMoneyInput(this)"
+                      onchange="updatePayrollVar('${month}', '${st.id}', 'sales30', parseMoney(this.value))"
+                      class="w-full border border-gold/50 rounded-lg px-2 py-1.5 bg-gold-pale/40 font-medium text-xs" />
+                  </div>
+                `
+                    : ''
+                }
+                <div>
+                  <label class="block text-[10px] text-neutral-500 mb-0.5">ຂາດເຕັມມື້ (ມື້ • 100,000)</label>
+                  <input type="number" min="0" value="${p.manualAbsenceDays}"
+                    onchange="updatePayrollVar('${month}', '${st.id}', 'absenceDays', this.value)"
+                    class="w-full border border-neutral-200 rounded-lg px-2 py-1.5 bg-white font-medium text-xs" />
+                </div>
+                <div>
+                  <label class="block text-[10px] text-rose-600 font-medium mb-0.5">ຂາດເຄິ່ງມື້ (ຄັ້ງ • ${formatNumber(p.halfAbsenceRate)})</label>
+                  <input type="number" min="0" value="${p.halfAbsenceDays}"
+                    onchange="updatePayrollVar('${month}', '${st.id}', 'halfAbsenceDays', this.value)"
+                    class="w-full border border-rose-200 rounded-lg px-2 py-1.5 bg-rose-50/30 font-medium text-xs" />
+                </div>
+                <div class="col-span-2">
+                  <label class="block text-[10px] text-neutral-500 mb-0.5">ເບີກລ່ວງໜ້າ (ກີບ)</label>
+                  <input type="text" inputmode="numeric" value="${formatNumber(p.advance)}"
+                    oninput="formatMoneyInput(this)"
+                    onchange="updatePayrollVar('${month}', '${st.id}', 'advance', parseMoney(this.value))"
+                    class="w-full border border-neutral-200 rounded-lg px-2 py-1.5 bg-white font-medium text-xs" />
+                </div>
+              </div>
+
+              <!-- Bonus Toggle & Editable Amount -->
+              <div class="flex items-center justify-between gap-2 p-2 rounded-xl bg-gold-pale/60 border border-gold/25 text-xs">
+                <label class="flex items-center gap-1.5 cursor-pointer font-semibold text-charcoal">
+                  <input type="checkbox" ${p.bonusEnabled ? 'checked' : ''}
+                    onchange="togglePayrollBonus('${month}', '${st.id}', this.checked)"
+                    class="accent-gold w-4 h-4 rounded" />
+                  <span>ເງິນຂະຫຍັນ</span>
+                </label>
+                <input type="text" inputmode="numeric" value="${formatNumber(p.bonusValue)}" ${p.bonusEnabled ? '' : 'disabled'}
+                  oninput="formatMoneyInput(this)"
+                  onchange="updatePayrollVar('${month}', '${st.id}', 'bonusAmount', parseMoney(this.value))"
+                  class="w-28 text-right border border-gold/40 rounded-lg px-2 py-1 bg-white font-bold text-gold-dark disabled:opacity-40 text-xs" />
+              </div>
+
+              <!-- Summary Footer & Payslip Button -->
+              <div class="flex items-center justify-between pt-0.5 text-[10px] text-neutral-500">
+                <span>ຮັບ: ${formatNumber(p.totalIncome)} | ຫັກ: ${formatNumber(p.totalDeduct)}</span>
+                <button type="button" onclick="openPayslip('${month}', '${st.id}')"
+                  class="px-2.5 py-1.5 rounded-lg btn-gold text-[11px] font-bold flex items-center gap-1">
+                  <i data-lucide="receipt" class="w-3.5 h-3.5"></i>
+                  <span>ໃບສະລິບ</span>
+                </button>
+              </div>
+            </div>
+          `;
+        })
+        .join('');
+      refreshIcons();
+    };
+
+    window.updatePayrollVar = async function (month, staffId, field, value) {
+      const key = `${month}_${staffId}`;
+      const existing = state.payrollVars[key] || {};
+      const numericVal =
+        field === 'absenceDays' || field === 'halfAbsenceDays'
+          ? Math.max(0, Number(value) || 0)
+          : parseMoney(value);
+      const updated = { ...existing, [field]: numericVal };
+      state.payrollVars[key] = updated;
+      saveLocalState();
+      renderPayrollTab();
+      try {
+        if (isGAS) {
+          await gasCall('apiSavePayrollVar', key, updated);
+        } else if (db && currentUser && fbFns) {
+          await fbFns.setDoc(fbFns.doc(db, 'artifacts', appId, 'public', 'data', 'payrollVars', key), updated);
+        }
+      } catch (e) {
+        console.error(e);
+      }
+    };
+
+    window.togglePayrollBonus = async function (month, staffId, checked) {
+      const key = `${month}_${staffId}`;
+      const existing = state.payrollVars[key] || {};
+      const updated = { ...existing, bonusEnabled: Boolean(checked) };
+      state.payrollVars[key] = updated;
+      saveLocalState();
+      renderPayrollTab();
+      try {
+        if (isGAS) {
+          await gasCall('apiSavePayrollVar', key, updated);
+        } else if (db && currentUser && fbFns) {
+          await fbFns.setDoc(fbFns.doc(db, 'artifacts', appId, 'public', 'data', 'payrollVars', key), updated);
+        }
+      } catch (e) {
+        console.error(e);
+      }
+    };
+
+    function buildPayslipHTML(month, staffId, isPrint = false) {
+      const st = state.staff.find((s) => s.id === staffId);
+      if (!st) return '';
+      const p = calculateStaffPayroll(month, st);
+
+      return `
+        <div class="space-y-4 text-charcoal">
+          <div class="text-center border-b-2 border-gold/40 pb-3">
+            <div class="font-serif text-xs tracking-widest text-gold-dark font-bold">TRIO BEAUTY &amp; RELAX</div>
+            <h3 class="font-bold text-lg">ໃບສະລິບເງິນເດືອນ (PAYSLIP)</h3>
+            <p class="text-xs text-neutral-500">ປະຈຳເດືອນ: ${escapeHtml(month)} • ບ້ານວັງວຽງ</p>
+          </div>
+
+          <div class="flex justify-between text-xs bg-gold-pale/60 p-3 rounded-xl border border-gold/25">
+            <div>
+              <div class="text-neutral-500">ຊື່ພະນັກງານ</div>
+              <div class="font-bold text-sm">${escapeHtml(st.name)}</div>
+            </div>
+            <div class="text-right">
+              <div class="text-neutral-500">ສະຖິຕິການມາວຽກ</div>
+              <div class="font-semibold">ມາ ${p.daysWorked} ມື້ • ຊ້າ ${p.totalLateMins} ນາທີ • ລາ ${p.leaveDays} ມື້</div>
+            </div>
+          </div>
+
+          <!-- Earnings -->
+          <div class="space-y-1.5 text-xs">
+            <div class="font-bold text-emerald-700 border-b border-neutral-200 pb-1">ລາຍຮັບ (Earnings)</div>
+            <div class="flex justify-between"><span>ເງິນເດືອນພື້ນຖານ</span><span class="font-semibold">${formatLAK(p.baseSalary)}</span></div>
+            <div class="flex justify-between"><span>ເງິນກິນເຂົ້າປະຈຳເດືອນ</span><span class="font-semibold">${formatLAK(p.mealAllowance)}</span></div>
+            <div class="flex justify-between"><span>ຄ່າຄອມມິດຊັນ ${p.commBaseRate}%</span><span class="font-semibold">${formatLAK(p.commBase)}</span></div>
+            <div class="flex justify-between"><span>ຄ່າຄອມມິດຊັນ 10%</span><span class="font-semibold">${formatLAK(p.comm10)}</span></div>
+            ${
+              p.hasComm30
+                ? `<div class="flex justify-between"><span>ຄ່າຄອມມິດຊັນ 30%</span><span class="font-semibold">${formatLAK(p.comm30)}</span></div>`
+                : ''
+            }
+            <div class="flex justify-between items-center gap-2">
+              <span>ເງິນຂະຫຍັນ ${isPrint ? '' : '(ແກ້ໄຂໄດ້)'}</span>
+              ${
+                isPrint
+                  ? `<span class="font-semibold">${formatLAK(p.bonusAmount)}</span>`
+                  : `<input type="text" inputmode="numeric" value="${formatNumber(p.bonusAmount)}"
+                      oninput="updatePayslipBonus('${month}', '${st.id}', formatMoneyInput(this), false)"
+                      onchange="updatePayslipBonus('${month}', '${st.id}', formatMoneyInput(this), true)"
+                      class="w-32 text-right border border-gold/60 rounded-lg px-2 py-1 bg-gold-pale/40 font-bold text-gold-dark text-xs" />`
+              }
+            </div>
+            <div class="flex justify-between font-bold text-emerald-700 pt-1 border-t border-dashed border-neutral-200">
+              <span>ລວມລາຍຮັບ</span>
+              <span id="payslip-total-income">${formatLAK(p.totalIncome)}</span>
+            </div>
+          </div>
+
+          <!-- Deductions -->
+          <div class="space-y-1.5 text-xs">
+            <div class="font-bold text-rose-700 border-b border-neutral-200 pb-1">ລາຍການຫັກ (Deductions)</div>
+            <div class="flex justify-between"><span>ຫັກມາຊ້າ (${p.totalLateMins} ນາທີ)</span><span class="font-semibold text-rose-600">-${formatLAK(p.lateDeduct)}</span></div>
+            <div class="flex justify-between"><span>ຫັກຂາດວຽກເຕັມມື້ (${p.totalAbsenceDays} ມື້)</span><span class="font-semibold text-rose-600">-${formatLAK(p.absenceDeduct)}</span></div>
+            <div class="flex justify-between"><span>ຫັກຂາດວຽກເຄິ່ງມື້ (${p.halfAbsenceDays} ຄັ້ງ)</span><span class="font-semibold text-rose-600">-${formatLAK(p.halfAbsenceDeduct)}</span></div>
+            <div class="flex justify-between"><span>ເບີກເງິນລ່ວງໜ້າ</span><span class="font-semibold text-rose-600">-${formatLAK(p.advance)}</span></div>
+            <div class="flex justify-between font-bold text-rose-700 pt-1 border-t border-dashed border-neutral-200">
+              <span>ລວມລາຍການຫັກ</span>
+              <span>-${formatLAK(p.totalDeduct)}</span>
+            </div>
+          </div>
+
+          <!-- Net Pay -->
+          <div class="p-3.5 rounded-xl bg-charcoal text-white flex items-center justify-between">
+            <span class="font-bold text-sm">ຍອດຮັບສຸດທິ (Net Pay)</span>
+            <span id="payslip-net-pay" class="font-bold text-lg text-gold-light">${formatLAK(p.netPay)}</span>
+          </div>
+
+          <div class="grid grid-cols-2 gap-6 pt-6 text-center text-[11px] text-neutral-500">
+            <div>
+              <div class="border-b border-neutral-300 h-8"></div>
+              <div class="mt-1">ລາຍເຊັນຜູ້ຈ່າຍເງິນ</div>
+            </div>
+            <div>
+              <div class="border-b border-neutral-300 h-8"></div>
+              <div class="mt-1">ລາຍເຊັນຜູ້ຮັບ (${escapeHtml(st.name)})</div>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    window.openPayslip = function (month, staffId) {
+      currentPayslipTarget = { month, staffId };
+      document.getElementById('payslip-content').innerHTML = buildPayslipHTML(month, staffId, false);
+      const modal = document.getElementById('payslip-modal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+      refreshIcons();
+    };
+
+    window.updatePayslipBonus = async function (month, staffId, value, persistToCloud) {
+      const amount = parseMoney(value);
+      const key = `${month}_${staffId}`;
+      const existing = state.payrollVars[key] || {};
+      const updated = {
+        ...existing,
+        bonusEnabled: amount > 0,
+        bonusAmount: amount,
+      };
+      state.payrollVars[key] = updated;
+      saveLocalState();
+
+      const st = state.staff.find((s) => s.id === staffId);
+      if (st) {
+        const p = calculateStaffPayroll(month, st);
+        const incEl = document.getElementById('payslip-total-income');
+        const netEl = document.getElementById('payslip-net-pay');
+        if (incEl) incEl.textContent = formatLAK(p.totalIncome);
+        if (netEl) netEl.textContent = formatLAK(p.netPay);
+      }
+      renderPayrollTab();
+
+      if (persistToCloud) {
+        try {
+          if (isGAS) {
+            await gasCall('apiSavePayrollVar', key, updated);
+          } else if (db && currentUser && fbFns) {
+            await fbFns.setDoc(fbFns.doc(db, 'artifacts', appId, 'public', 'data', 'payrollVars', key), updated);
+          }
+          showToast('ບັນທຶກເງິນຂະຫຍັນໃນສະລິບແລ້ວ', 'success');
+        } catch (e) {
+          console.error(e);
+        }
+      }
+    };
+
+    window.closePayslip = function () {
+      const modal = document.getElementById('payslip-modal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    };
+
+    window.printPayslip = function () {
+      if (!currentPayslipTarget) return;
+      const printArea = document.getElementById('print-area');
+      printArea.innerHTML = buildPayslipHTML(currentPayslipTarget.month, currentPayslipTarget.staffId, true);
+      printArea.classList.remove('hidden');
+      window.print();
+      setTimeout(() => printArea.classList.add('hidden'), 500);
+    };
+
+    window.exportPayrollCSV = function () {
+      const month = document.getElementById('payroll-month-filter')?.value || getCurrentMonthISO();
+      const headers = [
+        'ພະນັກງານ', 'ເງິນເດືອນພື້ນຖານ', 'ເງິນກິນເຂົ້າ',
+        'ຄອມ 5%', 'ຄອມ 10%', 'ຄອມ 30%', 'ເງິນຂະຫຍັນ',
+        'ຫັກມາຊ້າ', 'ຫັກຂາດເຕັມມື້', 'ຫັກຂາດເຄິ່ງມື້', 'ເບີກລ່ວງໜ້າ', 'ຍອດສຸດທິ'
+      ];
+      const rows = state.staff.map((st) => {
+        const p = calculateStaffPayroll(month, st);
+        return [
+          st.name, formatNumber(p.baseSalary), formatNumber(p.mealAllowance),
+          formatNumber(p.commBase), formatNumber(p.comm10), formatNumber(p.comm30), formatNumber(p.bonusAmount),
+          formatNumber(p.lateDeduct), formatNumber(p.absenceDeduct), formatNumber(p.halfAbsenceDeduct), formatNumber(p.advance), formatNumber(p.netPay),
+        ];
+      });
+      downloadCSV(`trio_payroll_${month}.csv`, headers, rows);
+      showToast('ສົ່ງອອກ CSV ເງິນເດືອນສຳເລັດ!', 'success');
+    };
+
+    // ==================== ADMIN SUB-TAB 2: STAFF & QR ====================
+    function renderAdminStaffTab() {
+      const listEl = document.getElementById('admin-staff-list');
+      if (listEl) {
+        listEl.innerHTML = state.staff
+          .map(
+            (st) => `
+            <div class="flex items-center justify-between gap-2 p-2.5 rounded-xl bg-white border border-neutral-100 shadow-sm">
+              <div class="flex items-center gap-2.5 min-w-0">
+                <div class="relative w-11 h-11 shrink-0">
+                  <div onclick="triggerStaffPhotoUpload('${st.id}')"
+                    class="w-11 h-11 rounded-full overflow-hidden border-2 border-gold/40 bg-gold-pale/60 flex items-center justify-center cursor-pointer">
+                    ${
+                      st.avatar
+                        ? `<img src="${st.avatar}" alt="${escapeHtml(st.name)}" class="w-full h-full object-cover" />`
+                        : `<i data-lucide="user-round" class="w-5 h-5 text-gold-dark"></i>`
+                    }
+                  </div>
+                  <button type="button" onclick="triggerStaffPhotoUpload('${st.id}')" title="ປ່ຽນຮູບ"
+                    class="absolute -bottom-0.5 -right-0.5 w-5 h-5 rounded-full bg-white border border-gold/60 text-gold-dark flex items-center justify-center shadow-sm">
+                    <i data-lucide="camera" class="w-3 h-3"></i>
+                  </button>
+                </div>
+                <div class="min-w-0">
+                  <div class="font-bold text-sm text-charcoal truncate">
+                    ${escapeHtml(st.name)}
+                    ${st.hasComm30 ? '<span class="ml-1 text-[10px] px-1.5 py-0.5 rounded bg-gold-pale text-gold-dark font-semibold">ຄອມ 30%</span>' : ''}
+                  </div>
+                  <div class="text-[11px] text-neutral-500">ເງິນເດືອນ: ${formatLAK(st.baseSalary)}</div>
+                  <div class="flex items-center gap-2 mt-0.5">
+                    <button type="button" onclick="triggerStaffPhotoUpload('${st.id}')" class="text-[10px] text-gold-dark font-semibold hover:underline">
+                      ${st.avatar ? 'ປ່ຽນຮູບ' : '+ ໃສ່ຮູບ'}
+                    </button>
+                    ${
+                      st.avatar
+                        ? `<button type="button" onclick="removeStaffPhoto('${st.id}')" class="text-[10px] text-neutral-400 hover:text-red-500">ລຶບຮູບ</button>`
+                        : ''
+                    }
+                  </div>
+                </div>
+              </div>
+              <div class="flex items-center gap-1 shrink-0">
+                <button type="button" onclick="editStaffSalary('${st.id}')"
+                  class="px-2 py-1.5 rounded-lg bg-gold-pale text-gold-dark text-[10px] font-semibold">
+                  +100,000
+                </button>
+                <button type="button" onclick="deleteStaffMember('${st.id}')"
+                  class="p-1.5 rounded-lg text-neutral-400 hover:text-red-600 hover:bg-red-50">
+                  <i data-lucide="trash-2" class="w-4 h-4"></i>
+                </button>
+              </div>
+            </div>
+          `
+          )
+          .join('');
+      }
+
+      const qrBox = document.getElementById('shop-qr-container');
+      if (qrBox && window.QRCode) {
+        qrBox.innerHTML = '';
+        new window.QRCode(qrBox, {
+          text: SHOP_QR_CODE_TEXT,
+          width: 150,
+          height: 150,
+          colorDark: '#2C2C2C',
+          colorLight: '#FFFFFF',
+        });
+      }
+      refreshIcons();
+    }
+
+    window.addStaffMember = async function () {
+      const name = document.getElementById('new-staff-name').value.trim();
+      const baseSalary = parseMoney(document.getElementById('new-staff-salary').value);
+      if (!name) {
+        showToast('ກະລຸນາໃສ່ຊື່ພະນັກງານ', 'error');
+        return;
+      }
+      const id = 'staff_' + Date.now();
+      const newStaff = { id, name, baseSalary, hasComm30: false, avatar: pendingNewStaffAvatar || '' };
+      try {
+        if (isGAS) {
+          await gasCall('apiSaveStaff', newStaff);
+          state.staff.push(newStaff);
+          saveLocalState();
+          renderAll();
+        } else if (db && currentUser && fbFns) {
+          await fbFns.setDoc(fbFns.doc(db, 'artifacts', appId, 'public', 'data', 'staff', id), newStaff);
+        } else {
+          state.staff.push(newStaff);
+          saveLocalState();
+          renderAll();
+        }
+        document.getElementById('new-staff-name').value = '';
+        clearNewStaffAvatar();
+        showToast(`ເພີ່ມພະນັກງານ "${name}" ສຳເລັດ!`, 'success');
+      } catch (e) {
+        showToast('ເກີດຂໍ້ຜິດພາດ', 'error');
+      }
+    };
+
+    window.editStaffSalary = async function (id) {
+      const st = state.staff.find((s) => s.id === id);
+      if (!st) return;
+      st.baseSalary = Number(st.baseSalary || 0) + 100000;
+      saveLocalState();
+      renderAll();
+      try {
+        if (isGAS) {
+          await gasCall('apiSaveStaff', st);
+        } else if (db && currentUser && fbFns) {
+          await fbFns.setDoc(fbFns.doc(db, 'artifacts', appId, 'public', 'data', 'staff', st.id), st);
+        }
+        showToast(`ປັບເງິນເດືອນ ${st.name} ເປັນ ${formatLAK(st.baseSalary)}`, 'success');
+      } catch (e) {
+        showToast('ເກີດຂໍ້ຜິດພາດ', 'error');
+      }
+    };
+
+    window.deleteStaffMember = function (id) {
+      const st = state.staff.find((s) => s.id === id);
+      if (!st) return;
+      if (state.staff.length <= 1) {
+        showToast('ຕ້ອງມີພະນັກງານຢ່າງໜ້ອຍ 1 ຄົນ', 'error');
+        return;
+      }
+      openConfirmModal('ລຶບພະນັກງານ', `ທ່ານຕ້ອງການລຶບ "${st.name}" ອອກຈາກລະບົບແທ້ບໍ່?`, async () => {
+        try {
+          if (isGAS) {
+            await gasCall('apiDeleteStaff', id);
+          } else if (db && currentUser && fbFns) {
+            await fbFns.deleteDoc(fbFns.doc(db, 'artifacts', appId, 'public', 'data', 'staff', id));
+          }
+          state.staff = state.staff.filter((s) => s.id !== id);
+          if (state.selectedStaffId === id && state.staff[0]) {
+            state.selectedStaffId = state.staff[0].id;
+          }
+          saveLocalState();
+          renderAll();
+          showToast(`ລຶບ "${st.name}" ແລ້ວ`, 'success');
+        } catch (e) {
+          showToast('ເກີດຂໍ້ຜິດພາດ', 'error');
+        }
+      });
+    };
+
+    window.printShopQR = function () {
+      const qrEl = document.getElementById('shop-qr-container');
+      const printArea = document.getElementById('print-area');
+      if (!qrEl || !printArea) return;
+      printArea.innerHTML = `
+        <div class="text-center p-8 space-y-4">
+          <div class="font-serif text-lg tracking-widest text-gold-dark font-bold">TRIO BEAUTY &amp; RELAX</div>
+          <h2 class="text-2xl font-bold text-charcoal">ສະແກນ QR Code ເຊັກອິນພະນັກງານ</h2>
+          <div class="inline-block p-6 border-4 border-gold rounded-3xl bg-white">${qrEl.innerHTML}</div>
+          <p class="text-sm text-neutral-500">ທຣີໂອ ບິວຕີ້ &amp; ຣີແລັກ • ບ້ານວັງວຽງ</p>
+        </div>
+      `;
+      printArea.classList.remove('hidden');
+      window.print();
+      setTimeout(() => printArea.classList.add('hidden'), 500);
+    };
+
+    // ==================== ADMIN SUB-TAB 3: SETTINGS ====================
+    function populateSettingsForm() {
+      const s = state.settings;
+      const setVal = (id, val) => {
+        const el = document.getElementById(id);
+        if (el) el.value = val;
+      };
+      setVal('set-grace', s.graceMinutes);
+      setVal('set-leave-quota', s.leaveQuotaPerMonth);
+      setVal('set-meal', formatNumber(s.mealAllowance));
+      setVal('set-bonus', formatNumber(s.attendanceBonus));
+      setVal('set-comm', s.commissionRate);
+      setVal('set-late-deduct', formatNumber(s.lateDeductPerMin));
+      setVal('set-absence-deduct', formatNumber(s.absenceDeductPerDay));
+      setVal('set-half-absence-deduct', formatNumber(s.halfDayAbsenceDeduct));
+      setVal('set-lat', s.shopLat);
+      setVal('set-lng', s.shopLng);
+      setVal('set-radius', s.allowedRadius);
+      setVal('set-pin', s.adminPin);
+    }
+
+    window.captureShopGps = function () {
+      if (!navigator.geolocation) {
+        showToast('ອຸປະກອນບໍ່ຮອງຮັບ GPS', 'error');
+        return;
+      }
+      navigator.geolocation.getCurrentPosition(
+        (pos) => {
+          document.getElementById('set-lat').value = pos.coords.latitude.toFixed(7);
+          document.getElementById('set-lng').value = pos.coords.longitude.toFixed(7);
+          showToast('ດຶງພິກັດປັດຈຸບັນສຳເລັດ! ກົດ "ບັນທຶກ" ເພື່ອຢືນຢັນ', 'success');
+        },
+        () => showToast('ບໍ່ສາມາດດຶງພິກັດ GPS ໄດ້', 'error'),
+        { enableHighAccuracy: true, timeout: 10000 }
+      );
+    };
+
+    window.saveSettings = async function () {
+      const pin = String(document.getElementById('set-pin').value || '').trim();
+      if (!/^\d{4}$/.test(pin)) {
+        showToast('ລະຫັດ PIN ຕ້ອງເປັນຕົວເລກ 4 ຫຼັກ', 'error');
+        return;
+      }
+
+      state.settings = {
+        graceMinutes: Math.max(0, Number(document.getElementById('set-grace').value) || 0),
+        leaveQuotaPerMonth: Math.max(0, Number(document.getElementById('set-leave-quota').value) || 4),
+        mealAllowance: parseMoney(document.getElementById('set-meal').value),
+        attendanceBonus: parseMoney(document.getElementById('set-bonus').value),
+        commissionRate: Math.max(0, Number(document.getElementById('set-comm').value) || 0),
+        lateDeductPerMin: parseMoney(document.getElementById('set-late-deduct').value),
+        absenceDeductPerDay: parseMoney(document.getElementById('set-absence-deduct').value),
+        halfDayAbsenceDeduct: parseMoney(document.getElementById('set-half-absence-deduct').value),
+        shopLat: Number(document.getElementById('set-lat').value) || DEFAULT_SETTINGS.shopLat,
+        shopLng: Number(document.getElementById('set-lng').value) || DEFAULT_SETTINGS.shopLng,
+        allowedRadius: Math.max(5, Number(document.getElementById('set-radius').value) || 20),
+        adminPin: pin,
+      };
+
+      saveLocalState();
+      updateGpsRadiusBadge();
+      checkGpsLocation();
+      renderAll();
+
+      try {
+        if (isGAS) {
+          await gasCall('apiSaveSettings', state.settings);
+        } else if (db && currentUser && fbFns) {
+          await fbFns.setDoc(fbFns.doc(db, 'artifacts', appId, 'public', 'data', 'settings', 'main'), state.settings);
+        }
+        showToast('ບັນທຶກການຕັ້ງຄ່າສຳເລັດ!', 'success');
+      } catch (e) {
+        showToast('ບັນທຶກລົງເຄື່ອງແລ້ວ (Sync ຂັດຂ້ອງ)', 'error');
+      }
+    };
+
+    window.confirmClearLogs = function () {
+      openConfirmModal(
+        'ລ້າງຂໍ້ມູນການເຊັກອິນທັງໝົດ',
+        'ຂໍ້ມູນປະຫວັດການເຊັກອິນທັງໝົດຈະຖືກລຶບຖາວອນ. ທ່ານແນ່ໃຈບໍ່?',
+        async () => {
+          try {
+            if (isGAS) {
+              await gasCall('apiClearAttendance');
+            }
+            state.attendance = [];
+            saveLocalState();
+            renderAll();
+            showToast('ລ້າງຂໍ້ມູນການເຊັກອິນແລ້ວ', 'success');
+          } catch (e) {
+            showToast('ເກີດຂໍ້ຜິດພາດໃນການລ້າງຂໍ້ມູນ', 'error');
+          }
+        }
+      );
+    };
+
+    // ==================== MODALS ====================
+    function openConfirmModal(title, message, onConfirm) {
+      document.getElementById('confirm-title').textContent = title;
+      document.getElementById('confirm-message').textContent = message;
+      confirmCallback = onConfirm;
+      const modal = document.getElementById('confirm-modal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    window.closeConfirmModal = function () {
+      confirmCallback = null;
+      const modal = document.getElementById('confirm-modal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    };
+
+    window.openLightbox = function (src) {
+      if (!src) return;
+      const img = document.getElementById('lightbox-img');
+      const modal = document.getElementById('lightbox-modal');
+      if (img) img.src = src;
+      if (modal) {
+        modal.classList.remove('hidden');
+        modal.classList.add('flex');
+      }
+      refreshIcons();
+    };
+
+    window.closeLightbox = function () {
+      const modal = document.getElementById('lightbox-modal');
+      if (modal) {
+        modal.classList.add('hidden');
+        modal.classList.remove('flex');
+      }
+    };
+
+    // ==================== RENDER ALL & CLOUD SYNC ====================
+    function renderAll() {
+      renderStaffGrid();
+      renderTodayFeed();
+      renderHistoryTab();
+      renderLeaveTab();
+      updateGpsRadiusBadge();
+      if (state.adminUnlocked) {
+        if (state.adminSubTab === 'payroll') renderPayrollTab();
+        if (state.adminSubTab === 'staff') renderAdminStaffTab();
+        if (state.adminSubTab === 'settings') populateSettingsForm();
+      }
+      refreshIcons();
+    }
+
+    async function initCloudSync() {
+      // 1. Google Apps Script Backend
+      if (isGAS) {
+        updateSyncStatus('ກຳລັງໂຫຼດ Sheets...', 'amber');
+        try {
+          const data = await gasCall('apiGetAllData');
+          if (data) {
+            if (Array.isArray(data.staff) && data.staff.length > 0) state.staff = data.staff;
+            if (Array.isArray(data.attendance)) state.attendance = data.attendance;
+            if (Array.isArray(data.leaves)) state.leaves = data.leaves;
+            if (data.payrollVars) state.payrollVars = data.payrollVars;
+            if (data.settings) state.settings = { ...DEFAULT_SETTINGS, ...data.settings };
+            if (!state.staff.some((s) => s.id === state.selectedStaffId) && state.staff[0]) {
+              state.selectedStaffId = state.staff[0].id;
+            }
+            saveLocalState();
+            renderAll();
+            checkGpsLocation();
+          }
+          updateSyncStatus('Google Sheets', 'emerald');
+        } catch (err) {
+          console.error('GAS load error:', err);
+          updateSyncStatus('Local Mode', 'sky');
+        }
+        return;
+      }
+
+      // 2. Optional Firebase Sync (if __firebase_config is injected)
+      if (typeof window.__firebase_config !== 'undefined' && window.__firebase_config) {
+        try {
+          const cfg =
+            typeof window.__firebase_config === 'string'
+              ? JSON.parse(window.__firebase_config)
+              : window.__firebase_config;
+          const [{ initializeApp }, authMod, fsMod] = await Promise.all([
+            import('https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js'),
+            import('https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js'),
+            import('https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js'),
+          ]);
+          const app = initializeApp(cfg);
+          auth = authMod.getAuth(app);
+          db = fsMod.getFirestore(app);
+          fbFns = fsMod;
+          await authMod.signInAnonymously(auth);
+          currentUser = auth.currentUser;
+          updateSyncStatus('Cloud Sync', 'emerald');
+          return;
+        } catch (e) {
+          console.warn('Firebase unavailable, using Local Mode:', e);
+        }
+      }
+
+      // 3. Local Storage Mode (Preview / Offline)
+      updateSyncStatus('ພ້ອມໃຊ້ງານ', 'emerald');
+    }
+
+    // ==================== BOOTSTRAP APP ====================
+    document.addEventListener('DOMContentLoaded', () => {
+      const okBtn = document.getElementById('confirm-ok-btn');
+      if (okBtn) {
+        okBtn.addEventListener('click', async () => {
+          const cb = confirmCallback;
+          closeConfirmModal();
+          if (typeof cb === 'function') await cb();
+        });
+      }
+
+      loadLocalState();
+      startLiveClock();
+      renderAll();
+      checkGpsLocation();
+      initCloudSync();
+      refreshIcons();
+    });
+  </script>
+</body>
+</html>
