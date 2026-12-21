@@ -1730,6 +1730,22 @@
         } else {
           state.attendance.unshift({ id: 'local_' + Date.now(), ...record });
           saveLocalState();
+                    await sendToGoogleSheets(
+            "Checkins",
+            [
+              record.date,
+              record.time,
+              record.staffId,
+              record.staffName,
+              record.action,
+              record.shift,
+              record.lateMinutes,
+              record.gpsText,
+              record.qrVerified ? "Yes" : "No"
+            ],
+            ["Date", "Time", "Staff ID", "Staff Name", "Action", "Shift", "Late Minutes", "GPS", "QR Verified"]
+          );
+
         }
 
         // Reset selfie & QR badge after successful submission
