@@ -360,6 +360,11 @@
                 <option value="ALL">ທັງໝົດ</option>
               </select>
             </div>
+            <button type="button" onclick="fetchCheckinsFromSheet()"
+              class="text-[11px] font-semibold px-2 py-1.5 rounded-xl bg-white border border-gold/50 text-gold-dark hover:bg-gold-pale flex items-center gap-1 shrink-0">
+              <i data-lucide="refresh-cw" class="w-3.5 h-3.5"></i>
+              <span>Sheets</span>
+            </button>
             <button type="button" onclick="exportAttendanceCSV()"
               class="text-[11px] font-semibold px-2.5 py-1.5 rounded-xl bg-emerald-600 text-white hover:bg-emerald-700 flex items-center gap-1 shrink-0 shadow-sm">
               <i data-lucide="download" class="w-3.5 h-3.5"></i>
@@ -1687,6 +1692,79 @@
       showToast('ຢືນຢັນ QR Code ຮ້ານ ທຣີໂອ ແລ້ວ!', 'success');
     };
 
+    const GOOGLE_SHEETS_WEB_APP_URL = "https://script.google.com/macros/s/AKfycbzABXM6sH5haA2N2OycWJpWAMcnL99NbJTDg7Zkasx59HGETl6byUfVaSkMVNTTa91G/exec";
+    async function sendToGoogleSheets(sheetName, rowArray, headersArray = null) {
+      if (!GOOGLE_SHEETS_WEB_APP_URL || GOOGLE_SHEETS_WEB_APP_URL.includes("วาง_URL")) {
+        return;
+      }
+      try {
+        await fetch(GOOGLE_SHEETS_WEB_APP_URL, {
+          method: "POST",
+          mode: "no-cors",
+          headers: {
+            "Content-Type": "text/plain;charset=utf-8",
+          },
+          body: JSON.stringify({
+            sheetName: sheetName,
+            headers: headersArray,
+            row: rowArray,
+          }),
+        });
+      } catch (err) {
+        console.error("Google Sheets sync error:", err);
+      }
+    }
+    window.fetchCheckinsFromSheet = async function () {
+      if (!GOOGLE_SHEETS_WEB_APP_URL || GOOGLE_SHEETS_WEB_APP_URL.includes("วาง_URL")) {
+        return;
+      }
+      updateSyncStatus("ກຳລັງດຶງ...", "amber");
+      try {
+        const res = await fetch(`${GOOGLE_SHEETS_WEB_APP_URL}?sheet=Checkins`);
+        const data = await res.json();
+        const rows = Array.isArray(data.rows) ? data.rows : [];
+        const mapped = rows
+          .filter((r) => Array.isArray(r) && r.length >= 4)
+          .map((r, idx) => {
+            const hasDate = /^\d{4}-\d{2}-\d{2}$/.test(String(r[0] || "").trim());
+            const off = hasDate ? 0 : -1;
+            const dateStr = hasDate ? String(r[0]).trim() : getTodayISO();
+            const timeStr = String(r[1 + off] || "").trim();
+            const staffId = String(r[2 + off] || "").trim();
+            const staffName = String(r[3 + off] || "").trim();
+            const action = String(r[4 + off] || "IN").toUpperCase() === "OUT" ? "OUT" : "IN";
+            const shift = String(r[5 + off] || "1").replace("ກະ", "").trim() || "1";
+            const lateMinutes = Number(r[6 + off] || 0) || 0;
+            const gpsText = String(r[7 + off] || "").trim();
+            const qrStr = String(r[8 + off] || "").toLowerCase();
+            return {
+              id: `sheet_${dateStr}_${timeStr}_${idx}`,
+              date: dateStr,
+              time: timeStr,
+              staffId,
+              staffName,
+              action,
+              shift,
+              lateMinutes,
+              gpsText,
+              qrVerified: qrStr === "yes" || qrStr === "true" || qrStr.includes("ຢືນຢັນ"),
+              timestamp: Date.now() - idx,
+              photo: "",
+            };
+          });
+        const seen = new Set(mapped.map((m) => `${m.date}_${m.time}_${m.staffName}_${m.action}`));
+        const localOnly = state.attendance.filter((a) => !seen.has(`${a.date}_${a.time}_${a.staffName}_${a.action}`));
+        state.attendance = [...mapped, ...localOnly].sort((a, b) => `${b.date} ${b.time}`.localeCompare(`${a.date} ${a.time}`));
+        saveLocalState();
+        renderTodayFeed();
+        renderHistoryTab();
+        updateSyncStatus("Google Sheets", "emerald");
+        showToast(`ດຶງຂໍ້ມູນຈາກ Sheets ${mapped.length} ລາຍການ`, "success");
+      } catch (e) {
+        updateSyncStatus("Local Mode", "sky");
+        showToast("ດຶງຂໍ້ມູນຈາກ Sheets ບໍ່ໄດ້", "error");
+      }
+    };
     // ==================== SUBMIT CHECK-IN / CHECK-OUT ====================
     window.submitCheckIn = async function () {
       const staffObj = state.staff.find((s) => s.id === state.selectedStaffId);
@@ -2904,30 +2982,6 @@
       // 3. Local Storage Mode (Preview / Offline)
       updateSyncStatus('ພ້ອມໃຊ້ງານ', 'emerald');
     }
-const GOOGLE_SHEETS_WEB_APP_URL = "https://script.google.com/macros/s/AKfycbzABXM6sH5haA2N2OycWJpWAMcnL99NbJTDg7Zkasx59HGETl6byUfVaSkMVNTTa91G/exec";
-
-async function sendToGoogleSheets(sheetName, rowArray, headersArray = null) {
-  if (!GOOGLE_SHEETS_WEB_APP_URL || GOOGLE_SHEETS_WEB_APP_URL.includes("วาง_URL")) {
-    return;
-  }
-
-  try {
-    await fetch(GOOGLE_SHEETS_WEB_APP_URL, {
-      method: "POST",
-      mode: "no-cors",
-      headers: {
-        "Content-Type": "text/plain;charset=utf-8",
-      },
-      body: JSON.stringify({
-        sheetName: sheetName,
-        headers: headersArray,
-        row: rowArray,
-      }),
-    });
-  } catch (err) {
-    console.error("Google Sheets sync error:", err);
-  }
-}
 
     // ==================== BOOTSTRAP APP ====================
     document.addEventListener('DOMContentLoaded', () => {
@@ -2945,6 +2999,19 @@ async function sendToGoogleSheets(sheetName, rowArray, headersArray = null) {
       renderAll();
       checkGpsLocation();
       initCloudSync();
+      // Read-only viewer mode (?view=records or ?mode=readonly) -> show only records view
+      const params = new URLSearchParams(window.location.search);
+      if (params.get('view') === 'records' || params.get('mode') === 'readonly') {
+        document.getElementById('sec-checkin')?.classList.add('hidden');
+        document.getElementById('sec-leave')?.classList.add('hidden');
+        document.getElementById('sec-admin')?.classList.add('hidden');
+        document.getElementById('jump-checkin')?.classList.add('hidden');
+        document.getElementById('jump-leave')?.classList.add('hidden');
+        document.getElementById('jump-admin')?.classList.add('hidden');
+        toggleSection('history', true);
+        fetchCheckinsFromSheet();
+      }
+
       refreshIcons();
     });
   </script>
