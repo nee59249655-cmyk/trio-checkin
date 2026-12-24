@@ -2,1421 +2,2030 @@
 <html lang="lo">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Trio Beauty &amp; Relax — ລະບົບບັນຊີ</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>ທຣິໂອ ບິວຕີ້ &amp; ຣີແລັກ • ເຊັກອິນພະນັກງານ</title>
+  <!-- Tailwind CSS -->
   <script src="https://cdn.tailwindcss.com"></script>
-  <script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
+  <!-- SheetJS for real multi-sheet Excel (.xlsx) export -->
+  <script src="https://cdn.sheetjs.com/xlsx-0.20.3/package/dist/xlsx.full.min.js"></script>
+  <!-- Google Fonts: Noto Sans Lao + Playfair Display -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Lao:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Lao:wght@300;400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet" />
+
   <script>
     tailwind.config = {
       theme: {
         extend: {
-          fontFamily: { lao: ['"Noto Sans Lao"', 'sans-serif'] },
+          fontFamily: {
+            sans: ['"Noto Sans Lao"', '"Phetsarath OT"', 'sans-serif'],
+            serif: ['"Playfair Display"', 'Georgia', 'serif']
+          },
           colors: {
-            brand: {
-              yellow: '#FACC15',
-              gold: '#EAB308',
-              dark: '#111827',
-              charcoal: '#1F2937'
-            }
+            cream: '#FAF7F2',
+            gold: '#C5A059',
+            goldDark: '#A8823A',
+            forest: '#1B4332',
+            emeraldBtn: '#10B981',
+            tealEarly: '#0D9488',
+            redAlert: '#DC2626',
+            blueField: '#2563EB'
           }
         }
       }
     };
   </script>
+
   <style>
+    * {
+      -webkit-tap-highlight-color: transparent;
+      box-sizing: border-box;
+    }
     body {
-      font-family: 'Noto Sans Lao', sans-serif;
-      font-size: 11.5px;
-      line-height: 1.35;
-      background-color: #f3f4f6;
-      color: #111827;
+      font-family: "Noto Sans Lao", "Phetsarath OT", sans-serif;
+      background-color: #FAF7F2;
+      color: #2C241B;
+      background-image:
+        radial-gradient(circle at 12% 16%, rgba(197, 160, 89, 0.09) 0%, transparent 40%),
+        radial-gradient(circle at 88% 84%, rgba(27, 67, 50, 0.05) 0%, transparent 40%);
+      min-height: 100vh;
     }
-    .compact-table th, .compact-table td {
-      padding: 4px 6px;
-      white-space: nowrap;
-      border-bottom: 1px solid #e5e7eb;
+    .gold-gradient {
+      background: linear-gradient(135deg, #D9B976 0%, #C5A059 55%, #A8823A 100%);
     }
-    .compact-table th {
-      position: sticky;
-      top: 0;
-      background-color: #111827;
-      color: #FACC15;
-      font-weight: 600;
-      z-index: 10;
-      font-size: 11px;
+    .gold-gradient-soft {
+      background: linear-gradient(135deg, #FBF5E6 0%, #EFE1BE 100%);
     }
-    .compact-table tbody tr:hover {
-      background-color: #FEF9C3;
+    .shadow-luxury {
+      box-shadow: 0 4px 18px rgba(44, 36, 27, 0.05), 0 1px 3px rgba(197, 160, 89, 0.12);
     }
-    .no-scrollbar::-webkit-scrollbar { display: none; }
-    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
-    input, select {
-      font-size: 11.5px;
-      padding: 3px 6px;
+    .shadow-gold {
+      box-shadow: 0 6px 16px rgba(168, 130, 58, 0.28);
+    }
+    ::-webkit-scrollbar {
+      width: 5px;
+      height: 5px;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #D8C69E;
+      border-radius: 999px;
+    }
+    @keyframes fadeInUp {
+      from { opacity: 0; transform: translateY(5px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .animate-fade-in {
+      animation: fadeInUp 0.2s ease-out forwards;
     }
     @media print {
-      .no-print { display: none !important; }
-      body { background: #fff !important; font-size: 11px; }
-      .print-break { page-break-inside: avoid; margin-bottom: 14px; }
+      body {
+        background: #FFFFFF !important;
+        background-image: none !important;
+      }
+      #app-shell {
+        display: none !important;
+      }
+      #pdf-print-area {
+        display: block !important;
+        position: static !important;
+        width: 100% !important;
+        padding: 0 !important;
+        margin: 0 !important;
+        background: #FFFFFF !important;
+        overflow: visible !important;
+      }
+      .no-print {
+        display: none !important;
+      }
+      table {
+        border-collapse: collapse !important;
+        width: 100% !important;
+      }
+      th, td {
+        border: 1px solid #D8C69E !important;
+        padding: 6px 8px !important;
+      }
     }
   </style>
 </head>
-<body class="min-h-screen flex flex-col">
+<body class="flex justify-center">
 
-  <!-- Top Header -->
-  <header class="bg-gray-900 text-white border-b-2 border-yellow-400 sticky top-0 z-30 no-print">
-    <div class="max-w-full mx-auto px-3 py-2 flex flex-wrap items-center justify-between gap-2">
-      <div class="flex items-center gap-2">
-        <div class="w-7 h-7 rounded bg-yellow-400 text-gray-900 font-bold flex items-center justify-center text-sm">T</div>
+  <!-- Mobile-First App Shell (max-width: 420px) -->
+  <div id="app-shell" class="w-full max-w-[420px] min-h-screen bg-[#FAF7F2] sm:shadow-2xl sm:border-x sm:border-[#E8DFC9] flex flex-col relative pb-8">
+
+    <!-- Sticky Header & Navigation Tabs -->
+    <header class="sticky top-0 z-30 bg-white/95 border-b border-[#E8DFC9] px-3 pt-2.5 pb-2 backdrop-blur-md">
+      <div class="flex items-center justify-between gap-2 mb-2">
+        <div class="flex items-center gap-2 min-w-0">
+          <!-- Circular Gold Badge -->
+          <div class="w-9 h-9 rounded-full border-[1.5px] border-[#C5A059] bg-gradient-to-br from-white via-[#FAF5E8] to-[#EFE0B9] shadow-sm flex flex-col items-center justify-center shrink-0">
+            <span class="font-serif text-[8.5px] font-bold tracking-wider text-[#A8823A] leading-none">TRIO</span>
+            <span class="text-[5.5px] font-semibold tracking-widest text-[#8B6A2A] leading-none mt-0.5">BEAUTY</span>
+          </div>
+          <div class="min-w-0">
+            <h1 class="text-[13px] font-bold text-[#2C241B] leading-tight truncate">ທຣິໂອ ບິວຕີ້ &amp; ຣີແລັກ</h1>
+            <p class="text-[10px] text-[#7A6F62] truncate">ບ້ານວັງວຽງ • ເຊັກອິນພະນັກງານ</p>
+          </div>
+        </div>
+        <div class="flex items-center gap-1 px-2 py-0.5 rounded-full bg-[#ECFDF5] border border-[#A7F3D0] text-[#1B4332] text-[9.5px] font-semibold shrink-0">
+          <span class="w-1.5 h-1.5 rounded-full bg-[#10B981] animate-pulse"></span>
+          <span>ພ້ອມໃຊ້ງານ</span>
+        </div>
+      </div>
+
+      <!-- 4 Compact Navigation Tabs -->
+      <nav class="grid grid-cols-4 gap-1 bg-[#F2ECE0] p-0.5 rounded-xl border border-[#E5DBC5]">
+        <button type="button" onclick="switchTab('checkin')" id="tab-btn-checkin" class="tab-btn flex items-center justify-center gap-1 py-1.5 px-1 rounded-lg text-[11px] font-semibold transition-all bg-white text-[#A8823A] shadow-sm border border-[#E8DFC9]">
+          <svg class="w-3 h-3 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M3 7V5a2 2 0 012-2h2m10 0h2a2 2 0 012 2v2m0 10v2a2 2 0 01-2 2h-2M7 21H5a2 2 0 01-2-2v-2m5-6h.01M15 11h.01M9 15c1.5 1 4.5 1 6 0" />
+          </svg>
+          <span>ເຊັກອິນ</span>
+        </button>
+
+        <button type="button" onclick="switchTab('history')" id="tab-btn-history" class="tab-btn flex items-center justify-center gap-1 py-1.5 px-1 rounded-lg text-[11px] font-medium transition-all text-[#6E6459] hover:text-[#2C241B]">
+          <svg class="w-3 h-3 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-6 9h6m-6 4h4" />
+          </svg>
+          <span>ປະຫວັດ</span>
+        </button>
+
+        <button type="button" onclick="switchTab('leave')" id="tab-btn-leave" class="tab-btn flex items-center justify-center gap-1 py-1.5 px-1 rounded-lg text-[11px] font-medium transition-all text-[#6E6459] hover:text-[#2C241B]">
+          <svg class="w-3 h-3 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z" />
+          </svg>
+          <span>ລາພັກ</span>
+        </button>
+
+        <button type="button" onclick="switchTab('admin')" id="tab-btn-admin" class="tab-btn flex items-center justify-center gap-1 py-1.5 px-1 rounded-lg text-[11px] font-medium transition-all text-[#6E6459] hover:text-[#2C241B]">
+          <svg class="w-3 h-3 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M5 16L3 6l5.5 4L12 4l3.5 6L21 6l-2 10H5zm0 3h14" />
+          </svg>
+          <span>ແອັດມິນ</span>
+        </button>
+      </nav>
+    </header>
+
+    <!-- Main Content -->
+    <main class="px-2.5 pt-2.5 flex-1 space-y-2.5">
+
+      <!-- ========================================= -->
+      <!-- TAB 1: ເຊັກອິນ (Check-In / Out & Field)  -->
+      <!-- ========================================= -->
+      <section id="tab-checkin" class="space-y-2.5 animate-fade-in">
+
+        <!-- Live Lao Date & Clock Card -->
+        <div class="bg-white rounded-xl border border-[#E8DFC9] shadow-luxury px-3 py-2 flex items-center justify-between">
+          <div>
+            <div id="live-date-lao" class="text-[11px] font-medium text-[#5C5347]">ກຳລັງໂຫຼດວັນທີ...</div>
+            <div class="text-[9.5px] font-serif font-bold tracking-wider text-[#C5A059]">TRIO BEAUTY &amp; RELAX</div>
+          </div>
+          <div id="live-clock" class="font-serif text-[20px] font-bold tracking-wider text-[#2C241B] tabular-nums">
+            00:00:00
+          </div>
+        </div>
+
+        <!-- Check-In Form Card with 6 Clearly Marked Steps -->
+        <div class="bg-white rounded-xl border border-[#E8DFC9] shadow-luxury p-2.5 space-y-2.5">
+
+          <!-- STEP 1: ເລືອກປະເພດ -->
+          <div class="rounded-xl border border-[#E8DFC9] bg-[#FCFAF5] p-2 space-y-1.5">
+            <div class="flex items-center justify-between gap-1">
+              <label class="text-[11px] font-bold text-[#2C241B]">1. ເລືອກປະເພດ</label>
+              <span id="badge-step-1" class="text-[9.5px] font-semibold px-1.5 py-0.5 rounded-full bg-[#ECFDF5] text-[#1B4332] border border-[#A7F3D0]">✓ ຄົບແລ້ວ</span>
+            </div>
+            <div class="grid grid-cols-2 gap-1.5">
+              <button id="btn-mode-in" type="button" onclick="setMode('in')" class="flex items-center justify-center gap-1.5 py-2 px-2 rounded-lg font-semibold text-[11px] transition-all bg-[#1B4332] text-white shadow-sm border border-[#1B4332]">
+                <svg class="w-3.5 h-3.5 shrink-0" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M11 16l-4-4m0 0l4-4m-4 4h14m-5 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h7a3 3 0 013 3v1" />
+                </svg>
+                <span>ເຂົ້າວຽກ (In)</span>
+              </button>
+
+              <button id="btn-mode-out" type="button" onclick="setMode('out')" class="flex items-center justify-center gap-1.5 py-2 px-2 rounded-lg font-semibold text-[11px] transition-all bg-white text-[#5C5347] border border-[#DDD3BE] hover:bg-[#FAF7F2]">
+                <svg class="w-3.5 h-3.5 shrink-0" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M17 16l4-4m0 0l-4-4m4 4H7m6 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h4a3 3 0 013 3v1" />
+                </svg>
+                <span>ເລີກວຽກ (Out)</span>
+              </button>
+
+              <button id="btn-mode-field-in" type="button" onclick="setMode('field_in')" class="flex flex-col items-center justify-center py-1.5 px-1.5 rounded-lg font-semibold text-[10.5px] leading-tight transition-all bg-white text-[#2563EB] border border-[#BFDBFE] hover:bg-[#EFF6FF]">
+                <span class="flex items-center gap-1">
+                  <svg class="w-3 h-3 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M21 13.255A23.931 23.931 0 0112 15c-3.183 0-6.22-.62-9-1.745M16 6V4a2 2 0 00-2-2h-4a2 2 0 00-2 2v2m4 6h.01M5 20h14a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
+                  </svg>
+                  <span>ອອກວຽກນອກ (In)</span>
+                </span>
+                <span id="field-quota-pill" class="text-[9px] font-medium mt-0.5 px-1.5 py-0.2 rounded-full bg-[#DBEAFE] text-[#1D4ED8]">0/1 ຄັ້ງ</span>
+              </button>
+
+              <button id="btn-mode-field-out" type="button" onclick="setMode('field_out')" class="flex items-center justify-center gap-1 py-1.5 px-1.5 rounded-lg font-semibold text-[10.5px] leading-tight transition-all bg-white text-[#4338CA] border border-[#C7D2FE] hover:bg-[#EEF2FF]">
+                <svg class="w-3 h-3 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6" />
+                </svg>
+                <span>ກັບຈາກວຽກນອກ (Out)</span>
+              </button>
+            </div>
+            <p id="field-work-warning" class="hidden text-[10px] font-semibold text-[#DC2626] bg-[#FEF2F2] border border-[#FECACA] rounded-md px-2 py-1"></p>
+          </div>
+
+          <!-- STEP 2: ເລືອກພະນັກງານ -->
+          <div class="rounded-xl border border-[#E8DFC9] bg-[#FCFAF5] p-2 space-y-1.5">
+            <div class="flex items-center justify-between gap-1">
+              <div class="flex items-center gap-1 min-w-0">
+                <label class="text-[11px] font-bold text-[#2C241B] leading-tight">2. ເລືອກພະນັກງານ</label>
+                <span id="badge-step-2" class="text-[9.5px] font-semibold px-1.5 py-0.5 rounded-full bg-[#ECFDF5] text-[#1B4332] border border-[#A7F3D0] shrink-0">✓ ຄົບແລ້ວ</span>
+              </div>
+              <button type="button" onclick="openQRModal()" class="flex items-center gap-1 px-2 py-0.5 rounded-full bg-[#FBF4E1] border border-[#E6D19E] text-[10px] font-medium text-[#A8823A] hover:bg-[#F2E4BF] transition shrink-0">
+                <svg class="w-3 h-3" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M4 4h6v6H4V4zm10 0h6v6h-6V4zM4 14h6v6H4v-6zm10 3h3m3 0h.01M14 14h.01M17 14h3v3m-3 3h3" />
+                </svg>
+                <span>ສະແກນ QR</span>
+              </button>
+            </div>
+            <div id="staff-grid" class="grid grid-cols-4 gap-1.5"></div>
+            <input type="file" id="avatar-file-input" accept="image/*" class="hidden" onchange="handleAvatarUpload(event)" />
+          </div>
+
+          <!-- STEP 3: ເລືອກກະເຮັດວຽກ -->
+          <div class="rounded-xl border border-[#E8DFC9] bg-[#FCFAF5] p-2 space-y-1.5">
+            <div class="flex items-center justify-between gap-1">
+              <label class="text-[11px] font-bold text-[#2C241B]">3. ເລືອກກະເຮັດວຽກ</label>
+              <span id="badge-step-3" class="text-[9.5px] font-semibold px-1.5 py-0.5 rounded-full bg-[#ECFDF5] text-[#1B4332] border border-[#A7F3D0]">✓ ຄົບແລ້ວ</span>
+            </div>
+            <div class="grid grid-cols-2 gap-1.5">
+              <button id="btn-shift-1" type="button" onclick="setShift(1)" class="flex items-center justify-between px-2.5 py-2 rounded-lg border-2 border-[#C5A059] bg-[#FBF7EC] transition-all">
+                <span class="text-[11.5px] font-bold text-[#2C241B]">ກະ 1</span>
+                <span class="text-[10px] text-[#7A6F62]">09:00-20:00</span>
+              </button>
+              <button id="btn-shift-2" type="button" onclick="setShift(2)" class="flex items-center justify-between px-2.5 py-2 rounded-lg border border-[#DDD3BE] bg-white transition-all hover:bg-[#FAF7F2]">
+                <span class="text-[11.5px] font-bold text-[#2C241B]">ກະ 2</span>
+                <span class="text-[10px] text-[#7A6F62]">10:00-21:00</span>
+              </button>
+            </div>
+            <div id="shift-status-bar" class="px-2.5 py-1.5 rounded-lg bg-[#ECFDF5] border border-[#A7F3D0] text-[#1B4332] text-[10.5px] font-medium flex items-center gap-1">
+              ✓ ຕົງເວລາ (ຜ່ອນຜັນ 15 ນາທີ)
+            </div>
+          </div>
+
+          <!-- STEP 4: ພິກັດ GPS ຮ້ານ -->
+          <div class="rounded-xl border border-[#E8DFC9] bg-[#FCFAF5] p-2 space-y-1.5">
+            <div class="flex items-center justify-between gap-1">
+              <div class="flex items-center gap-1">
+                <svg class="w-3.5 h-3.5 text-[#C5A059]" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" />
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" />
+                </svg>
+                <span class="text-[11px] font-bold text-[#2C241B]">4. ພິກັດ GPS ຮ້ານ</span>
+                <span id="gps-radius-badge" class="text-[9.5px] font-semibold px-1.5 py-0.5 rounded-full bg-[#F5EBD0] text-[#A8823A]">30 ມ.</span>
+              </div>
+              <div class="flex items-center gap-1 shrink-0">
+                <span id="badge-step-4" class="text-[9.5px] font-semibold px-1.5 py-0.5 rounded-full bg-[#FEF2F2] text-[#DC2626] border border-[#FECACA]">! ຍັງບໍ່ຄົບ</span>
+                <button type="button" onclick="checkGPS(true)" class="flex items-center gap-1 text-[10px] font-medium px-2 py-0.5 rounded-full bg-white border border-[#DDD3BE] text-[#4A4137] hover:bg-[#F5F0E6]">
+                  <svg class="w-2.5 h-2.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" />
+                  </svg>
+                  <span>ກວດໃໝ່</span>
+                </button>
+              </div>
+            </div>
+            <div id="gps-status-text" class="text-[10.5px] font-medium text-[#A8823A] bg-[#FBF7EC] border border-[#E6D19E] rounded-lg px-2 py-1.5 flex items-center gap-1">
+              ກຳລັງກວດສອບພິກັດ GPS...
+            </div>
+          </div>
+
+          <!-- STEP 5: ໝາຍເຫດ / ສະຖານທີ່ -->
+          <div id="step-5-box" class="rounded-xl border border-[#E8DFC9] bg-[#FCFAF5] p-2 space-y-1.5">
+            <div class="flex items-center justify-between gap-1">
+              <label for="field-work-note" class="text-[11px] font-bold text-[#2C241B]">
+                5. ໝາຍເຫດ / ສະຖານທີ່ <span id="step-5-req-tag" class="text-[9.5px] font-normal text-[#7A6F62]">(ບໍ່ບັງຄັບ)</span>
+              </label>
+              <span id="badge-step-5" class="text-[9.5px] font-semibold px-1.5 py-0.5 rounded-full bg-[#ECFDF5] text-[#1B4332] border border-[#A7F3D0]">✓ ຄົບແລ້ວ</span>
+            </div>
+            <input type="text" id="field-work-note" oninput="updateSubmitButtonState()" placeholder="ເຊັ່ນ: ຊື້ຂອງເຂົ້າຮ້ານ, ໄປທະນາຄານ, ໄປຫາລູກຄ້າ..." class="w-full text-[11px] px-2.5 py-1.5 rounded-lg border border-[#DDD3BE] bg-white text-[#2C241B] focus:outline-none focus:border-[#C5A059]" />
+          </div>
+
+          <!-- STEP 6: ຖ່າຍຮູບເຊວຟີ່ (ມີລາຍນ້ຳ) -->
+          <div class="rounded-xl border border-[#E8DFC9] bg-[#FCFAF5] p-2 space-y-1.5">
+            <div class="flex items-center justify-between gap-1">
+              <div class="flex items-center gap-1">
+                <svg class="w-3.5 h-3.5 text-[#C5A059]" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M3 9a2 2 0 012-2h.93a2 2 0 001.664-.89l.812-1.22A2 2 0 0110.07 4h3.86a2 2 0 011.664.89l.812 1.22A2 2 0 0018.07 7H19a2 2 0 012 2v9a2 2 0 01-2 2H5a2 2 0 01-2-2V9z" />
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M15 13a3 3 0 11-6 0 3 3 0 016 0z" />
+                </svg>
+                <span class="text-[11px] font-bold text-[#2C241B]">6. ຖ່າຍຮູບເຊວຟີ່ (ມີລາຍນ້ຳ)</span>
+              </div>
+              <span id="badge-step-6" class="text-[9.5px] font-semibold px-1.5 py-0.5 rounded-full bg-[#FEF2F2] text-[#DC2626] border border-[#FECACA]">! ຍັງບໍ່ຄົບ</span>
+            </div>
+
+            <div class="flex items-center gap-2.5">
+              <div class="w-20 h-20 rounded-xl bg-[#201C18] border border-[#3D352D] overflow-hidden flex flex-col items-center justify-center relative shrink-0">
+                <img id="selfie-preview" class="hidden w-full h-full object-cover cursor-pointer" onclick="openImageModal(this.src)" alt="Selfie preview" />
+                <div id="selfie-placeholder" class="flex flex-col items-center justify-center text-[#9E9488]">
+                  <svg class="w-6 h-6 mb-0.5" fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z" />
+                  </svg>
+                  <span class="text-[9px]">ຮູບເຊວຟີ່</span>
+                </div>
+              </div>
+
+              <div class="flex-1">
+                <input type="file" id="native-camera-input" accept="image/*" capture="user" class="hidden" onchange="handleNativeCameraCapture(event)" />
+                <button type="button" onclick="openNativeCamera()" class="w-full flex items-center justify-center gap-1.5 py-3 px-3 rounded-lg gold-gradient-soft text-[#8B6A2A] border border-[#DFC78D] text-[12px] font-semibold hover:brightness-95 active:scale-[0.98] transition shadow-sm">
+                  <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M3 9a2 2 0 012-2h.93a2 2 0 001.664-.89l.812-1.22A2 2 0 0110.07 4h3.86a2 2 0 011.664.89l.812 1.22A2 2 0 0018.07 7H19a2 2 0 012 2v9a2 2 0 01-2 2H5a2 2 0 01-2-2V9z" />
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M15 13a3 3 0 11-6 0 3 3 0 016 0z" />
+                  </svg>
+                  <span>ຖ່າຍຮູບ</span>
+                </button>
+              </div>
+            </div>
+            <canvas id="watermark-canvas" class="hidden"></canvas>
+          </div>
+
+          <!-- Compact Checklist Summary Bar -->
+          <div id="checklist-summary-box" class="rounded-xl border border-[#E8DFC9] bg-[#FAF7F2] p-2 space-y-1.5">
+            <div class="flex items-center justify-between">
+              <span class="text-[10.5px] font-bold text-[#2C241B]">ສະຫຼຸບຄວາມຄົບຖ້ວນ (6 ຈຸດ)</span>
+              <span id="checklist-count-badge" class="text-[9.5px] font-semibold px-1.5 py-0.5 rounded-full bg-[#FEF2F2] text-[#DC2626] border border-[#FECACA]">0/6 ຈຸດ</span>
+            </div>
+            <div id="checklist-pills" class="grid grid-cols-3 gap-1 text-[9.5px] font-medium"></div>
+            <div id="submit-validation-warning" class="hidden text-[10px] font-semibold text-[#DC2626] bg-[#FEF2F2] border border-[#FECACA] rounded-lg px-2 py-1 leading-snug"></div>
+          </div>
+
+          <!-- Submit Button -->
+          <button type="button" id="btn-submit-checkin" onclick="submitAttendance()" class="w-full py-2.5 px-3 rounded-xl gold-gradient text-white font-semibold text-[13px] shadow-gold flex items-center justify-center gap-1.5 transition-all">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
+            </svg>
+            <span id="submit-btn-text">ບັນທຶກການເຊັກອິນ</span>
+          </button>
+        </div>
+
+        <!-- Today's Check-In Log (NO DELETE BUTTONS) -->
+        <div class="bg-white rounded-xl border border-[#E8DFC9] shadow-luxury p-2.5">
+          <div class="flex items-center justify-between mb-2">
+            <div class="flex items-center gap-1.5">
+              <svg class="w-3.5 h-3.5 text-[#C5A059]" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
+              </svg>
+              <h2 class="text-[12px] font-bold text-[#2C241B]">ລາຍການເຊັກອິນມື້ນີ້</h2>
+            </div>
+            <span id="today-count-badge" class="text-[10px] font-semibold px-2 py-0.5 rounded-full bg-[#FBF4E1] text-[#A8823A] border border-[#E8DFC9]">0 ລາຍການ</span>
+          </div>
+          <div id="today-list" class="space-y-1.5"></div>
+        </div>
+      </section>
+
+      <!-- ========================================= -->
+      <!-- TAB 2: ປະຫວັດ (History & Reports)          -->
+      <!-- ========================================= -->
+      <section id="tab-history" class="hidden space-y-2.5 animate-fade-in">
+        <div class="bg-white rounded-xl border border-[#E8DFC9] shadow-luxury p-2.5 space-y-2.5">
+          <div class="flex items-center justify-between">
+            <h2 class="text-[12.5px] font-bold text-[#2C241B]">ປະຫວັດ &amp; ລາຍງານ</h2>
+            <span class="text-[10px] text-[#7A6F62]">ຄົ້ນຫາ &amp; ສົ່ງອອກ</span>
+          </div>
+
+          <!-- Month & Staff Filters -->
+          <div class="grid grid-cols-2 gap-1.5">
+            <input type="month" id="history-month" onchange="renderHistory()" class="text-[11px] px-2 py-1.5 rounded-lg border border-[#DDD3BE] bg-[#FCFAF5] text-[#2C241B] focus:outline-none focus:border-[#C5A059]" />
+            <select id="history-staff" onchange="renderHistory()" class="text-[11px] px-2 py-1.5 rounded-lg border border-[#DDD3BE] bg-[#FCFAF5] text-[#2C241B] focus:outline-none focus:border-[#C5A059]">
+              <option value="ALL">ທັງໝົດ</option>
+              <option value="ເປ້">ເປ້</option>
+              <option value="ຈັນ">ຈັນ</option>
+              <option value="ນີ່">ນີ່</option>
+              <option value="ໝູ">ໝູ</option>
+            </select>
+          </div>
+
+          <!-- Export Buttons -->
+          <div class="grid grid-cols-3 gap-1.5">
+            <button type="button" onclick="syncToSheets('history')" class="flex items-center justify-center py-1.5 px-1.5 rounded-lg border border-[#D8BF85] bg-[#FBF7EC] text-[#A8823A] text-[10.5px] font-semibold hover:bg-[#F2E7CA] transition">
+              Sheets / CSV
+            </button>
+            <button type="button" onclick="exportExcelWorkbook('history')" class="flex items-center justify-center py-1.5 px-1.5 rounded-lg bg-[#1B4332] text-white text-[10.5px] font-semibold hover:bg-[#143326] transition">
+              Excel (.xlsx)
+            </button>
+            <button type="button" onclick="openPDFPreview('history')" class="flex items-center justify-center py-1.5 px-1.5 rounded-lg bg-[#DC2626] text-white text-[10.5px] font-semibold hover:bg-[#B91C1C] transition">
+              PDF
+            </button>
+          </div>
+
+          <!-- 6-Column KPI Strip -->
+          <div class="grid grid-cols-6 gap-1">
+            <div class="rounded-lg bg-[#FAF7F2] border border-[#E8DFC9] py-1.5 px-0.5 text-center">
+              <div id="kpi-workdays" class="text-[12px] font-bold text-[#1B4332] leading-tight">0</div>
+              <div class="text-[8px] text-[#7A6F62]">ມາວຽກ</div>
+            </div>
+            <div class="rounded-lg bg-[#FAF7F2] border border-[#E8DFC9] py-1.5 px-0.5 text-center">
+              <div id="kpi-early" class="text-[12px] font-bold text-[#0D9488] leading-tight">0</div>
+              <div class="text-[8px] text-[#7A6F62]">ມາກ່ອນ</div>
+            </div>
+            <div class="rounded-lg bg-[#FAF7F2] border border-[#E8DFC9] py-1.5 px-0.5 text-center">
+              <div id="kpi-late" class="text-[12px] font-bold text-[#DC2626] leading-tight">0</div>
+              <div class="text-[8px] text-[#7A6F62]">ມາຊ້າ</div>
+            </div>
+            <div class="rounded-lg bg-[#FAF7F2] border border-[#E8DFC9] py-1.5 px-0.5 text-center">
+              <div id="kpi-leave" class="text-[12px] font-bold text-[#A8823A] leading-tight">0</div>
+              <div class="text-[8px] text-[#7A6F62]">ລາພັກ</div>
+            </div>
+            <div class="rounded-lg bg-[#FAF7F2] border border-[#E8DFC9] py-1.5 px-0.5 text-center">
+              <div id="kpi-field" class="text-[12px] font-bold text-[#2563EB] leading-tight">0</div>
+              <div class="text-[8px] text-[#7A6F62]">ອອກນອກ</div>
+            </div>
+            <div class="rounded-lg bg-[#FAF7F2] border border-[#E8DFC9] py-1.5 px-0.5 text-center">
+              <div id="kpi-excess" class="text-[12px] font-bold text-[#DC2626] leading-tight">0</div>
+              <div class="text-[8px] text-[#7A6F62]">ເກີນໂຄຕ້າ</div>
+            </div>
+          </div>
+
+          <!-- History Record Cards (NO DELETE BUTTONS) -->
+          <div id="history-list" class="space-y-1.5 pt-0.5"></div>
+        </div>
+      </section>
+
+      <!-- ========================================= -->
+      <!-- TAB 3: ລາພັກ (Leave Management)            -->
+      <!-- ========================================= -->
+      <section id="tab-leave" class="hidden space-y-2.5 animate-fade-in">
+        <div class="bg-white rounded-xl border border-[#E8DFC9] shadow-luxury p-2.5 space-y-2.5">
+          <div class="flex items-center justify-between">
+            <h2 class="text-[12.5px] font-bold text-[#2C241B]">ໂຄຕ້າລາພັກ (4 ມື້/ເດືອນ)</h2>
+            <input type="month" id="leave-month" onchange="renderLeave()" class="text-[10.5px] px-2 py-1 rounded-lg border border-[#DDD3BE] bg-[#FCFAF5] text-[#2C241B] focus:outline-none focus:border-[#C5A059]" />
+          </div>
+
+          <!-- 2x2 Staff Quota Grid -->
+          <div id="leave-quota-grid" class="grid grid-cols-2 gap-1.5"></div>
+
+          <!-- Leave Entry Form -->
+          <div class="rounded-xl border border-[#E8DFC9] bg-[#FCFAF5] p-2.5 space-y-2">
+            <h3 class="text-[11.5px] font-bold text-[#2C241B]">ບັນທຶກການລາພັກ</h3>
+            <div class="grid grid-cols-2 gap-1.5">
+              <div>
+                <label class="block text-[9.5px] text-[#7A6F62] mb-0.5">ພະນັກງານ</label>
+                <select id="leave-staff" class="w-full text-[11px] px-2 py-1.5 rounded-lg border border-[#DDD3BE] bg-white text-[#2C241B] focus:outline-none focus:border-[#C5A059]">
+                  <option value="ເປ້">ເປ້</option>
+                  <option value="ຈັນ">ຈັນ</option>
+                  <option value="ນີ່">ນີ່</option>
+                  <option value="ໝູ">ໝູ</option>
+                </select>
+              </div>
+              <div>
+                <label class="block text-[9.5px] text-[#7A6F62] mb-0.5">ວັນທີລາ</label>
+                <input type="date" id="leave-date" class="w-full text-[11px] px-1.5 py-1.5 rounded-lg border border-[#DDD3BE] bg-white text-[#2C241B] focus:outline-none focus:border-[#C5A059]" />
+              </div>
+              <div>
+                <label class="block text-[9.5px] text-[#7A6F62] mb-0.5">ປະເພດ</label>
+                <select id="leave-type" class="w-full text-[11px] px-2 py-1.5 rounded-lg border border-[#DDD3BE] bg-white text-[#2C241B] focus:outline-none focus:border-[#C5A059]">
+                  <option value="ລາພັກປະຈຳເດືອນ">ລາພັກປະຈຳເດືອນ</option>
+                  <option value="ລາປ່ວຍ">ລາປ່ວຍ</option>
+                  <option value="ລາກິດ">ລາກິດ</option>
+                </select>
+              </div>
+              <div>
+                <label class="block text-[9.5px] text-[#7A6F62] mb-0.5">ໝາຍເຫດ</label>
+                <input type="text" id="leave-note" placeholder="ເຊັ່ນ: ກັບບ້ານ..." class="w-full text-[11px] px-2 py-1.5 rounded-lg border border-[#DDD3BE] bg-white text-[#2C241B] focus:outline-none focus:border-[#C5A059]" />
+              </div>
+            </div>
+            <button type="button" onclick="addLeaveRecord()" class="w-full py-2 rounded-lg gold-gradient text-white font-semibold text-[12px] shadow-gold active:scale-[0.98] transition">
+              ບັນທຶກການລາພັກ
+            </button>
+          </div>
+
+          <!-- Monthly Leave List (NO DELETE BUTTONS) -->
+          <div>
+            <h3 class="text-[11.5px] font-bold text-[#2C241B] mb-1.5">ລາຍການລາພັກເດືອນນີ້</h3>
+            <div id="leave-list" class="space-y-1.5"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ========================================= -->
+      <!-- TAB 4: ແອັດມິນ (Admin Dashboard)           -->
+      <!-- ========================================= -->
+      <section id="tab-admin" class="hidden space-y-2.5 animate-fade-in">
+
+        <!-- PIN Lock Screen (NO PIN HINTS OR DISPLAY) -->
+        <div id="admin-lock-screen" class="bg-white rounded-xl border border-[#E8DFC9] shadow-luxury p-4 text-center space-y-3">
+          <div class="w-10 h-10 rounded-full bg-[#FBF4E1] border border-[#E6D19E] mx-auto flex items-center justify-center text-[#A8823A]">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z" />
+            </svg>
+          </div>
+          <div>
+            <h2 class="text-[13.5px] font-bold text-[#2C241B]">ເຂົ້າສູ່ລະບົບແອັດມິນ</h2>
+            <p class="text-[10.5px] text-[#7A6F62] mt-0.5">ກະລຸນາໃສ່ລະຫັດຜ່ານ</p>
+          </div>
+          <div id="pin-dots" class="flex justify-center gap-2.5 py-0.5">
+            <span class="w-3 h-3 rounded-full border-2 border-[#C5A059]"></span>
+            <span class="w-3 h-3 rounded-full border-2 border-[#C5A059]"></span>
+            <span class="w-3 h-3 rounded-full border-2 border-[#C5A059]"></span>
+            <span class="w-3 h-3 rounded-full border-2 border-[#C5A059]"></span>
+          </div>
+          <div class="grid grid-cols-3 gap-2 max-w-[210px] mx-auto">
+            <button type="button" onclick="pressPin('1')" class="py-2.5 rounded-lg bg-[#FAF7F2] border border-[#E8DFC9] text-[15px] font-bold hover:bg-[#F0E7D4]">1</button>
+            <button type="button" onclick="pressPin('2')" class="py-2.5 rounded-lg bg-[#FAF7F2] border border-[#E8DFC9] text-[15px] font-bold hover:bg-[#F0E7D4]">2</button>
+            <button type="button" onclick="pressPin('3')" class="py-2.5 rounded-lg bg-[#FAF7F2] border border-[#E8DFC9] text-[15px] font-bold hover:bg-[#F0E7D4]">3</button>
+            <button type="button" onclick="pressPin('4')" class="py-2.5 rounded-lg bg-[#FAF7F2] border border-[#E8DFC9] text-[15px] font-bold hover:bg-[#F0E7D4]">4</button>
+            <button type="button" onclick="pressPin('5')" class="py-2.5 rounded-lg bg-[#FAF7F2] border border-[#E8DFC9] text-[15px] font-bold hover:bg-[#F0E7D4]">5</button>
+            <button type="button" onclick="pressPin('6')" class="py-2.5 rounded-lg bg-[#FAF7F2] border border-[#E8DFC9] text-[15px] font-bold hover:bg-[#F0E7D4]">6</button>
+            <button type="button" onclick="pressPin('7')" class="py-2.5 rounded-lg bg-[#FAF7F2] border border-[#E8DFC9] text-[15px] font-bold hover:bg-[#F0E7D4]">7</button>
+            <button type="button" onclick="pressPin('8')" class="py-2.5 rounded-lg bg-[#FAF7F2] border border-[#E8DFC9] text-[15px] font-bold hover:bg-[#F0E7D4]">8</button>
+            <button type="button" onclick="pressPin('9')" class="py-2.5 rounded-lg bg-[#FAF7F2] border border-[#E8DFC9] text-[15px] font-bold hover:bg-[#F0E7D4]">9</button>
+            <button type="button" onclick="clearPin()" class="py-2.5 rounded-lg bg-[#F3EDE2] border border-[#E8DFC9] text-[11px] font-semibold text-[#7A6F62]">ລ້າງ</button>
+            <button type="button" onclick="pressPin('0')" class="py-2.5 rounded-lg bg-[#FAF7F2] border border-[#E8DFC9] text-[15px] font-bold hover:bg-[#F0E7D4]">0</button>
+            <button type="button" onclick="backspacePin()" class="py-2.5 rounded-lg bg-[#F3EDE2] border border-[#E8DFC9] text-[13px] font-bold text-[#7A6F62]">⌫</button>
+          </div>
+          <p id="pin-error" class="text-[11px] text-[#DC2626] h-4"></p>
+        </div>
+
+        <!-- Unlocked Admin Dashboard -->
+        <div id="admin-dashboard" class="hidden space-y-2.5">
+
+          <!-- 1. Monthly Summary Table (NO point deduction columns) -->
+          <div class="bg-white rounded-xl border border-[#E8DFC9] shadow-luxury p-2.5 space-y-2">
+            <div class="flex items-center justify-between gap-2">
+              <h2 class="text-[12.5px] font-bold text-[#2C241B]">ສັງລວມປະຈຳເດືອນ</h2>
+              <input type="month" id="admin-month" onchange="renderAdminReport()" class="text-[10.5px] px-2 py-1 rounded-lg border border-[#DDD3BE] bg-[#FCFAF5]" />
+            </div>
+
+            <!-- 2. Export Buttons -->
+            <div class="grid grid-cols-3 gap-1.5">
+              <button type="button" onclick="syncToSheets('admin')" class="flex items-center justify-center py-1.5 px-1.5 rounded-lg border border-[#D8BF85] bg-[#FBF7EC] text-[#A8823A] text-[10.5px] font-semibold hover:bg-[#F2E7CA] transition">
+                Sheets / CSV
+              </button>
+              <button type="button" onclick="exportExcelWorkbook('admin')" class="flex items-center justify-center py-1.5 px-1.5 rounded-lg bg-[#1B4332] text-white text-[10.5px] font-semibold hover:bg-[#143326] transition">
+                Excel (.xlsx)
+              </button>
+              <button type="button" onclick="openPDFPreview('admin')" class="flex items-center justify-center py-1.5 px-1.5 rounded-lg bg-[#DC2626] text-white text-[10.5px] font-semibold hover:bg-[#B91C1C] transition">
+                PDF
+              </button>
+            </div>
+
+            <div class="overflow-x-auto rounded-lg border border-[#E8DFC9]">
+              <table class="w-full text-[9.5px]">
+                <thead class="bg-[#FBF7EC] text-[#7A6F62] border-b border-[#E8DFC9]">
+                  <tr>
+                    <th class="text-left py-1.5 px-1.5 font-semibold">ພະນັກງານ</th>
+                    <th class="text-center py-1.5 px-1 font-semibold">ມາວຽກ</th>
+                    <th class="text-center py-1.5 px-1 font-semibold text-[#0D9488]">ມາກ່ອນ (ນາທີ)</th>
+                    <th class="text-center py-1.5 px-1 font-semibold text-[#DC2626]">ມາຊ້າ (ນາທີ)</th>
+                    <th class="text-center py-1.5 px-1 font-semibold text-[#2563EB]">ອອກວຽກນອກ</th>
+                    <th class="text-center py-1.5 px-1 font-semibold">ລາພັກ</th>
+                    <th class="text-center py-1.5 px-1 font-semibold">ລາເກີນ 4 ມື້</th>
+                  </tr>
+                </thead>
+                <tbody id="admin-report-tbody" class="divide-y divide-[#F0E9DA]"></tbody>
+              </table>
+            </div>
+          </div>
+
+          <!-- 3. Shop GPS Configuration Card -->
+          <div class="bg-white rounded-xl border border-[#E8DFC9] shadow-luxury p-2.5 space-y-2">
+            <div class="flex items-center gap-1">
+              <svg class="w-3.5 h-3.5 text-[#C5A059]" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" />
+                <path stroke-linecap="round" stroke-linejoin="round" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" />
+              </svg>
+              <h3 class="text-[12px] font-bold text-[#2C241B]">ຕັ້ງຄ່າພິກັດ GPS ຮ້ານ</h3>
+            </div>
+            <div class="grid grid-cols-3 gap-1.5">
+              <div>
+                <label class="block text-[9.5px] text-[#7A6F62] mb-0.5">Latitude</label>
+                <input type="number" step="any" id="admin-gps-lat" class="w-full text-[10.5px] px-2 py-1.5 rounded-lg border border-[#DDD3BE] bg-[#FCFAF5] text-[#2C241B] focus:outline-none focus:border-[#C5A059]" />
+              </div>
+              <div>
+                <label class="block text-[9.5px] text-[#7A6F62] mb-0.5">Longitude</label>
+                <input type="number" step="any" id="admin-gps-lng" class="w-full text-[10.5px] px-2 py-1.5 rounded-lg border border-[#DDD3BE] bg-[#FCFAF5] text-[#2C241B] focus:outline-none focus:border-[#C5A059]" />
+              </div>
+              <div>
+                <label class="block text-[9.5px] text-[#7A6F62] mb-0.5">ລັດສະໝີ (ມ.)</label>
+                <input type="number" min="5" max="1000" id="admin-gps-radius" class="w-full text-[10.5px] px-2 py-1.5 rounded-lg border border-[#DDD3BE] bg-[#FCFAF5] text-[#2C241B] focus:outline-none focus:border-[#C5A059]" />
+              </div>
+            </div>
+            <div class="grid grid-cols-2 gap-1.5">
+              <button type="button" onclick="useCurrentLocationAsShop()" class="py-1.5 px-1.5 rounded-lg border border-[#C5A059] text-[#A8823A] bg-[#FBF7EC] text-[9.5px] font-semibold hover:bg-[#F2E7CA] transition">
+                ດຶງພິກັດປັດຈຸບັນເປັນພິກັດຮ້ານ
+              </button>
+              <button type="button" onclick="saveShopGPS()" class="py-1.5 px-2 rounded-lg gold-gradient text-white text-[10.5px] font-semibold">
+                ບັນທຶກພິກັດ
+              </button>
+            </div>
+          </div>
+
+          <!-- 4. Google Sheets Webhook URL Config -->
+          <div class="bg-white rounded-xl border border-[#E8DFC9] shadow-luxury p-2.5 space-y-1.5">
+            <h3 class="text-[12px] font-bold text-[#2C241B]">Google Sheets Webhook URL</h3>
+            <input type="url" id="webhook-url" placeholder="https://script.google.com/macros/s/..." class="w-full text-[10.5px] px-2.5 py-1.5 rounded-lg border border-[#DDD3BE] bg-[#FCFAF5] focus:outline-none focus:border-[#C5A059]" />
+            <div class="grid grid-cols-2 gap-1.5">
+              <button type="button" onclick="saveWebhook()" class="py-1.5 rounded-lg gold-gradient text-white text-[11px] font-semibold">ບັນທຶກ URL</button>
+              <button type="button" onclick="syncToSheets('admin')" class="py-1.5 rounded-lg border border-[#C5A059] text-[#A8823A] bg-[#FBF7EC] text-[11px] font-semibold">ສົ່ງທົດສອບ</button>
+            </div>
+            <a href="https://docs.google.com/spreadsheets/d/1Iiao2QNT8vH8eqxXsoj2dnLZ9Bk-H4e7IBnmurWjTgI/edit" target="_blank" class="block text-center text-[10.5px] font-semibold text-[#1B4332] underline pt-0.5">ເປີດ Google Sheet (Check In Staff)</a>
+          </div>
+
+          <!-- 5. Admin-Only Record Management & Delete -->
+          <div class="bg-white rounded-xl border border-[#E8DFC9] shadow-luxury p-2.5 space-y-2">
+            <h3 class="text-[12px] font-bold text-[#2C241B]">ຈັດການ &amp; ລຶບລາຍການ - ສະເພາະແອັດມິນ</h3>
+            <div class="space-y-1.5">
+              <p class="text-[10.5px] font-semibold text-[#7A6F62]">ປະຫວັດເຊັກອິນ</p>
+              <div id="admin-attendance-list" class="space-y-1.5 max-h-52 overflow-y-auto pr-0.5"></div>
+            </div>
+            <div class="space-y-1.5 pt-2 border-t border-[#F0E9DA]">
+              <p class="text-[10.5px] font-semibold text-[#7A6F62]">ລາຍການລາພັກ</p>
+              <div id="admin-leave-list" class="space-y-1.5 max-h-40 overflow-y-auto pr-0.5"></div>
+            </div>
+          </div>
+
+          <!-- 6 & 7. Quick Actions & Lock Admin -->
+          <div class="bg-white rounded-xl border border-[#E8DFC9] shadow-luxury p-2.5 space-y-2">
+            <div class="grid grid-cols-2 gap-1.5">
+              <button type="button" onclick="loadSampleData()" class="py-2 rounded-lg bg-[#FBF4E1] border border-[#E6D19E] text-[#A8823A] text-[11px] font-semibold">
+                ໂຫຼດຂໍ້ມູນຕົວຢ່າງ
+              </button>
+              <button type="button" onclick="askResetData()" class="py-2 rounded-lg bg-[#FEE2E2] border border-[#FECACA] text-[#DC2626] text-[11px] font-semibold">
+                ຣີເຊັດຂໍ້ມູນທັງໝົດ
+              </button>
+            </div>
+            <button type="button" onclick="lockAdmin()" class="w-full py-2 rounded-lg bg-[#F3EDE2] border border-[#E8DFC9] text-[#5C5347] text-[11.5px] font-semibold hover:bg-[#E9E0CF] transition">
+              ລັອກໜ້າແອັດມິນ
+            </button>
+          </div>
+        </div>
+      </section>
+
+    </main>
+
+    <!-- QR Scan Modal -->
+    <div id="qr-modal" class="hidden fixed inset-0 z-50 bg-black/50 flex items-center justify-center p-4">
+      <div class="bg-white rounded-2xl border border-[#E8DFC9] w-full max-w-[340px] p-4 space-y-3 shadow-2xl">
+        <div class="flex items-center justify-between">
+          <h3 class="text-[13.5px] font-bold text-[#2C241B]">ສະແກນ QR ເລືອກພະນັກງານ</h3>
+          <button type="button" onclick="closeQRModal()" class="text-[#7A6F62] text-[18px] leading-none px-1">&times;</button>
+        </div>
+        <div class="rounded-2xl bg-[#201C18] aspect-square max-h-[170px] mx-auto flex flex-col items-center justify-center border-2 border-[#C5A059]">
+          <div class="w-28 h-28 border-2 border-dashed border-[#E8D199] rounded-xl flex items-center justify-center text-[#E8D199] text-[11px] text-center p-2">
+            ວາງ QR Code ພະນັກງານຢູ່ໃນກອບ
+          </div>
+        </div>
+        <p class="text-[11px] text-center text-[#7A6F62]">ຫຼື ກົດເລືອກດ່ວນ:</p>
+        <div class="grid grid-cols-4 gap-2">
+          <button type="button" onclick="selectStaffFromQR('ເປ້')" class="py-2 rounded-xl bg-[#FBF4E1] text-[#A8823A] font-bold text-[12px] border border-[#E6D19E]">ເປ້</button>
+          <button type="button" onclick="selectStaffFromQR('ຈັນ')" class="py-2 rounded-xl bg-[#FBF4E1] text-[#A8823A] font-bold text-[12px] border border-[#E6D19E]">ຈັນ</button>
+          <button type="button" onclick="selectStaffFromQR('ນີ່')" class="py-2 rounded-xl bg-[#FBF4E1] text-[#A8823A] font-bold text-[12px] border border-[#E6D19E]">ນີ່</button>
+          <button type="button" onclick="selectStaffFromQR('ໝູ')" class="py-2 rounded-xl bg-[#FBF4E1] text-[#A8823A] font-bold text-[12px] border border-[#E6D19E]">ໝູ</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Image Preview Modal -->
+    <div id="image-modal" class="hidden fixed inset-0 z-50 bg-black/75 flex items-center justify-center p-4" onclick="this.classList.add('hidden')">
+      <img id="modal-img-src" src="" class="max-w-full max-h-[85vh] rounded-2xl border-2 border-[#C5A059] shadow-2xl" alt="Preview" />
+    </div>
+
+    <!-- Custom Confirm Modal -->
+    <div id="confirm-modal" class="hidden fixed inset-0 z-50 bg-black/50 flex items-center justify-center p-4">
+      <div class="bg-white rounded-2xl border border-[#E8DFC9] w-full max-w-[320px] p-4 space-y-3 shadow-2xl text-center">
+        <p id="confirm-message" class="text-[13px] font-semibold text-[#2C241B]">ຢືນຢັນການດຳເນີນການ?</p>
+        <div class="grid grid-cols-2 gap-2">
+          <button type="button" onclick="closeConfirm()" class="py-2 rounded-xl border border-[#DDD3BE] text-[12px] font-medium text-[#5C5347]">ຍົກເລີກ</button>
+          <button type="button" id="confirm-yes-btn" class="py-2 rounded-xl bg-[#DC2626] text-white text-[12px] font-semibold">ຢືນຢັນ</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Toast Notification -->
+    <div id="toast" class="hidden fixed bottom-5 left-1/2 -translate-x-1/2 z-50 px-4 py-2 rounded-full bg-[#2C241B] text-white text-[11.5px] font-medium shadow-xl whitespace-nowrap">
+      ບັນທຶກສຳເລັດ
+    </div>
+
+  </div>
+
+  <!-- Print-Ready PDF Preview Area -->
+  <div id="pdf-print-area" class="hidden fixed inset-0 z-50 bg-black/60 flex flex-col items-center justify-start overflow-y-auto p-3 sm:p-6">
+    <div class="w-full max-w-[800px] bg-white rounded-2xl shadow-2xl border border-[#E8DFC9] p-5 sm:p-7 space-y-4">
+      <div class="no-print flex items-center justify-between gap-2 pb-3 border-b border-[#E8DFC9]">
         <div>
-          <h1 class="text-sm font-bold text-yellow-400 leading-tight">Trio Beauty &amp; Relax</h1>
-          <p class="text-[10px] text-gray-300">ລະບົບບັນຊີ &amp; ບໍລິຫານຮ້ານ • ທັນວາ 2026 (1 THB = <span id="hdr-rate">700</span> LAK)</p>
+          <h3 class="text-[14px] font-bold text-[#2C241B]">ຕົວຢ່າງລາຍງານ PDF</h3>
+          <p class="text-[11px] text-[#7A6F62]">ກົດ "ບັນທຶກ PDF / ພິມ" ແລ້ວເລືອກ Save as PDF</p>
+        </div>
+        <div class="flex items-center gap-2 shrink-0">
+          <button type="button" onclick="window.print()" class="px-3.5 py-2 rounded-xl bg-[#DC2626] text-white text-[12px] font-semibold hover:bg-[#B91C1C] transition">
+            ບັນທຶກ PDF / ພິມ
+          </button>
+          <button type="button" onclick="closePDFPreview()" class="px-3 py-2 rounded-xl border border-[#DDD3BE] text-[12px] font-medium text-[#5C5347] hover:bg-[#FAF7F2]">
+            ປິດ
+          </button>
         </div>
       </div>
-      <div class="flex items-center gap-1.5">
-        <button onclick="exportExcel()" class="bg-green-600 hover:bg-green-700 text-white font-semibold px-2.5 py-1 rounded text-[11px] transition">Excel (.xlsx)</button>
-        <button onclick="openGSheetsModal()" class="bg-emerald-500 hover:bg-emerald-600 text-white font-semibold px-2.5 py-1 rounded text-[11px] transition">Google Sheets</button>
-        <button onclick="exportCSV()" class="bg-yellow-400 hover:bg-yellow-500 text-gray-900 font-semibold px-2.5 py-1 rounded text-[11px] transition">CSV</button>
-        <button onclick="window.print()" class="bg-white hover:bg-gray-200 text-gray-900 font-semibold px-2.5 py-1 rounded text-[11px] transition">ພິມ</button>
-        <button onclick="resetData()" class="bg-red-600 hover:bg-red-700 text-white font-semibold px-2.5 py-1 rounded text-[11px] transition">Reset</button>
-      </div>
-    </div>
-
-    <!-- Navigation Tabs (9 Sheets) -->
-    <nav id="tabs-bar" class="bg-gray-800 border-t border-gray-700 overflow-x-auto no-scrollbar">
-      <div class="flex px-2 gap-1 min-w-max py-1"></div>
-    </nav>
-  </header>
-
-  <!-- Toast Message Box -->
-  <div id="toast" class="fixed bottom-4 right-4 z-50 hidden bg-gray-900 text-yellow-400 border border-yellow-400 px-3 py-2 rounded shadow-lg text-xs font-medium"></div>
-
-  <!-- Confirm Clear Transactions Modal -->
-  <div id="clear-tx-modal" class="fixed inset-0 z-50 hidden bg-black/50 flex items-center justify-center p-3 no-print">
-    <div class="bg-white rounded-lg shadow-xl max-w-sm w-full p-4 border-t-4 border-red-600">
-      <h3 class="font-bold text-sm text-gray-900 mb-1">ຢືນຢັນການລ້າງຂໍ້ມູນ ລາຍຮັບ-ລາຍຈ່າຍ?</h3>
-      <p class="text-[11px] text-gray-600 mb-3">ລາຍການໃນຊີດ <b>2. ລາຍຮັບ-ລາຍຈ່າຍ</b> ທັງໝົດຈະຖືກລົບອອກ (ຍອດເງິນເດືອນພະນັກງານ 18,200,000 ກີບ ແລະ ຊີດອື່ນໆ ຈະບໍ່ຖືກລົບ).</p>
-      <div class="flex justify-end gap-2">
-        <button onclick="closeModal('clear-tx-modal')" class="px-3 py-1 rounded bg-gray-200 hover:bg-gray-300 text-gray-800 text-[11px] font-semibold">ຍົກເລີກ</button>
-        <button onclick="confirmClearTransactions()" class="px-3 py-1 rounded bg-red-600 hover:bg-red-700 text-white text-[11px] font-bold">ລ້າງຂໍ້ມູນທັງໝົດ</button>
-      </div>
+      <div id="pdf-report-content" class="space-y-4 text-[#2C241B]"></div>
     </div>
   </div>
-
-  <!-- Confirm Clear All Attendance Marks Modal -->
-  <div id="clear-att-modal" class="fixed inset-0 z-50 hidden bg-black/50 flex items-center justify-center p-3 no-print">
-    <div class="bg-white rounded-lg shadow-xl max-w-sm w-full p-4 border-t-4 border-red-600">
-      <h3 class="font-bold text-sm text-gray-900 mb-1">ຢືນຢັນການລ້າງໝາຍມື້ມາວຽກທັງໝົດ?</h3>
-      <p class="text-[11px] text-gray-600 mb-3">ປະຫວັດການເຊັກອິນທັງໝົດຈະຖືກລົບ ແລະ ຄ່າ <b>ມື້ມາວຽກ / ມື້ພັກ / ມາຊ້າ / ຄະແນນ KPI</b> ຂອງພະນັກງານທຸກຄົນຈະຖືກຣີເຊັດເປັນ <b>0</b>.</p>
-      <div class="flex justify-end gap-2">
-        <button onclick="closeModal('clear-att-modal')" class="px-3 py-1 rounded bg-gray-200 hover:bg-gray-300 text-gray-800 text-[11px] font-semibold">ຍົກເລີກ</button>
-        <button onclick="confirmClearAllAttendance()" class="px-3 py-1 rounded bg-red-600 hover:bg-red-700 text-white text-[11px] font-bold">ລ້າງໝາຍມື້ມາວຽກທັງໝົດ</button>
-      </div>
-    </div>
-  </div>
-
-  <!-- Google Sheets Export / Sync Modal -->
-  <div id="gsheets-modal" class="fixed inset-0 z-50 hidden bg-black/50 flex items-center justify-center p-3 no-print">
-    <div class="bg-white rounded-lg shadow-xl max-w-lg w-full p-4 border-t-4 border-emerald-600 space-y-3">
-      <div class="flex justify-between items-center border-b pb-2">
-        <h3 class="font-bold text-sm text-gray-900">ບັນທຶກຂໍ້ມູນໄປ Google Sheets</h3>
-        <button onclick="closeModal('gsheets-modal')" class="text-gray-500 hover:text-gray-800 font-bold text-base leading-none">&times;</button>
-      </div>
-      <div class="space-y-1.5">
-        <div class="text-[11px] font-semibold text-gray-800">ວິທີທີ 1: ດາວໂຫຼດ CSV (ເປີດໃນ Google Sheets ໄດ້ທັນທີ)</div>
-        <button onclick="exportCSV(); closeModal('gsheets-modal');" class="w-full bg-yellow-400 hover:bg-yellow-500 text-gray-900 font-bold py-1.5 rounded text-[11px]">ດາວໂຫຼດໄຟລ໌ CSV (UTF-8 ຮອງຮັບພາສາລາວ)</button>
-      </div>
-      <div class="border-t pt-2 space-y-1.5">
-        <div class="text-[11px] font-semibold text-gray-800">ວິທີທີ 2: ສົ່ງຂໍ້ມູນໂດຍຕົງຜ່ານ Google Apps Script Webhook</div>
-        <input id="gsheets-webhook-url" type="url" placeholder="https://script.google.com/macros/s/..../exec" class="w-full border rounded px-2 py-1.5 text-[11px]" />
-        <div class="flex gap-2">
-          <button onclick="syncToGoogleSheets()" class="flex-1 bg-emerald-600 hover:bg-emerald-700 text-white font-bold py-1.5 rounded text-[11px]">ສົ່ງຂໍ້ມູນໄປ Google Sheets</button>
-          <button onclick="copyAppsScript()" class="bg-gray-800 hover:bg-black text-yellow-400 font-semibold px-3 py-1.5 rounded text-[11px]">ຄັດລອກໂຄ້ດ Script</button>
-        </div>
-        <p class="text-[10px] text-gray-500">ໝາຍເຫດ: ວາງໂຄ້ດ Script ໃນ Google Sheets &gt; Extensions &gt; Apps Script &gt; Deploy ເປັນ Web app (Anyone). ຊີດເປົ້າໝາຍ: <a href="https://docs.google.com/spreadsheets/d/1Iiao2QNT8vH8eqxXsoj2dnLZ9Bk-H4e7IBnmurWjTgI/edit" target="_blank" class="text-emerald-700 underline font-semibold">ເປີດ Google Sheet</a></p>
-      </div>
-    </div>
-  </div>
-
-  <!-- Main Content -->
-  <main id="app-content" class="flex-1 max-w-full w-full mx-auto p-2 sm:p-3"></main>
-
-  <footer class="bg-gray-900 text-gray-400 text-[10px] text-center py-2 no-print">
-    Trio Beauty &amp; Relax Accounting Dashboard • ຂໍ້ມູນບັນທຶກໃນອຸປະກອນ (localStorage)
-  </footer>
 
   <script>
-    const STORAGE_KEY = 'trio_beauty_accounting_v3';
-
-    const TABS = [
-      { id: 1, label: '1. ພາບລວມ & ກຳໄລ' },
-      { id: 2, label: '2. ລາຍຮັບ-ລາຍຈ່າຍ' },
-      { id: 3, label: '3. ຂຶ້ນບໍລິການລູກຄ້າ' },
-      { id: 4, label: '4. ເຂົ້າວຽກ & ຄະແນນ' },
-      { id: 5, label: '5. ເງິນເດືອນ & ສະລິບ' },
-      { id: 6, label: '6. ພະນັກງານ & ຕັ້ງຄ່າ' },
-      { id: 7, label: '7. ສະລິບເງິນເດືອນ' },
-      { id: 8, label: '8. ຄົ້ນຫາ & ກັ່ນຕອງ' },
-      { id: 9, label: '9. ສົມທຽບໄຟ-ນ້ຳລາຍເດືອນ' }
-    ];
-
-    const DEFAULT_STATE = {
-      activeTab: 1,
-      selectedPayslipStaff: 'ALL',
-      settings: {
-        exchangeRate: 700,
-        pointValue: 1000,
-        mealDaily: 20000,
-        mealMonthly: 600000,
-        mealDeduction: 20000,
-        lateDeduction: 50000,
-        absenceDeduction: 100000,
-        leaveQuota: 4,
-        noLeaveBonus: 400000,
-        reserveRate: 10
-      },
-      staff: [
-        { id: 's1', name: 'ເປ້', role: 'ພະນັກງານຫຼັກ - ຮອງຜູ້ຈັດການ', baseSalary: 4500000, workDays: 0, leaveDays: 0, ot: 250000, otherDed: 0, advance: 500000, lateCount: 0, extraPoints: 0 },
-        { id: 's2', name: 'ຈັນ', role: 'ພະນັກງານຫຼັກ - ເລຂາຜູ້ບໍລິຫານ', baseSalary: 3500000, workDays: 0, leaveDays: 0, ot: 300000, otherDed: 0, advance: 0, lateCount: 0, extraPoints: 0 },
-        { id: 's3', name: 'ນີ່', role: 'ພະນັກງານຫຼັກ - ຜູ້ຈັດການ', baseSalary: 5000000, workDays: 0, leaveDays: 0, ot: 300000, otherDed: 300000, advance: 1000000, lateCount: 0, extraPoints: 0 },
-        { id: 's4', name: 'ໝູ', role: 'ພະນັກງານຮອງ - ສະຜົມ, ສະປາ', baseSalary: 2500000, workDays: 0, leaveDays: 0, ot: 150000, otherDed: 0, advance: 500000, lateCount: 0, extraPoints: 0 },
-        { id: 's5', name: 'ພະນັກງານນອກລາຍ 1', role: 'ພະນັກງານນອກລາຍ', baseSalary: 0, workDays: 0, leaveDays: 0, ot: 0, otherDed: 0, advance: 0, lateCount: 0, extraPoints: 0 },
-        { id: 's6', name: 'ພະນັກງານນອກລາຍ 2', role: 'ພະນັກງານນອກລາຍ', baseSalary: 0, workDays: 0, leaveDays: 0, ot: 0, otherDed: 0, advance: 0, lateCount: 0, extraPoints: 0 },
-        { id: 's7', name: 'ພະນັກງານນອກລາຍ 3', role: 'ພະນັກງານນອກລາຍ', baseSalary: 0, workDays: 0, leaveDays: 0, ot: 0, otherDed: 0, advance: 0, lateCount: 0, extraPoints: 0 },
-        { id: 's8', name: 'ພະນັກງານ 5', role: 'ພະນັກງານ', baseSalary: 0, workDays: 0, leaveDays: 0, ot: 0, otherDed: 0, advance: 0, lateCount: 0, extraPoints: 0 },
-        { id: 's9', name: 'ພະນັກງານ 6', role: 'ພະນັກງານ', baseSalary: 0, workDays: 0, leaveDays: 0, ot: 0, otherDed: 0, advance: 0, lateCount: 0, extraPoints: 0 }
-      ],
-      transactions: [],
-      // Empty initial services so exact baseline Net Pay equals 18,200,000 LAK
-      services: [],
-      attendanceLogs: [],
-      checkInDate: '2026-12-23',
-      googleSheetId: '1Iiao2QNT8vH8eqxXsoj2dnLZ9Bk-H4e7IBnmurWjTgI',
-      googleSheetWebhook: 'https://script.google.com/macros/s/AKfycbzABXM6sH5haA2N2OycWJpWAMcnL99NbJTDg7Zkasx59HGETl6byUfVaSkMVNTTa91G/exec',
-      filters: { start: '', end: '', type: '', category: '', channel: '', currency: '', search: '' }
+    // ===========================
+    // Constants & App State
+    // ===========================
+    const STAFF_LIST = ['ເປ້', 'ຈັນ', 'ນີ່', 'ໝູ'];
+    const SHIFTS = {
+      1: { label: 'ກະ 1', start: '09:00', end: '20:00', startMin: 9 * 60 },
+      2: { label: 'ກະ 2', start: '10:00', end: '21:00', startMin: 10 * 60 }
+    };
+    const GRACE_MINUTES = 15;
+    const LEAVE_QUOTA = 4;
+    const ADMIN_PIN = '1991';
+    const DEFAULT_SHOP_GPS = {
+      lat: 17.9419456,
+      lng: 102.623635,
+      radius: 30
     };
 
-    let state = loadState();
+    const LS_KEYS = {
+      ATTENDANCE: 'trio_attendance_v2',
+      LEAVES: 'trio_leaves_v2',
+      AVATARS: 'trio_avatars_v2',
+      WEBHOOK: 'trio_webhook_v2',
+      SHOP_GPS: 'trio_shop_gps_v7'
+    };
 
-    function clone(obj) {
-      return JSON.parse(JSON.stringify(obj));
+    const LAO_DAYS = ['ວັນອາທິດ', 'ວັນຈັນ', 'ວັນອັງຄານ', 'ວັນພຸດ', 'ວັນພະຫັດ', 'ວັນສຸກ', 'ວັນເສົາ'];
+    const LAO_MONTHS = ['ມັງກອນ', 'ກຸມພາ', 'ມີນາ', 'ເມສາ', 'ພຶດສະພາ', 'ມິຖຸນາ', 'ກໍລະກົດ', 'ສິງຫາ', 'ກັນຍາ', 'ຕຸລາ', 'ພະຈິກ', 'ທັນວາ'];
+
+    let currentMode = 'in';
+    let selectedStaff = 'ເປ້';
+    let avatarTargetStaff = null;
+    let selectedShift = 1;
+    let currentSelfieDataUrl = '';
+    let gpsState = { ok: false, verified: false, checking: true, distance: null, lat: null, lng: null, reason: 'CHECKING' };
+    let pinBuffer = '';
+    let adminUnlocked = false;
+    let confirmCallback = null;
+
+    // ===========================
+    // Storage & Date Helpers
+    // ===========================
+    function loadJSON(key, fallback) {
+      try {
+        const raw = localStorage.getItem(key);
+        return raw ? JSON.parse(raw) : fallback;
+      } catch (e) {
+        return fallback;
+      }
     }
 
-    function loadState() {
+    function saveJSON(key, val) {
       try {
-        const raw = localStorage.getItem(STORAGE_KEY);
-        if (!raw) return clone(DEFAULT_STATE);
-        const parsed = JSON.parse(raw);
+        localStorage.setItem(key, JSON.stringify(val));
+      } catch (e) {
+        showToast('ບໍ່ສາມາດບັນທຶກຂໍ້ມູນໄດ້');
+      }
+    }
+
+    function getShopGPS() {
+      const saved = loadJSON(LS_KEYS.SHOP_GPS, null);
+      if (saved && typeof saved.lat === 'number' && typeof saved.lng === 'number') {
         return {
-          ...clone(DEFAULT_STATE),
-          ...parsed,
-          settings: { ...DEFAULT_STATE.settings, ...(parsed.settings || {}) },
-          filters: { ...DEFAULT_STATE.filters, ...(parsed.filters || {}) }
+          lat: saved.lat,
+          lng: saved.lng,
+          radius: Number(saved.radius) > 0 ? Number(saved.radius) : DEFAULT_SHOP_GPS.radius
         };
-      } catch (err) {
-        return clone(DEFAULT_STATE);
+      }
+      return { ...DEFAULT_SHOP_GPS };
+    }
+
+    function getTodayISO() {
+      const d = new Date();
+      const y = d.getFullYear();
+      const m = String(d.getMonth() + 1).padStart(2, '0');
+      const day = String(d.getDate()).padStart(2, '0');
+      return `${y}-${m}-${day}`;
+    }
+
+    function getCurrentMonthISO() {
+      return getTodayISO().slice(0, 7);
+    }
+
+    function formatTime(dateObj) {
+      const h = String(dateObj.getHours()).padStart(2, '0');
+      const m = String(dateObj.getMinutes()).padStart(2, '0');
+      const s = String(dateObj.getSeconds()).padStart(2, '0');
+      return `${h}:${m}:${s}`;
+    }
+
+    // ===========================
+    // Mode & Timing Helpers
+    // ===========================
+    function getModeLabel(mode) {
+      switch (mode) {
+        case 'in': return 'ເຂົ້າວຽກ (In)';
+        case 'out': return 'ເລີກວຽກ (Out)';
+        case 'field_in': return 'ອອກວຽກນອກ (In)';
+        case 'field_out': return 'ກັບຈາກວຽກນອກ (Out)';
+        default: return mode;
       }
     }
 
-    function saveState() {
-      try {
-        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
-      } catch (err) {
-        // Ignore storage quota errors
+    function getModeBadgeClass(mode) {
+      switch (mode) {
+        case 'in': return 'bg-[#ECFDF5] text-[#1B4332] border border-[#A7F3D0]';
+        case 'out': return 'bg-[#F3F4F6] text-[#374151] border border-[#D1D5DB]';
+        case 'field_in': return 'bg-[#EFF6FF] text-[#1D4ED8] border border-[#BFDBFE]';
+        case 'field_out': return 'bg-[#EEF2FF] text-[#4338CA] border border-[#C7D2FE]';
+        default: return 'bg-[#FBF4E1] text-[#A8823A] border border-[#E6D19E]';
       }
     }
 
+    function getCheckInTiming(shiftNum, nowDate) {
+      const shift = SHIFTS[shiftNum] || SHIFTS[1];
+      const nowMin = nowDate.getHours() * 60 + nowDate.getMinutes();
+      const diff = nowMin - shift.startMin;
+
+      if (diff < 0) {
+        const earlyMinutes = Math.abs(diff);
+        return {
+          code: 'EARLY',
+          earlyMinutes,
+          lateMinutes: 0,
+          shortLabel: `ມາກ່ອນ ${earlyMinutes} ນ.`,
+          barText: `✓ ມາກ່ອນເວລາ ${earlyMinutes} ນາທີ`,
+          barClass: 'bg-[#F0FDFA] border-[#99F6E4] text-[#0D9488]'
+        };
+      }
+      if (diff <= GRACE_MINUTES) {
+        return {
+          code: 'ON_TIME',
+          earlyMinutes: 0,
+          lateMinutes: 0,
+          shortLabel: 'ຕົງເວລາ',
+          barText: `✓ ຕົງເວລາ (ຜ່ອນຜັນ ${GRACE_MINUTES} ນາທີ)`,
+          barClass: 'bg-[#ECFDF5] border-[#A7F3D0] text-[#1B4332]'
+        };
+      }
+      const lateMinutes = diff - GRACE_MINUTES;
+      return {
+        code: 'LATE',
+        earlyMinutes: 0,
+        lateMinutes,
+        shortLabel: `ມາຊ້າ ${lateMinutes} ນ.`,
+        barText: `! ມາຊ້າ ${lateMinutes} ນາທີ (ເກີນຜ່ອນຜັນ ${GRACE_MINUTES} ນ.)`,
+        barClass: 'bg-[#FEF2F2] border-[#FECACA] text-[#DC2626]'
+      };
+    }
+
+    function updateClockAndTiming() {
+      const now = new Date();
+      const dateStr = `${LAO_DAYS[now.getDay()]}, ${now.getDate()} ${LAO_MONTHS[now.getMonth()]} ${now.getFullYear()}`;
+      const dateEl = document.getElementById('live-date-lao');
+      const clockEl = document.getElementById('live-clock');
+      if (dateEl) dateEl.textContent = dateStr;
+      if (clockEl) clockEl.textContent = formatTime(now);
+
+      const bar = document.getElementById('shift-status-bar');
+      if (bar) {
+        const t = getCheckInTiming(selectedShift, now);
+        bar.textContent = t.barText;
+        bar.className = `px-2.5 py-1.5 rounded-lg border text-[10.5px] font-medium flex items-center gap-1 ${t.barClass}`;
+      }
+    }
+
+    // ===========================
+    // Navigation & Selection UI
+    // ===========================
+    function switchTab(tab) {
+      ['checkin', 'history', 'leave', 'admin'].forEach(t => {
+        const sec = document.getElementById(`tab-${t}`);
+        const btn = document.getElementById(`tab-btn-${t}`);
+        if (sec) sec.classList.toggle('hidden', t !== tab);
+        if (btn) {
+          if (t === tab) {
+            btn.className = 'tab-btn flex items-center justify-center gap-1 py-1.5 px-1 rounded-lg text-[11px] font-semibold transition-all bg-white text-[#A8823A] shadow-sm border border-[#E8DFC9]';
+          } else {
+            btn.className = 'tab-btn flex items-center justify-center gap-1 py-1.5 px-1 rounded-lg text-[11px] font-medium transition-all text-[#6E6459] hover:text-[#2C241B]';
+          }
+        }
+      });
+      if (tab === 'history') renderHistory();
+      if (tab === 'leave') renderLeave();
+      if (tab === 'admin' && adminUnlocked) renderAdminReport();
+    }
+
+    function setMode(mode) {
+      currentMode = mode;
+      const styles = {
+        in: ['btn-mode-in', 'bg-[#1B4332] text-white shadow-sm border-[#1B4332]', 'bg-white text-[#5C5347] border-[#DDD3BE]'],
+        out: ['btn-mode-out', 'bg-[#2C241B] text-white shadow-sm border-[#2C241B]', 'bg-white text-[#5C5347] border-[#DDD3BE]'],
+        field_in: ['btn-mode-field-in', 'bg-[#2563EB] text-white shadow-sm border-[#2563EB]', 'bg-white text-[#2563EB] border-[#BFDBFE]'],
+        field_out: ['btn-mode-field-out', 'bg-[#4338CA] text-white shadow-sm border-[#4338CA]', 'bg-white text-[#4338CA] border-[#C7D2FE]']
+      };
+      Object.entries(styles).forEach(([k, [id, activeCls, idleCls]]) => {
+        const btn = document.getElementById(id);
+        if (!btn) return;
+        const base = k === 'field_in'
+          ? 'flex flex-col items-center justify-center py-1.5 px-1.5 rounded-lg font-semibold text-[10.5px] leading-tight transition-all border '
+          : k === 'field_out'
+            ? 'flex items-center justify-center gap-1 py-1.5 px-1.5 rounded-lg font-semibold text-[10.5px] leading-tight transition-all border '
+            : 'flex items-center justify-center gap-1.5 py-2 px-2 rounded-lg font-semibold text-[11px] transition-all border ';
+        btn.className = base + (k === mode ? activeCls : idleCls);
+      });
+      const submitText = document.getElementById('submit-btn-text');
+      if (submitText) submitText.textContent = `ບັນທຶກ ${getModeLabel(mode)}`;
+      updateFieldQuotaUI();
+      updateSubmitButtonState();
+    }
+
+    function setShift(num) {
+      selectedShift = num;
+      const b1 = document.getElementById('btn-shift-1');
+      const b2 = document.getElementById('btn-shift-2');
+      if (b1 && b2) {
+        b1.className = num === 1
+          ? 'flex items-center justify-between px-2.5 py-2 rounded-lg border-2 border-[#C5A059] bg-[#FBF7EC] transition-all'
+          : 'flex items-center justify-between px-2.5 py-2 rounded-lg border border-[#DDD3BE] bg-white transition-all hover:bg-[#FAF7F2]';
+        b2.className = num === 2
+          ? 'flex items-center justify-between px-2.5 py-2 rounded-lg border-2 border-[#C5A059] bg-[#FBF7EC] transition-all'
+          : 'flex items-center justify-between px-2.5 py-2 rounded-lg border border-[#DDD3BE] bg-white transition-all hover:bg-[#FAF7F2]';
+      }
+      updateClockAndTiming();
+      updateSubmitButtonState();
+    }
+
+    function renderStaffGrid() {
+      const avatars = loadJSON(LS_KEYS.AVATARS, {});
+      const grid = document.getElementById('staff-grid');
+      if (!grid) return;
+      grid.innerHTML = STAFF_LIST.map(name => {
+        const isSel = name === selectedStaff;
+        const avatar = avatars[name] || '';
+        return `
+          <div onclick="selectStaff('${name}')" class="cursor-pointer rounded-xl p-1.5 flex flex-col items-center gap-1 transition-all border-2 ${isSel ? 'border-[#C5A059] bg-[#FBF7EC] shadow-sm' : 'border-[#E8DFC9] bg-white hover:bg-[#FAF7F2]'}">
+            <div class="relative w-12 h-12">
+              <div class="w-12 h-12 rounded-full overflow-hidden border ${isSel ? 'border-[#C5A059]' : 'border-[#DDD3BE]'} bg-[#F3EDE2] flex items-center justify-center">
+                ${avatar
+                  ? `<img src="${avatar}" class="w-full h-full object-cover" alt="${name}" />`
+                  : `<svg class="w-6 h-6 text-[#9E9488]" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z" /></svg>`
+                }
+              </div>
+              <button type="button" onclick="event.stopPropagation(); triggerAvatarUpload('${name}')" title="ອັບໂຫຼດຮູບໂປຣໄຟລ໌" class="absolute -bottom-0.5 -right-0.5 w-5 h-5 rounded-full bg-white border border-[#C5A059] text-[#A8823A] flex items-center justify-center shadow-sm hover:bg-[#FBF4E1]">
+                <svg class="w-3 h-3" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M3 9a2 2 0 012-2h.93a2 2 0 001.664-.89l.812-1.22A2 2 0 0110.07 4h3.86a2 2 0 011.664.89l.812 1.22A2 2 0 0018.07 7H19a2 2 0 012 2v9a2 2 0 01-2 2H5a2 2 0 01-2-2V9z" />
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M15 13a3 3 0 11-6 0 3 3 0 016 0z" />
+                </svg>
+              </button>
+            </div>
+            <span class="text-[11px] font-bold ${isSel ? 'text-[#A8823A]' : 'text-[#2C241B]'}">${name}</span>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function selectStaff(name) {
+      selectedStaff = name;
+      renderStaffGrid();
+      updateFieldQuotaUI();
+      updateSubmitButtonState();
+    }
+
+    function triggerAvatarUpload(name) {
+      avatarTargetStaff = name;
+      const input = document.getElementById('avatar-file-input');
+      if (input) {
+        input.value = '';
+        input.click();
+      }
+    }
+
+    function handleAvatarUpload(event) {
+      const file = event.target.files?.[0];
+      if (!file || !avatarTargetStaff) return;
+      const reader = new FileReader();
+      reader.onload = e => {
+        const avatars = loadJSON(LS_KEYS.AVATARS, {});
+        avatars[avatarTargetStaff] = e.target.result;
+        saveJSON(LS_KEYS.AVATARS, avatars);
+        renderStaffGrid();
+        showToast(`ອັບເດດຮູບໂປຣໄຟລ໌ ${avatarTargetStaff} ແລ້ວ`);
+      };
+      reader.readAsDataURL(file);
+    }
+
+    function openQRModal() {
+      document.getElementById('qr-modal').classList.remove('hidden');
+    }
+
+    function closeQRModal() {
+      document.getElementById('qr-modal').classList.add('hidden');
+    }
+
+    function selectStaffFromQR(name) {
+      selectStaff(name);
+      closeQRModal();
+      showToast(`ເລືອກພະນັກງານ: ${name}`);
+    }
+
+    // ===========================
+    // GPS Geofencing (Haversine)
+    // ===========================
+    function calcDistanceMeters(lat1, lng1, lat2, lng2) {
+      const R = 6371000;
+      const toRad = v => (v * Math.PI) / 180;
+      const dLat = toRad(lat2 - lat1);
+      const dLng = toRad(lng2 - lng1);
+      const a =
+        Math.sin(dLat / 2) * Math.sin(dLat / 2) +
+        Math.cos(toRad(lat1)) * Math.cos(toRad(lat2)) *
+        Math.sin(dLng / 2) * Math.sin(dLng / 2);
+      const c = 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a));
+      return Math.round(R * c);
+    }
+
+    function updateGPSBadgeUI() {
+      const shop = getShopGPS();
+      const badge = document.getElementById('gps-radius-badge');
+      if (badge) badge.textContent = `${shop.radius} ມ.`;
+    }
+
+    function checkGPS(showNotice) {
+      const shop = getShopGPS();
+      const statusEl = document.getElementById('gps-status-text');
+      gpsState = { ok: false, verified: false, checking: true, distance: null, lat: null, lng: null, reason: 'CHECKING' };
+      if (statusEl) {
+        statusEl.textContent = 'ກຳລັງກວດສອບພິກັດ GPS...';
+        statusEl.className = 'text-[10.5px] font-medium text-[#A8823A] bg-[#FBF7EC] border border-[#E6D19E] rounded-lg px-2 py-1.5 flex items-center gap-1';
+      }
+      updateSubmitButtonState();
+
+      if (!navigator.geolocation) {
+        gpsState = { ok: false, verified: false, checking: false, distance: null, lat: null, lng: null, reason: 'NO_GPS' };
+        if (statusEl) {
+          statusEl.textContent = 'ອຸປະກອນບໍ່ຮອງຮັບ GPS';
+          statusEl.className = 'text-[10.5px] font-semibold text-[#DC2626] bg-[#FEF2F2] border border-[#FECACA] rounded-lg px-2 py-1.5 flex items-center gap-1';
+        }
+        updateSubmitButtonState();
+        return;
+      }
+
+      navigator.geolocation.getCurrentPosition(
+        pos => {
+          const lat = pos.coords.latitude;
+          const lng = pos.coords.longitude;
+          const dist = calcDistanceMeters(lat, lng, shop.lat, shop.lng);
+          const ok = dist <= shop.radius;
+          gpsState = { ok, verified: true, checking: false, distance: dist, lat, lng, reason: ok ? 'OK' : 'OUT_OF_RANGE' };
+          if (statusEl) {
+            if (ok) {
+              statusEl.textContent = `✓ ຢູ່ພາຍໃນລັດສະໝີຮ້ານ (${dist} ມ. / ອະນຸຍາດ ${shop.radius} ມ.)`;
+              statusEl.className = 'text-[10.5px] font-semibold text-[#1B4332] bg-[#ECFDF5] border border-[#A7F3D0] rounded-lg px-2 py-1.5 flex items-center gap-1';
+            } else {
+              statusEl.textContent = `! ຢູ່ນອກລັດສະໝີຮ້ານ (${dist} ມ. / ອະນຸຍາດ ${shop.radius} ມ.)`;
+              statusEl.className = 'text-[10.5px] font-semibold text-[#DC2626] bg-[#FEF2F2] border border-[#FECACA] rounded-lg px-2 py-1.5 flex items-center gap-1';
+            }
+          }
+          if (showNotice) showToast(ok ? `ຢູ່ພາຍໃນຮ້ານ (${dist} ມ.)` : `ຢູ່ນອກລັດສະໝີຮ້ານ (${dist} ມ.)`);
+          updateSubmitButtonState();
+        },
+        () => {
+          gpsState = { ok: false, verified: false, checking: false, distance: null, lat: null, lng: null, reason: 'DENIED' };
+          if (statusEl) {
+            statusEl.textContent = '! ບໍ່ສາມາດດຶງພິກັດ GPS ໄດ້ (ກະລຸນາເປີດ Location)';
+            statusEl.className = 'text-[10.5px] font-semibold text-[#DC2626] bg-[#FEF2F2] border border-[#FECACA] rounded-lg px-2 py-1.5 flex items-center gap-1';
+          }
+          if (showNotice) showToast('ກະລຸນາເປີດ GPS ແລ້ວກົດກວດໃໝ່');
+          updateSubmitButtonState();
+        },
+        { enableHighAccuracy: true, timeout: 10000, maximumAge: 0 }
+      );
+    }
+
+    // ===========================
+    // Field Work Quota & 6-Step Validation
+    // ===========================
+    function getTodayFieldWorkCounts(staffName) {
+      const today = getTodayISO();
+      const list = loadJSON(LS_KEYS.ATTENDANCE, []).filter(r => r.date === today && r.staff === staffName);
+      return {
+        fieldInCount: list.filter(r => r.mode === 'field_in').length,
+        fieldOutCount: list.filter(r => r.mode === 'field_out').length
+      };
+    }
+
+    function updateFieldQuotaUI() {
+      const { fieldInCount } = getTodayFieldWorkCounts(selectedStaff);
+      const pill = document.getElementById('field-quota-pill');
+      const warn = document.getElementById('field-work-warning');
+      if (pill) {
+        pill.textContent = `${fieldInCount}/1 ຄັ້ງ`;
+        pill.className = fieldInCount >= 1
+          ? 'text-[9px] font-medium mt-0.5 px-1.5 py-0.2 rounded-full bg-[#FEE2E2] text-[#DC2626]'
+          : 'text-[9px] font-medium mt-0.5 px-1.5 py-0.2 rounded-full bg-[#DBEAFE] text-[#1D4ED8]';
+      }
+      if (warn) {
+        if (currentMode === 'field_in' && fieldInCount >= 1) {
+          warn.textContent = `! ພະນັກງານ ${selectedStaff} ໃຊ້ໂຄຕ້າອອກວຽກນອກຄົບ 1/1 ຄັ້ງແລ້ວມື້ນີ້`;
+          warn.classList.remove('hidden');
+        } else {
+          warn.classList.add('hidden');
+        }
+      }
+    }
+
+    function setStepBadge(id, ok) {
+      const el = document.getElementById(id);
+      if (!el) return;
+      if (ok) {
+        el.textContent = '✓ ຄົບແລ້ວ';
+        el.className = 'text-[9.5px] font-semibold px-1.5 py-0.5 rounded-full bg-[#ECFDF5] text-[#1B4332] border border-[#A7F3D0] shrink-0';
+      } else {
+        el.textContent = '! ຍັງບໍ່ຄົບ';
+        el.className = 'text-[9.5px] font-semibold px-1.5 py-0.5 rounded-full bg-[#FEF2F2] text-[#DC2626] border border-[#FECACA] shrink-0';
+      }
+    }
+
+    function updateSubmitButtonState() {
+      const shop = getShopGPS();
+      const isFieldIn = currentMode === 'field_in';
+      const isFieldOut = currentMode === 'field_out';
+      const isField = isFieldIn || isFieldOut;
+      const noteVal = (document.getElementById('field-work-note')?.value || '').trim();
+      const { fieldInCount } = getTodayFieldWorkCounts(selectedStaff);
+
+      const step1Ok = !!currentMode && !(isFieldIn && fieldInCount >= 1);
+      const step2Ok = !!selectedStaff && STAFF_LIST.includes(selectedStaff);
+      const step3Ok = !!selectedShift && !!SHIFTS[selectedShift];
+      const step4Ok = isField ? true : (gpsState.ok && gpsState.verified);
+      const step5Ok = isFieldIn ? noteVal.length > 0 : true;
+      const step6Ok = !!(currentSelfieDataUrl && currentSelfieDataUrl.trim());
+
+      const reqTag = document.getElementById('step-5-req-tag');
+      if (reqTag) {
+        reqTag.textContent = isFieldIn ? '(ບັງຄັບສຳລັບວຽກນອກ)' : '(ບໍ່ບັງຄັບ)';
+        reqTag.className = isFieldIn ? 'text-[9.5px] font-semibold text-[#DC2626]' : 'text-[9.5px] font-normal text-[#7A6F62]';
+      }
+
+      setStepBadge('badge-step-1', step1Ok);
+      setStepBadge('badge-step-2', step2Ok);
+      setStepBadge('badge-step-3', step3Ok);
+      setStepBadge('badge-step-4', step4Ok);
+      setStepBadge('badge-step-5', step5Ok);
+      setStepBadge('badge-step-6', step6Ok);
+
+      const checks = [
+        { label: '1. ປະເພດ', ok: step1Ok },
+        { label: '2. ພະນັກງານ', ok: step2Ok },
+        { label: '3. ກະວຽກ', ok: step3Ok },
+        { label: isField ? '4. GPS (ຍົກເວັ້ນ)' : '4. GPS ຮ້ານ', ok: step4Ok },
+        { label: '5. ໝາຍເຫດ', ok: step5Ok },
+        { label: '6. ຮູບເຊວຟີ່', ok: step6Ok }
+      ];
+      const passedCount = checks.filter(c => c.ok).length;
+
+      const countBadge = document.getElementById('checklist-count-badge');
+      if (countBadge) {
+        countBadge.textContent = `${passedCount}/6 ຈຸດ`;
+        countBadge.className = passedCount === 6
+          ? 'text-[9.5px] font-semibold px-1.5 py-0.5 rounded-full bg-[#ECFDF5] text-[#1B4332] border border-[#A7F3D0]'
+          : 'text-[9.5px] font-semibold px-1.5 py-0.5 rounded-full bg-[#FEF2F2] text-[#DC2626] border border-[#FECACA]';
+      }
+
+      const pillsEl = document.getElementById('checklist-pills');
+      if (pillsEl) {
+        pillsEl.innerHTML = checks.map(c =>
+          `<div class="px-1.5 py-0.5 rounded border text-center truncate ${c.ok ? 'bg-[#ECFDF5] text-[#1B4332] border-[#A7F3D0]' : 'bg-[#FEF2F2] text-[#DC2626] border-[#FECACA]'}">${c.ok ? '✓' : '!'} ${c.label}</div>`
+        ).join('');
+      }
+
+      const missing = [];
+      if (!step1Ok) missing.push('ໂຄຕ້າອອກວຽກນອກຄົບ 1/1 ຄັ້ງແລ້ວ');
+      if (!step2Ok) missing.push('ຍັງບໍ່ໄດ້ເລືອກພະນັກງານ');
+      if (!step3Ok) missing.push('ຍັງບໍ່ໄດ້ເລືອກກະເຮັດວຽກ');
+      if (!step4Ok) missing.push(`GPS ຢູ່ນອກລັດສະໝີ ${shop.radius} ມ. ຫຼື ຍັງບໍ່ໄດ້ເປີດ Location`);
+      if (!step5Ok) missing.push('ຍັງບໍ່ໄດ້ລະບຸສະຖານທີ່/ເຫດຜົນອອກວຽກນອກ');
+      if (!step6Ok) missing.push('ຍັງບໍ່ໄດ້ຖ່າຍຮູບເຊວຟີ່ຄັດຕິດ');
+
+      const warnBox = document.getElementById('submit-validation-warning');
+      const submitBtn = document.getElementById('btn-submit-checkin');
+      const allOk = passedCount === 6;
+
+      if (warnBox) {
+        if (allOk) {
+          warnBox.classList.add('hidden');
+        } else {
+          warnBox.textContent = `ຍັງຂາດ: ${missing.join(' • ')}`;
+          warnBox.classList.remove('hidden');
+        }
+      }
+      if (submitBtn) {
+        submitBtn.disabled = !allOk;
+        submitBtn.className = allOk
+          ? 'w-full py-2.5 px-3 rounded-xl gold-gradient text-white font-semibold text-[13px] shadow-gold flex items-center justify-center gap-1.5 transition-all cursor-pointer active:scale-[0.98]'
+          : 'w-full py-2.5 px-3 rounded-xl gold-gradient text-white font-semibold text-[13px] flex items-center justify-center gap-1.5 transition-all opacity-50 cursor-not-allowed grayscale';
+      }
+    }
+
+    // ===========================
+    // Verified Monthly Statistics
+    // ===========================
+    function computeStaffStats(month, staffFilter) {
+      const attList = loadJSON(LS_KEYS.ATTENDANCE, []).filter(r => r.date.startsWith(month));
+      const leaveList = loadJSON(LS_KEYS.LEAVES, []).filter(l => l.date.startsWith(month));
+      const targets = staffFilter === 'ALL' ? STAFF_LIST : [staffFilter];
+
+      return targets.map(name => {
+        const myAtt = attList.filter(r => r.staff === name);
+        const myIn = myAtt.filter(r => r.mode === 'in');
+        const workdays = new Set(myIn.map(r => r.date)).size;
+        const earlyList = myIn.filter(r => r.timingStatus === 'EARLY' || (r.earlyMinutes || 0) > 0);
+        const lateList = myIn.filter(r => r.timingStatus === 'LATE' || (r.lateMinutes || 0) > 0);
+        const earlyCount = earlyList.length;
+        const earlyMinutesTotal = earlyList.reduce((sum, r) => sum + (Number(r.earlyMinutes) || 0), 0);
+        const lateCount = lateList.length;
+        const lateMinutesTotal = lateList.reduce((sum, r) => sum + (Number(r.lateMinutes) || 0), 0);
+        const fieldWorkCount = myAtt.filter(r => r.mode === 'field_in').length;
+
+        const leaveDays = leaveList.filter(l => l.staff === name).length;
+        const remainingQuota = Math.max(0, LEAVE_QUOTA - leaveDays);
+        const excessLeave = Math.max(0, leaveDays - LEAVE_QUOTA);
+
+        return {
+          name,
+          workdays,
+          earlyCount,
+          earlyMinutesTotal,
+          lateCount,
+          lateMinutesTotal,
+          fieldWorkCount,
+          leaveDays,
+          remainingQuota,
+          excessLeave
+        };
+      });
+    }
+
+    // ===========================
+    // Modals & Toast
+    // ===========================
+    function openImageModal(src) {
+      if (!src) return;
+      document.getElementById('modal-img-src').src = src;
+      document.getElementById('image-modal').classList.remove('hidden');
+    }
+
+    function openConfirm(msg, cb) {
+      document.getElementById('confirm-message').textContent = msg;
+      confirmCallback = cb;
+      const yesBtn = document.getElementById('confirm-yes-btn');
+      yesBtn.onclick = () => {
+        const fn = confirmCallback;
+        closeConfirm();
+        if (typeof fn === 'function') fn();
+      };
+      document.getElementById('confirm-modal').classList.remove('hidden');
+    }
+
+    function closeConfirm() {
+      confirmCallback = null;
+      document.getElementById('confirm-modal').classList.add('hidden');
+    }
+
+    let toastTimer = null;
     function showToast(msg) {
       const el = document.getElementById('toast');
       if (!el) return;
       el.textContent = msg;
       el.classList.remove('hidden');
-      clearTimeout(window._toastTimer);
-      window._toastTimer = setTimeout(() => el.classList.add('hidden'), 2400);
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => el.classList.add('hidden'), 2600);
     }
 
-    function fmt(num) {
-      const cleaned = typeof num === 'string' ? num.replace(/,/g, '') : num;
-      return Math.round(Number(cleaned) || 0).toLocaleString('en-US');
-    }
-
-    function parseNum(val) {
-      if (val === null || val === undefined) return 0;
-      const cleaned = String(val).replace(/,/g, '').trim();
-      const num = parseFloat(cleaned);
-      return Number.isFinite(num) ? num : 0;
-    }
-
-    function formatMoneyInput(el) {
-      const raw = String(el.value || '').replace(/[^\d.]/g, '');
-      if (!raw) {
-        el.value = '';
-        return;
+    // ===========================
+    // Native Camera & Watermarked Selfie
+    // ===========================
+    function openNativeCamera() {
+      const input = document.getElementById('native-camera-input');
+      if (input) {
+        input.value = '';
+        input.click();
       }
-      const parts = raw.split('.');
-      const intPart = parts[0].replace(/^0+(?=\d)/, '') || '0';
-      const formatted = Number(intPart).toLocaleString('en-US');
-      el.value = parts.length > 1 ? `${formatted}.${parts[1]}` : formatted;
     }
 
-    function toLAK(amount, currency) {
-      const a = parseNum(amount);
-      return currency === 'THB' ? a * state.settings.exchangeRate : a;
+    function applyWatermarkAndSetPreview(sourceDrawable, width, height) {
+      const canvas = document.getElementById('watermark-canvas');
+      canvas.width = width;
+      canvas.height = height;
+      const ctx = canvas.getContext('2d');
+      ctx.drawImage(sourceDrawable, 0, 0, width, height);
+
+      const barH = Math.max(54, Math.floor(height * 0.17));
+      ctx.fillStyle = 'rgba(44, 36, 27, 0.78)';
+      ctx.fillRect(0, height - barH, width, barH);
+
+      ctx.fillStyle = '#E8D199';
+      ctx.font = `bold ${Math.max(12, Math.floor(width * 0.038))}px "Noto Sans Lao", sans-serif`;
+      const now = new Date();
+      const actionText = getModeLabel(currentMode);
+      const gpsText = gpsState.distance != null ? `${gpsState.distance} ມ.` : 'GPS ນອກຮ້ານ';
+      ctx.fillText(`TRIO BEAUTY • ${selectedStaff} (${actionText})`, 12, height - barH + 20);
+
+      ctx.fillStyle = '#FFFFFF';
+      ctx.font = `${Math.max(11, Math.floor(width * 0.032))}px "Noto Sans Lao", sans-serif`;
+      ctx.fillText(`${getTodayISO()} ${formatTime(now)} • GPS: ${gpsText}`, 12, height - 12);
+
+      currentSelfieDataUrl = canvas.toDataURL('image/jpeg', 0.85);
+      const preview = document.getElementById('selfie-preview');
+      preview.src = currentSelfieDataUrl;
+      preview.classList.remove('hidden');
+      document.getElementById('selfie-placeholder').classList.add('hidden');
+      updateSubmitButtonState();
     }
 
-    function calcPayroll() {
-      const set = state.settings;
-      return state.staff.map(st => {
-        const isFull = st.baseSalary > 0;
-        const logRows = state.attendanceLogs.filter(l => l.staff === st.name);
-
-        // Points from daily check-in KPI checkboxes
-        const logPoints = logRows.reduce((sum, l) => {
-          return sum
-            + (l.diligent ? 1 : 0)
-            + (l.makeup ? 1 : 0)
-            + (l.service ? 1 : 0)
-            + (l.clean ? 1 : 0)
-            + (l.content ? 1 : 0);
-        }, 0);
-
-        const logWorkDays = logRows.filter(l => l.status === 'ມາວຽກ').length;
-        const logLeaveDays = logRows.filter(l => l.status === 'ພັກວຽກ' || l.status === 'ຂາດວຽກ').length;
-        const logLate = logRows.filter(l => l.late).length;
-
-        const workDays = (Number(st.workDays) || 0) + logWorkDays;
-        const leaveDays = (Number(st.leaveDays) || 0) + logLeaveDays;
-        const leaveRemain = Math.max(0, set.leaveQuota - leaveDays);
-        const excessLeave = Math.max(0, leaveDays - set.leaveQuota);
-
-        // Commission from Sheet 3 services (NO base 5% commission)
-        let commLAK = 0;
-        let servicePoints = 0;
-        const commByRate = {
-          0: { sales: 0, comm: 0 },
-          5: { sales: 0, comm: 0 },
-          10: { sales: 0, comm: 0 },
-          30: { sales: 0, comm: 0 }
-        };
-
-        state.services.forEach(sv => {
-          const priceLAK = toLAK(sv.price, sv.currency);
-          for (let i = 1; i <= 4; i++) {
-            if (sv['s' + i] === st.name) {
-              const rawPct = Number(sv['p' + i]);
-              const usedPct = [0, 5, 10, 30].includes(rawPct) ? rawPct : 0;
-              // 30% applies exclusively to ນີ່
-              const effectivePct = (usedPct === 30 && st.name !== 'ນີ່') ? 0 : usedPct;
-              const cAmt = priceLAK * (effectivePct / 100);
-              commLAK += cAmt;
-              servicePoints += 1;
-              commByRate[effectivePct].sales += priceLAK;
-              commByRate[effectivePct].comm += cAmt;
+    function handleNativeCameraCapture(event) {
+      const file = event.target.files?.[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = e => {
+        const img = new Image();
+        img.onload = () => {
+          const maxSize = 640;
+          let w = img.width;
+          let h = img.height;
+          if (w > maxSize || h > maxSize) {
+            if (w > h) {
+              h = Math.round((h * maxSize) / w);
+              w = maxSize;
+            } else {
+              w = Math.round((w * maxSize) / h);
+              h = maxSize;
             }
           }
-        });
-
-        const totalPoints = (Number(st.extraPoints) || 0) + logPoints + servicePoints;
-        const pointValueLAK = totalPoints * set.pointValue;
-
-        const mealAllowance = isFull ? set.mealMonthly : 0;
-        const mealDed = isFull ? excessLeave * set.mealDeduction : 0;
-        const noLeaveBonus = isFull ? leaveRemain * (set.noLeaveBonus / set.leaveQuota) : 0;
-        const lateCount = (Number(st.lateCount) || 0) + logLate;
-        const lateDed = lateCount * set.lateDeduction;
-        const absenceDed = isFull ? excessLeave * set.absenceDeduction : 0;
-        const ot = Number(st.ot) || 0;
-        const otherDed = Number(st.otherDed) || 0;
-        const advance = Number(st.advance) || 0;
-
-        const gross = st.baseSalary + mealAllowance + commLAK + pointValueLAK + ot + noLeaveBonus;
-        const totalDed = lateDed + absenceDed + mealDed + otherDed + advance;
-        const net = gross - totalDed;
-
-        return {
-          ...st,
-          workDays,
-          leaveDays,
-          leaveRemain,
-          excessLeave,
-          commLAK,
-          commByRate,
-          totalPoints,
-          pointValueLAK,
-          mealAllowance,
-          mealDed,
-          noLeaveBonus,
-          lateCount,
-          lateDed,
-          absenceDed,
-          ot,
-          otherDed,
-          advance,
-          gross,
-          totalDed,
-          net
+          applyWatermarkAndSetPreview(img, w, h);
+          showToast('ຖ່າຍຮູບພ້ອມລາຍນ້ຳແລ້ວ');
         };
-      });
-    }
-
-    function calcOverview() {
-      const rate = state.settings.exchangeRate;
-      const payroll = calcPayroll();
-      const totalPayrollNet = payroll.reduce((s, p) => s + p.net, 0);
-      const totalComm = payroll.reduce((s, p) => s + p.commLAK, 0);
-      const totalPointBonus = payroll.reduce((s, p) => s + p.pointValueLAK + p.ot + p.noLeaveBonus, 0);
-
-      let incLAK = 0, incTHB = 0, expLAK = 0, expTHB = 0;
-      let cashIn = 0, bankIn = 0, cashOut = 0, bankOut = 0;
-      let waterExp = 0, elecExp = 0, otherExp = 0;
-
-      state.transactions.forEach(t => {
-        const lak = toLAK(t.amount, t.currency);
-        if (t.type === 'ລາຍຮັບ') {
-          if (t.currency === 'THB') incTHB += Number(t.amount); else incLAK += Number(t.amount);
-          if (t.channel === 'ເງິນສົດ') cashIn += lak; else bankIn += lak;
-        } else {
-          if (t.currency === 'THB') expTHB += Number(t.amount); else expLAK += Number(t.amount);
-          if (t.channel === 'ເງິນສົດ') cashOut += lak; else bankOut += lak;
-          if (t.category === 'ຄ່ານ້ຳປະປາ') waterExp += lak;
-          else if (t.category === 'ຄ່າໄຟຟ້າ') elecExp += lak;
-          else otherExp += lak;
-        }
-      });
-
-      const serviceIncomeLAK = state.services.reduce((s, sv) => s + toLAK(sv.price, sv.currency), 0);
-      const totalIncomeLAK = incLAK + (incTHB * rate) + serviceIncomeLAK;
-      const operatingExpLAK = expLAK + (expTHB * rate);
-      const totalExpenseLAK = operatingExpLAK + totalPayrollNet;
-      const netProfitLAK = totalIncomeLAK - totalExpenseLAK;
-      const margin = totalIncomeLAK > 0 ? (netProfitLAK / totalIncomeLAK) * 100 : 0;
-
-      return {
-        payroll, totalPayrollNet, totalComm, totalPointBonus,
-        incLAK, incTHB, expLAK, expTHB, serviceIncomeLAK,
-        totalIncomeLAK, operatingExpLAK, totalExpenseLAK,
-        netProfitLAK, margin, waterExp, elecExp, otherExp,
-        cashIn, bankIn, cashOut, bankOut,
-        customerCount: state.services.length
+        img.src = e.target.result;
       };
+      reader.readAsDataURL(file);
     }
 
-    function renderTabs() {
-      const container = document.querySelector('#tabs-bar div');
-      if (!container) return;
-      container.innerHTML = TABS.map(t => `
-        <button onclick="switchTab(${t.id})"
-          class="px-2.5 py-1 rounded text-[11px] font-medium transition ${state.activeTab === t.id
-            ? 'bg-yellow-400 text-gray-900 font-bold'
-            : 'text-gray-200 hover:bg-gray-700'}">
-          ${t.label}
-        </button>
-      `).join('');
-    }
+    // ===========================
+    // Submit Attendance & Today Log
+    // ===========================
+    function submitAttendance() {
+      const shop = getShopGPS();
+      const isFieldIn = currentMode === 'field_in';
+      const isFieldOut = currentMode === 'field_out';
+      const isField = isFieldIn || isFieldOut;
+      const fieldNoteInput = document.getElementById('field-work-note');
+      const fieldNote = fieldNoteInput ? fieldNoteInput.value.trim() : '';
 
-    function switchTab(id) {
-      state.activeTab = id;
-      saveState();
-      render();
-    }
-
-    function render() {
-      const hdrRate = document.getElementById('hdr-rate');
-      if (hdrRate) hdrRate.textContent = fmt(state.settings.exchangeRate);
-      renderTabs();
-      const main = document.getElementById('app-content');
-      if (!main) return;
-      switch (state.activeTab) {
-        case 1: main.innerHTML = viewOverview(); break;
-        case 2: main.innerHTML = viewTransactions(); break;
-        case 3: main.innerHTML = viewServices(); break;
-        case 4: main.innerHTML = viewAttendance(); break;
-        case 5: main.innerHTML = viewPayroll(); break;
-        case 6: main.innerHTML = viewSettings(); break;
-        case 7: main.innerHTML = viewPayslips(); break;
-        case 8: main.innerHTML = viewFilter(); break;
-        case 9: main.innerHTML = viewUtilities(); break;
-        default: main.innerHTML = viewOverview();
-      }
-    }
-
-    /* SHEET 1: OVERVIEW */
-    function viewOverview() {
-      const ov = calcOverview();
-      const rate = state.settings.exchangeRate;
-      const reserveRate = Number(state.settings.reserveRate) || 10;
-      const reserveAmt = Math.max(0, ov.netProfitLAK * (reserveRate / 100));
-      const distributable = Math.max(0, ov.netProfitLAK - reserveAmt);
-      const share50 = distributable / 2;
-
-      return `
-        <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-2 mb-3">
-          <div class="bg-white rounded p-2.5 border-l-4 border-yellow-400 shadow-sm">
-            <div class="text-[10px] text-gray-500">ລາຍຮັບລວມ</div>
-            <div class="text-sm font-bold text-gray-900">${fmt(ov.totalIncomeLAK)}</div>
-            <div class="text-[10px] text-gray-400">≈ ${fmt(ov.totalIncomeLAK / rate)} THB</div>
-          </div>
-          <div class="bg-white rounded p-2.5 border-l-4 border-red-500 shadow-sm">
-            <div class="text-[10px] text-gray-500">ລາຍຈ່າຍລວມ (ລວມເງິນເດືອນ)</div>
-            <div class="text-sm font-bold text-red-600">${fmt(ov.totalExpenseLAK)}</div>
-            <div class="text-[10px] text-gray-400">ເງິນເດືອນ: ${fmt(ov.totalPayrollNet)}</div>
-          </div>
-          <div class="bg-white rounded p-2.5 border-l-4 border-blue-500 shadow-sm">
-            <div class="text-[10px] text-gray-500">ຍັງເຫຼືອ (ສົດ / ໂອນ)</div>
-            <div class="text-sm font-bold text-gray-900">${fmt((ov.cashIn - ov.cashOut) + (ov.bankIn - ov.bankOut))}</div>
-            <div class="text-[10px] text-gray-400">ສົດ: ${fmt(ov.cashIn - ov.cashOut)} | ໂອນ: ${fmt(ov.bankIn - ov.bankOut)}</div>
-          </div>
-          <div class="bg-gray-900 text-white rounded p-2.5 border-l-4 border-yellow-400 shadow-sm">
-            <div class="text-[10px] text-yellow-300">ກຳໄລສຸດທິ</div>
-            <div class="text-sm font-bold text-yellow-400">${fmt(ov.netProfitLAK)}</div>
-            <div class="text-[10px] text-gray-300">≈ ${fmt(ov.netProfitLAK / rate)} THB</div>
-          </div>
-          <div class="bg-white rounded p-2.5 border-l-4 border-green-500 shadow-sm">
-            <div class="text-[10px] text-gray-500">ອັດຕາກຳໄລ</div>
-            <div class="text-sm font-bold text-green-700">${ov.margin.toFixed(1)}%</div>
-            <div class="text-[10px] text-gray-400">ສຳຮອງຮ້ານ ${reserveRate}%</div>
-          </div>
-          <div class="bg-white rounded p-2.5 border-l-4 border-gray-800 shadow-sm">
-            <div class="text-[10px] text-gray-500">ຈຳນວນລູກຄ້າ</div>
-            <div class="text-sm font-bold text-gray-900">${ov.customerCount} ຄັ້ງ</div>
-            <div class="text-[10px] text-gray-400">ບໍລິການ: ${fmt(ov.serviceIncomeLAK)}</div>
-          </div>
-        </div>
-
-        <div class="grid grid-cols-1 lg:grid-cols-2 gap-3 mb-3">
-          <div class="bg-white rounded shadow-sm overflow-hidden">
-            <div class="bg-gray-900 text-yellow-400 px-3 py-1.5 font-semibold text-xs">ແຍກປະເພດລາຍຈ່າຍລະອຽດປະຈຳເດືອນ</div>
-            <div class="overflow-x-auto">
-              <table class="w-full compact-table text-left">
-                <thead><tr><th>ໝວດໝູ່ລາຍຈ່າຍ</th><th class="text-right">ຈຳນວນ (ກີບ)</th><th class="text-right">≈ THB</th></tr></thead>
-                <tbody>
-                  <tr><td>ຄ່ານ້ຳປະປາ</td><td class="text-right">${fmt(ov.waterExp)}</td><td class="text-right">${fmt(ov.waterExp / rate)}</td></tr>
-                  <tr><td>ຄ່າໄຟຟ້າ</td><td class="text-right">${fmt(ov.elecExp)}</td><td class="text-right">${fmt(ov.elecExp / rate)}</td></tr>
-                  <tr><td>ຄ່າເປີເຊັນພະນັກງານ (0%, 5%, 10%, 30%)</td><td class="text-right">${fmt(ov.totalComm)}</td><td class="text-right">${fmt(ov.totalComm / rate)}</td></tr>
-                  <tr><td>ຄ່າເງິນຂະຫຍັນ &amp; ຄະແນນ</td><td class="text-right">${fmt(ov.totalPointBonus)}</td><td class="text-right">${fmt(ov.totalPointBonus / rate)}</td></tr>
-                  <tr><td>ຄ່າເງິນເດືອນສຸດທິ (ລວມທັງໝົດ)</td><td class="text-right font-semibold">${fmt(ov.totalPayrollNet)}</td><td class="text-right">${fmt(ov.totalPayrollNet / rate)}</td></tr>
-                  <tr><td>ຄ່າເຊົ່າຮ້ານ / ອຸປະກອນ / ອື່ນໆ</td><td class="text-right">${fmt(ov.otherExp)}</td><td class="text-right">${fmt(ov.otherExp / rate)}</td></tr>
-                  <tr class="bg-yellow-50 font-bold"><td>ລວມລາຍຈ່າຍທັງໝົດ</td><td class="text-right">${fmt(ov.totalExpenseLAK)}</td><td class="text-right">${fmt(ov.totalExpenseLAK / rate)}</td></tr>
-                </tbody>
-              </table>
-            </div>
-          </div>
-
-          <div class="bg-white rounded shadow-sm overflow-hidden">
-            <div class="bg-gray-900 text-yellow-400 px-3 py-1.5 font-semibold text-xs flex justify-between items-center">
-              <span>ເງິນປັນຜົນ — 2 ຮຸ້ນ (50% / 50%)</span>
-              <label class="text-[10px] text-white flex items-center gap-1">ສຳຮອງ (%):
-                <input type="number" min="0" max="100" value="${reserveRate}" onchange="updateSetting('reserveRate', this.value)" class="w-12 text-gray-900 rounded text-center bg-yellow-100" />
-              </label>
-            </div>
-            <div class="p-3 space-y-2">
-              <div class="flex justify-between border-b pb-1"><span>ກຳໄລສຸດທິກ່ອນຫັກສຳຮອງ:</span><span class="font-bold">${fmt(ov.netProfitLAK)} ກີບ</span></div>
-              <div class="flex justify-between border-b pb-1"><span>ຫັກສຳຮອງຮ້ານ (${reserveRate}%):</span><span class="text-red-600">-${fmt(reserveAmt)} ກີບ</span></div>
-              <div class="flex justify-between border-b pb-1"><span>ຍອດເງິນປັນຜົນທັງໝົດ:</span><span class="font-bold text-green-700">${fmt(distributable)} ກີບ</span></div>
-              <div class="grid grid-cols-2 gap-2 pt-1">
-                <div class="bg-yellow-50 border border-yellow-300 rounded p-2 text-center">
-                  <div class="text-[10px] text-gray-600">ຮຸ້ນທີ 1 (50%)</div>
-                  <div class="text-sm font-bold text-gray-900">${fmt(share50)} ກີບ</div>
-                  <div class="text-[10px] text-gray-500">≈ ${fmt(share50 / rate)} THB</div>
-                </div>
-                <div class="bg-yellow-50 border border-yellow-300 rounded p-2 text-center">
-                  <div class="text-[10px] text-gray-600">ຮຸ້ນທີ 2 (50%)</div>
-                  <div class="text-sm font-bold text-gray-900">${fmt(share50)} ກີບ</div>
-                  <div class="text-[10px] text-gray-500">≈ ${fmt(share50 / rate)} THB</div>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-
-        <div class="bg-white rounded shadow-sm overflow-hidden">
-          <div class="bg-gray-900 text-yellow-400 px-3 py-1.5 font-semibold text-xs">ສະຫຼຸບຄະແນນພະນັກງານ &amp; ມື້ມາວຽກ/ມື້ພັກ</div>
-          <div class="overflow-x-auto">
-            <table class="w-full compact-table text-left">
-              <thead>
-                <tr>
-                  <th>ຊື່ພະນັກງານ</th>
-                  <th class="text-center">ມື້ມາວຽກ</th>
-                  <th class="text-center">ພັກວຽກເກີນ (ມື້)</th>
-                  <th class="text-center">ມື້ພັກວຽກ</th>
-                  <th class="text-center">ລວມຄະແນນ</th>
-                  <th class="text-right">ຄ່າເປີເຊັນບໍລິການ (ກີບ)</th>
-                  <th class="text-right">ມູນຄ່າຄະແນນ (ກີບ)</th>
-                </tr>
-              </thead>
-              <tbody>
-                ${ov.payroll.map(p => `
-                  <tr>
-                    <td class="font-medium">${p.name}</td>
-                    <td class="text-center">${p.workDays}</td>
-                    <td class="text-center ${p.excessLeave > 0 ? 'text-red-600 font-bold' : 'text-gray-400'}">${p.excessLeave > 0 ? '+' + p.excessLeave : '0'}</td>
-                    <td class="text-center">${p.leaveDays}</td>
-                    <td class="text-center">${p.totalPoints}</td>
-                    <td class="text-right">${fmt(p.commLAK)}</td>
-                    <td class="text-right">${fmt(p.pointValueLAK)}</td>
-                  </tr>
-                `).join('')}
-              </tbody>
-            </table>
-          </div>
-        </div>
-      `;
-    }
-
-    /* SHEET 2: TRANSACTIONS */
-    function viewTransactions() {
-      const ov = calcOverview();
-      return `
-        <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
-          <div class="text-xs font-bold text-gray-800">ລາຍການ ລາຍຮັບ-ລາຍຈ່າຍ (${state.transactions.length} ລາຍການ)</div>
-          <button type="button" onclick="openClearTxModal()" class="bg-red-600 hover:bg-red-700 text-white font-semibold px-3 py-1 rounded text-[11px]">ລ້າງຂໍ້ມູນ ລາຍຮັບ-ລາຍຈ່າຍ</button>
-        </div>
-
-        <div class="grid grid-cols-2 sm:grid-cols-5 gap-2 mb-2">
-          <div class="bg-white rounded p-2 border-l-4 border-green-500 shadow-sm"><div class="text-[10px] text-gray-500">ລາຍຮັບ LAK</div><div class="font-bold text-green-700">${fmt(ov.incLAK)}</div></div>
-          <div class="bg-white rounded p-2 border-l-4 border-green-400 shadow-sm"><div class="text-[10px] text-gray-500">ລາຍຮັບ THB</div><div class="font-bold text-green-700">${fmt(ov.incTHB)}</div></div>
-          <div class="bg-white rounded p-2 border-l-4 border-red-500 shadow-sm"><div class="text-[10px] text-gray-500">ລາຍຈ່າຍ LAK</div><div class="font-bold text-red-600">${fmt(ov.expLAK)}</div></div>
-          <div class="bg-white rounded p-2 border-l-4 border-red-400 shadow-sm"><div class="text-[10px] text-gray-500">ລາຍຈ່າຍ THB</div><div class="font-bold text-red-600">${fmt(ov.expTHB)}</div></div>
-          <div class="bg-gray-900 text-yellow-400 rounded p-2 shadow-sm"><div class="text-[10px] text-gray-300">ສຸດທິທຽບ LAK</div><div class="font-bold">${fmt((ov.incLAK + ov.incTHB * state.settings.exchangeRate) - ov.operatingExpLAK)}</div></div>
-        </div>
-
-        <form onsubmit="addTransaction(event)" class="bg-white p-2.5 rounded shadow-sm mb-2 grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-9 gap-1.5 items-end border border-yellow-300">
-          <div><label class="block text-[10px]">ວັນທີ</label><input required name="date" type="date" value="2026-12-23" class="w-full border rounded"/></div>
-          <div><label class="block text-[10px]">ປະເພດ</label><select name="type" class="w-full border rounded"><option>ລາຍຮັບ</option><option>ລາຍຈ່າຍ</option></select></div>
-          <div><label class="block text-[10px]">ໝວດໝູ່</label><select name="category" class="w-full border rounded"><option>ບໍລິການ</option><option>ຄ່ານ້ຳປະປາ</option><option>ຄ່າໄຟຟ້າ</option><option>ຄ່າເຊົ່າຮ້ານ/ອຸປະກອນ/ອື່ນໆ</option><option>ເງິນເດືອນ</option></select></div>
-          <div><label class="block text-[10px]">ລາຍລະອຽດ</label><input required name="desc" type="text" placeholder="ລາຍລະອຽດ..." class="w-full border rounded"/></div>
-          <div><label class="block text-[10px]">ຊ່ອງທາງ</label><select name="channel" class="w-full border rounded"><option>ເງິນໂອນ</option><option>ເງິນສົດ</option></select></div>
-          <div><label class="block text-[10px]">ສະກຸນເງິນ</label><select name="currency" class="w-full border rounded"><option>LAK</option><option>THB</option></select></div>
-          <div><label class="block text-[10px]">ຈຳນວນເງິນ</label><input required name="amount" type="text" inputmode="decimal" oninput="formatMoneyInput(this)" placeholder="0" class="w-full border rounded text-right"/></div>
-          <div><label class="block text-[10px]">ໝາຍເຫດ</label><input name="note" type="text" class="w-full border rounded"/></div>
-          <button class="bg-gray-900 hover:bg-black text-yellow-400 font-bold py-1.5 px-2 rounded">+ ເພີ່ມ</button>
-        </form>
-
-        <div class="bg-white rounded shadow-sm overflow-x-auto">
-          <table class="w-full compact-table text-left">
-            <thead>
-              <tr><th>ວັນທີ</th><th>ປະເພດ</th><th>ໝວດໝູ່</th><th>ລາຍລະອຽດ</th><th>ຊ່ອງທາງ</th><th>ສະກຸນ</th><th class="text-right">ຈຳນວນ</th><th class="text-right">≈ LAK</th><th>ໝາຍເຫດ</th><th class="text-center">ລົບ</th></tr>
-            </thead>
-            <tbody>
-              ${state.transactions.length === 0 ? `<tr><td colspan="10" class="text-center text-gray-400 py-4">ບໍ່ມີຂໍ້ມູນ ລາຍຮັບ-ລາຍຈ່າຍ — ເພີ່ມລາຍການໃໝ່ໄດ້ຈາກຟອມດ້ານເທິງ</td></tr>` : state.transactions.map(t => `
-                <tr>
-                  <td>${t.date}</td>
-                  <td><span class="px-1.5 py-0.5 rounded text-[10px] font-semibold ${t.type === 'ລາຍຮັບ' ? 'bg-green-100 text-green-700' : 'bg-red-100 text-red-700'}">${t.type}</span></td>
-                  <td>${t.category}</td>
-                  <td>${t.desc}</td>
-                  <td>${t.channel}</td>
-                  <td>${t.currency}</td>
-                  <td class="text-right font-semibold">${fmt(t.amount)}</td>
-                  <td class="text-right">${fmt(toLAK(t.amount, t.currency))}</td>
-                  <td class="text-gray-500">${t.note || ''}</td>
-                  <td class="text-center"><button onclick="deleteTransaction('${t.id}')" class="text-red-600 hover:underline">ລົບ</button></td>
-                </tr>
-              `).join('')}
-            </tbody>
-          </table>
-        </div>
-      `;
-    }
-    function addTransaction(e) {
-      e.preventDefault();
-      const f = new FormData(e.target);
-      state.transactions.unshift({
-        id: 't' + Date.now(),
-        date: f.get('date'),
-        type: f.get('type'),
-        category: f.get('category'),
-        desc: f.get('desc'),
-        channel: f.get('channel'),
-        currency: f.get('currency'),
-        amount: parseNum(f.get('amount')),
-        note: f.get('note') || ''
-      });
-      saveState();
-      showToast('ເພີ່ມລາຍການສຳເລັດ');
-      render();
-    }
-
-    function openGSheetsModal() {
-      const input = document.getElementById('gsheets-webhook-url');
-      if (input) input.value = state.googleSheetWebhook || '';
-      const el = document.getElementById('gsheets-modal');
-      if (el) el.classList.remove('hidden');
-    }
-
-    function exportExcel() {
-      try {
-        if (typeof XLSX === 'undefined') {
-          showToast('ບໍ່ພົບໄລບຣາລີ Excel (ກະລຸນາກວດສອບອິນເຕີເນັດ)');
-          return;
-        }
-        const ov = calcOverview();
-        const payroll = ov.payroll;
-        const wb = XLSX.utils.book_new();
-
-        const wsOverview = XLSX.utils.json_to_sheet([
-          { 'ລາຍການ': 'ລາຍຮັບລວມ (ກີບ)', 'ມູນຄ່າ': ov.totalIncomeLAK },
-          { 'ລາຍການ': 'ລາຍຈ່າຍດຳເນີນງານ (ກີບ)', 'ມູນຄ່າ': ov.operatingExpLAK },
-          { 'ລາຍການ': 'ເງິນເດືອນພະນັກງານສຸດທິ (ກີບ)', 'ມູນຄ່າ': ov.totalPayrollNet },
-          { 'ລາຍການ': 'ລາຍຈ່າຍລວມ (ກີບ)', 'ມູນຄ່າ': ov.totalExpenseLAK },
-          { 'ລາຍການ': 'ກຳໄລສຸດທິ (ກີບ)', 'ມູນຄ່າ': ov.netProfitLAK }
-        ]);
-        XLSX.utils.book_append_sheet(wb, wsOverview, '1.ພາບລວມ');
-
-        const wsTx = XLSX.utils.json_to_sheet(
-          state.transactions.length
-            ? state.transactions.map(t => ({
-                'ວັນທີ': t.date, 'ປະເພດ': t.type, 'ໝວດໝູ່': t.category,
-                'ລາຍລະອຽດ': t.desc, 'ຊ່ອງທາງ': t.channel, 'ສະກຸນ': t.currency,
-                'ຈຳນວນ': t.amount, 'ທຽບກີບ': toLAK(t.amount, t.currency), 'ໝາຍເຫດ': t.note || ''
-              }))
-            : [{ 'ວັນທີ': '', 'ປະເພດ': '', 'ໝວດໝູ່': '', 'ລາຍລະອຽດ': 'ບໍ່ມີຂໍ້ມູນ', 'ຊ່ອງທາງ': '', 'ສະກຸນ': '', 'ຈຳນວນ': 0, 'ທຽບກີບ': 0, 'ໝາຍເຫດ': '' }]
-        );
-        XLSX.utils.book_append_sheet(wb, wsTx, '2.ລາຍຮັບ-ລາຍຈ່າຍ');
-
-        const wsSv = XLSX.utils.json_to_sheet(
-          state.services.length
-            ? state.services.map(sv => ({
-                'ວັນທີ': sv.date, 'ລູກຄ້າ': sv.customer, 'ປະເພດ': sv.type,
-                'ລະຫັດສະມາຊິກ': sv.memberId || '', 'ຈຳນວນຄອສ/ຄັ້ງ': sv.courseQty || '',
-                'ລາຍການ': sv.item, 'ລາຄາ': sv.price, 'ສະກຸນ': sv.currency, 'ທຽບກີບ': toLAK(sv.price, sv.currency),
-                'ພນງ1': sv.s1 ? `${sv.s1} (${sv.p1}%)` : '', 'ພນງ2': sv.s2 ? `${sv.s2} (${sv.p2}%)` : '',
-                'ພນງ3': sv.s3 ? `${sv.s3} (${sv.p3}%)` : '', 'ພນງ4': sv.s4 ? `${sv.s4} (${sv.p4}%)` : ''
-              }))
-            : [{ 'ວັນທີ': '', 'ລູກຄ້າ': 'ບໍ່ມີຂໍ້ມູນ', 'ລາຄາ': 0 }]
-        );
-        XLSX.utils.book_append_sheet(wb, wsSv, '3.ການບໍລິການ');
-
-        const wsAtt = XLSX.utils.json_to_sheet(
-          payroll.map(p => ({
-            'ພະນັກງານ': p.name, 'ມື້ມາວຽກ': p.workDays, 'ມື້ພັກວຽກ': p.leaveDays,
-            'ວັນພັກເຫຼືອ': p.leaveRemain, 'ຂາດເກີນໂຄຕ້າ': p.excessLeave, 'ລວມຄະແນນ': p.totalPoints,
-            'ມູນຄ່າຄະແນນ': p.pointValueLAK, 'ມາຊ້າ': p.lateCount, 'ເງິນບໍ່ພັກວຽກ': p.noLeaveBonus
-          }))
-        );
-        XLSX.utils.book_append_sheet(wb, wsAtt, '4.ເຂົ້າວຽກ&ຄະແນນ');
-
-        const wsPay = XLSX.utils.json_to_sheet(
-          payroll.map(p => ({
-            'ຊື່': p.name, 'ຕຳແໜ່ງ': p.role, 'ມື້ມາວຽກ': p.workDays, 'ມື້ພັກວຽກ': p.leaveDays,
-            'ເງິນເດືອນພື້ນຖານ': p.baseSalary, 'ເງິນກິນເຂົ້າ': p.mealAllowance,
-            'ຄ່າເປີເຊັນລວມ': p.commLAK, 'ມູນຄ່າຄະແນນ': p.pointValueLAK, 'OT': p.ot,
-            'ເງິນບໍ່ພັກ': p.noLeaveBonus, 'ຫັກມາຊ້າ': p.lateDed, 'ຫັກຂາດເກີນ': p.absenceDed,
-            'ຫັກກິນເຂົ້າ': p.mealDed, 'ຫັກອື່ນໆ': p.otherDed, 'ເບີກລ່ວງໜ້າ': p.advance, 'ສຸດທິ(ກີບ)': p.net
-          }))
-        );
-        XLSX.utils.book_append_sheet(wb, wsPay, '5.ເງິນເດືອນ');
-
-        const wsSet = XLSX.utils.json_to_sheet([
-          { 'ຕັ້ງຄ່າ': 'ອັດຕາແລກປ່ຽນ (1 THB = ? LAK)', 'ຄ່າ': state.settings.exchangeRate },
-          { 'ຕັ້ງຄ່າ': 'ມູນຄ່າຄະແນນ', 'ຄ່າ': state.settings.pointValue },
-          { 'ຕັ້ງຄ່າ': 'ກິນເຂົ້າ/ມື້', 'ຄ່າ': state.settings.mealDaily },
-          { 'ຕັ້ງຄ່າ': 'ກິນເຂົ້າ/ເດືອນ', 'ຄ່າ': state.settings.mealMonthly },
-          { 'ຕັ້ງຄ່າ': 'ໂຄຕ້າພັກ (ມື້)', 'ຄ່າ': state.settings.leaveQuota },
-          { 'ຕັ້ງຄ່າ': 'ໂບນັດບໍ່ພັກ/4ມື້', 'ຄ່າ': state.settings.noLeaveBonus }
-        ]);
-        XLSX.utils.book_append_sheet(wb, wsSet, '6.ຕັ້ງຄ່າ');
-
-        XLSX.writeFile(wb, 'Trio_Beauty_Relax_Accounting_2026-12.xlsx');
-        showToast('ດາວໂຫຼດໄຟລ໌ Excel (.xlsx) ສຳເລັດ');
-      } catch (err) {
-        showToast('ເກີດຂໍ້ຜິດພາດໃນການສ້າງໄຟລ໌ Excel');
-      }
-    }
-
-    async function syncToGoogleSheets() {
-      const input = document.getElementById('gsheets-webhook-url');
-      const url = (input ? input.value.trim() : '');
-      if (!url) {
-        showToast('ກະລຸນາໃສ່ URL ຂອງ Google Apps Script Web App');
+      // Double-guard all 6 steps
+      if (!currentMode) {
+        showToast('ກະລຸນາເລືອກປະເພດກ່ອນບັນທຶກ');
+        updateSubmitButtonState();
         return;
       }
-      state.googleSheetWebhook = url;
-      saveState();
+      if (!selectedStaff || !STAFF_LIST.includes(selectedStaff)) {
+        showToast('ກະລຸນາເລືອກພະນັກງານກ່ອນບັນທຶກ');
+        updateSubmitButtonState();
+        return;
+      }
+      if (!selectedShift || !SHIFTS[selectedShift]) {
+        showToast('ກະລຸນາເລືອກກະເຮັດວຽກກ່ອນບັນທຶກ');
+        updateSubmitButtonState();
+        return;
+      }
+      if (isFieldIn) {
+        const { fieldInCount } = getTodayFieldWorkCounts(selectedStaff);
+        if (fieldInCount >= 1) {
+          showToast(`ພະນັກງານ ${selectedStaff} ໄດ້ອອກວຽກນອກຄົບ 1 ຄັ້ງ/ມື້ ແລ້ວ`);
+          updateSubmitButtonState();
+          return;
+        }
+        if (!fieldNote) {
+          showToast('ກະລຸນາໃສ່ສະຖານທີ່ / ເຫດຜົນອອກວຽກນອກ');
+          if (fieldNoteInput) fieldNoteInput.focus();
+          updateSubmitButtonState();
+          return;
+        }
+      }
+      if (!isField && (!gpsState.ok || !gpsState.verified)) {
+        showToast(`ບໍ່ສາມາດບັນທຶກໄດ້: ທ່ານຢູ່ນອກລັດສະໝີຮ້ານ (${shop.radius} ມ.)`);
+        updateSubmitButtonState();
+        return;
+      }
+      if (!currentSelfieDataUrl || !currentSelfieDataUrl.trim()) {
+        showToast('ກະລຸນາຖ່າຍຮູບເຊວຟີ່ (ມີລາຍນ້ຳ) ກ່ອນບັນທຶກ');
+        updateSubmitButtonState();
+        return;
+      }
+
+      const now = new Date();
+      let timingStatus = '';
+      let timingLabel = '';
+      let earlyMinutes = 0;
+      let lateMinutes = 0;
+
+      if (currentMode === 'in') {
+        const t = getCheckInTiming(selectedShift, now);
+        timingStatus = t.code;
+        timingLabel = t.shortLabel;
+        earlyMinutes = t.earlyMinutes;
+        lateMinutes = t.lateMinutes;
+      } else if (currentMode === 'out') {
+        timingStatus = 'OUT';
+        timingLabel = 'ເລີກວຽກ';
+      } else if (currentMode === 'field_in') {
+        timingStatus = 'FIELD_IN';
+        timingLabel = 'ອອກວຽກນອກ';
+      } else if (currentMode === 'field_out') {
+        timingStatus = 'FIELD_OUT';
+        timingLabel = 'ກັບຈາກວຽກນອກ';
+      }
+
+      const record = {
+        id: Date.now(),
+        date: getTodayISO(),
+        time: formatTime(now),
+        staff: selectedStaff,
+        mode: currentMode,
+        shift: selectedShift,
+        shiftLabel: SHIFTS[selectedShift].label,
+        timingStatus,
+        timingLabel,
+        earlyMinutes,
+        lateMinutes,
+        fieldNote,
+        gpsDistance: gpsState.distance,
+        gpsOk: isField ? true : gpsState.ok,
+        lat: gpsState.lat,
+        lng: gpsState.lng,
+        photo: currentSelfieDataUrl
+      };
+
+      const list = loadJSON(LS_KEYS.ATTENDANCE, []);
+      list.unshift(record);
+      saveJSON(LS_KEYS.ATTENDANCE, list);
+
+      // Reset note & selfie after successful save
+      if (fieldNoteInput) fieldNoteInput.value = '';
+      currentSelfieDataUrl = '';
+      document.getElementById('selfie-preview').classList.add('hidden');
+      document.getElementById('selfie-placeholder').classList.remove('hidden');
+
+      updateFieldQuotaUI();
+      updateSubmitButtonState();
+      renderTodayList();
+      showToast(`ບັນທຶກ ${getModeLabel(record.mode)} ສຳເລັດ: ${record.staff}`);
+    }
+
+    function renderAttendanceCard(r) {
+      const gpsText = r.gpsDistance != null ? `GPS ${r.gpsDistance} ມ.` : 'GPS ນອກຮ້ານ';
+      return `
+        <div class="flex items-center gap-2 p-2 rounded-xl border border-[#E8DFC9] bg-[#FCFAF5]">
+          <div class="w-11 h-11 rounded-lg bg-[#201C18] overflow-hidden shrink-0 flex items-center justify-center">
+            ${r.photo
+              ? `<img src="${r.photo}" onclick="openImageModal(this.src)" class="w-full h-full object-cover cursor-pointer" alt="${r.staff}" />`
+              : `<span class="text-[10px] text-[#E8D199] font-bold">${r.staff}</span>`
+            }
+          </div>
+          <div class="flex-1 min-w-0">
+            <div class="flex items-center justify-between gap-1">
+              <span class="text-[11.5px] font-bold text-[#2C241B] truncate">${r.staff} • ${r.shiftLabel || ('ກະ ' + r.shift)}</span>
+              <span class="text-[9px] font-semibold px-1.5 py-0.5 rounded-full shrink-0 ${getModeBadgeClass(r.mode)}">${getModeLabel(r.mode)}</span>
+            </div>
+            <div class="text-[10px] text-[#7A6F62] mt-0.5 truncate">${r.date} • ${r.time} • ${gpsText}</div>
+            <div class="flex flex-wrap items-center gap-1 mt-0.5">
+              ${r.timingLabel ? `<span class="text-[9px] font-medium px-1.5 py-0.2 rounded bg-white border border-[#E8DFC9] text-[#5C5347]">${r.timingLabel}</span>` : ''}
+              ${r.fieldNote ? `<span class="text-[9px] text-[#1D4ED8] bg-[#EFF6FF] border border-[#BFDBFE] px-1.5 py-0.2 rounded truncate max-w-[180px]">${r.fieldNote}</span>` : ''}
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    function renderTodayList() {
+      const today = getTodayISO();
+      const list = loadJSON(LS_KEYS.ATTENDANCE, []).filter(r => r.date === today);
+      document.getElementById('today-count-badge').textContent = `${list.length} ລາຍການ`;
+      const el = document.getElementById('today-list');
+      el.innerHTML = list.length
+        ? list.map(renderAttendanceCard).join('')
+        : `<div class="text-[11px] text-[#9E9488] text-center py-4">ຍັງບໍ່ມີລາຍການເຊັກອິນໃນມື້ນີ້</div>`;
+    }
+
+    // ===========================
+    // Tab 2: History & Reports
+    // ===========================
+    function renderHistory() {
+      const month = document.getElementById('history-month').value || getCurrentMonthISO();
+      const staffFilter = document.getElementById('history-staff').value || 'ALL';
+      const statsArr = computeStaffStats(month, staffFilter);
+
+      const totals = statsArr.reduce((acc, s) => ({
+        workdays: acc.workdays + s.workdays,
+        earlyCount: acc.earlyCount + s.earlyCount,
+        lateCount: acc.lateCount + s.lateCount,
+        leaveDays: acc.leaveDays + s.leaveDays,
+        fieldWorkCount: acc.fieldWorkCount + s.fieldWorkCount,
+        excessLeave: acc.excessLeave + s.excessLeave
+      }), { workdays: 0, earlyCount: 0, lateCount: 0, leaveDays: 0, fieldWorkCount: 0, excessLeave: 0 });
+
+      document.getElementById('kpi-workdays').textContent = totals.workdays;
+      document.getElementById('kpi-early').textContent = totals.earlyCount;
+      document.getElementById('kpi-late').textContent = totals.lateCount;
+      document.getElementById('kpi-leave').textContent = totals.leaveDays;
+      document.getElementById('kpi-field').textContent = totals.fieldWorkCount;
+      document.getElementById('kpi-excess').textContent = totals.excessLeave;
+
+      const list = loadJSON(LS_KEYS.ATTENDANCE, []).filter(r =>
+        r.date.startsWith(month) && (staffFilter === 'ALL' || r.staff === staffFilter)
+      );
+      const el = document.getElementById('history-list');
+      el.innerHTML = list.length
+        ? list.map(renderAttendanceCard).join('')
+        : `<div class="text-[11px] text-[#9E9488] text-center py-4">ບໍ່ພົບຂໍ້ມູນປະຫວັດໃນເງື່ອນໄຂທີ່ເລືອກ</div>`;
+    }
+
+    // ===========================
+    // Tab 3: Leave Management
+    // ===========================
+    function renderLeave() {
+      const month = document.getElementById('leave-month').value || getCurrentMonthISO();
+      const statsArr = computeStaffStats(month, 'ALL');
+
+      const grid = document.getElementById('leave-quota-grid');
+      grid.innerHTML = statsArr.map(s => {
+        const pct = Math.min(100, Math.round((s.leaveDays / LEAVE_QUOTA) * 100));
+        return `
+          <div class="rounded-xl border border-[#E8DFC9] bg-[#FCFAF5] p-2 space-y-1">
+            <div class="flex items-center justify-between">
+              <span class="text-[11.5px] font-bold text-[#2C241B]">${s.name}</span>
+              <span class="text-[10px] font-bold ${s.excessLeave > 0 ? 'text-[#DC2626]' : 'text-[#A8823A]'}">${s.leaveDays}/${LEAVE_QUOTA} ມື້</span>
+            </div>
+            <div class="w-full h-1.5 rounded-full bg-[#EFE9DA] overflow-hidden">
+              <div class="h-full rounded-full ${s.excessLeave > 0 ? 'bg-[#DC2626]' : 'bg-[#C5A059]'}" style="width:${pct}%"></div>
+            </div>
+            <div class="flex items-center justify-between text-[9.5px] text-[#7A6F62]">
+              <span>ຄົງເຫຼືອ ${s.remainingQuota} ມື້</span>
+              ${s.excessLeave > 0 ? `<span class="text-[#DC2626] font-semibold">ເກີນ ${s.excessLeave} ມື້</span>` : ''}
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      const leaves = loadJSON(LS_KEYS.LEAVES, []).filter(l => l.date.startsWith(month));
+      const listEl = document.getElementById('leave-list');
+      listEl.innerHTML = leaves.length
+        ? leaves.map(l => `
+            <div class="flex items-center justify-between p-2 rounded-xl border border-[#E8DFC9] bg-[#FCFAF5]">
+              <div>
+                <div class="text-[11.5px] font-bold text-[#2C241B]">${l.staff} • ${l.type}</div>
+                <div class="text-[10px] text-[#7A6F62]">${l.date}${l.note ? ' • ' + l.note : ''}</div>
+              </div>
+              <span class="text-[9.5px] px-2 py-0.5 rounded-full bg-[#FBF4E1] text-[#A8823A] border border-[#E6D19E] font-semibold">ລາພັກ</span>
+            </div>
+          `).join('')
+        : `<div class="text-[11px] text-[#9E9488] text-center py-3">ບໍ່ມີລາຍການລາພັກໃນເດືອນນີ້</div>`;
+    }
+
+    function addLeaveRecord() {
+      const staff = document.getElementById('leave-staff').value;
+      const date = document.getElementById('leave-date').value;
+      const type = document.getElementById('leave-type').value;
+      const note = document.getElementById('leave-note').value.trim();
+
+      if (!date) {
+        showToast('ກະລຸນາເລືອກວັນທີລາ');
+        return;
+      }
+
+      const list = loadJSON(LS_KEYS.LEAVES, []);
+      list.unshift({ id: Date.now(), staff, date, type, note });
+      saveJSON(LS_KEYS.LEAVES, list);
+      document.getElementById('leave-note').value = '';
+      renderLeave();
+      showToast(`ບັນທຶກການລາພັກສຳເລັດ: ${staff}`);
+    }
+
+    // ===========================
+    // Tab 4: Admin PIN & Dashboard
+    // ===========================
+    function updatePinDots() {
+      const dots = document.querySelectorAll('#pin-dots span');
+      dots.forEach((d, idx) => {
+        if (idx < pinBuffer.length) {
+          d.classList.add('bg-[#C5A059]');
+        } else {
+          d.classList.remove('bg-[#C5A059]');
+        }
+      });
+    }
+
+    function pressPin(digit) {
+      if (pinBuffer.length >= 4) return;
+      pinBuffer += digit;
+      document.getElementById('pin-error').textContent = '';
+      updatePinDots();
+
+      if (pinBuffer.length === 4) {
+        if (pinBuffer === ADMIN_PIN) {
+          adminUnlocked = true;
+          document.getElementById('admin-lock-screen').classList.add('hidden');
+          document.getElementById('admin-dashboard').classList.remove('hidden');
+          loadShopGPSInputs();
+          document.getElementById('webhook-url').value = localStorage.getItem(LS_KEYS.WEBHOOK) || 'https://script.google.com/macros/s/AKfycbzABXM6sH5haA2N2OycWJpWAMcnL99NbJTDg7Zkasx59HGETl6byUfVaSkMVNTTa91G/exec';
+          renderAdminReport();
+          showToast('ເຂົ້າສູ່ລະບົບແອັດມິນສຳເລັດ');
+        } else {
+          document.getElementById('pin-error').textContent = 'ລະຫັດຜ່ານບໍ່ຖືກຕ້ອງ';
+          setTimeout(() => {
+            pinBuffer = '';
+            updatePinDots();
+          }, 350);
+        }
+      }
+    }
+
+    function clearPin() {
+      pinBuffer = '';
+      document.getElementById('pin-error').textContent = '';
+      updatePinDots();
+    }
+
+    function backspacePin() {
+      pinBuffer = pinBuffer.slice(0, -1);
+      updatePinDots();
+    }
+
+    function lockAdmin() {
+      adminUnlocked = false;
+      pinBuffer = '';
+      updatePinDots();
+      document.getElementById('admin-dashboard').classList.add('hidden');
+      document.getElementById('admin-lock-screen').classList.remove('hidden');
+      showToast('ລັອກໜ້າແອັດມິນແລ້ວ');
+    }
+
+    function loadShopGPSInputs() {
+      const shop = getShopGPS();
+      document.getElementById('admin-gps-lat').value = shop.lat;
+      document.getElementById('admin-gps-lng').value = shop.lng;
+      document.getElementById('admin-gps-radius').value = shop.radius;
+    }
+
+    function saveShopGPS() {
+      if (!adminUnlocked) return;
+      const lat = parseFloat(document.getElementById('admin-gps-lat').value);
+      const lng = parseFloat(document.getElementById('admin-gps-lng').value);
+      const radius = parseInt(document.getElementById('admin-gps-radius').value, 10) || 30;
+      if (isNaN(lat) || isNaN(lng)) {
+        showToast('ກະລຸນາໃສ່ Latitude ແລະ Longitude ໃຫ້ຖືກຕ້ອງ');
+        return;
+      }
+      saveJSON(LS_KEYS.SHOP_GPS, { lat, lng, radius });
+      updateGPSBadgeUI();
+      checkGPS(false);
+      showToast(`ບັນທຶກພິກັດຮ້ານສຳເລັດ (ລັດສະໝີ ${radius} ມ.)`);
+    }
+
+    function useCurrentLocationAsShop() {
+      if (!adminUnlocked || !navigator.geolocation) {
+        showToast('ອຸປະກອນບໍ່ຮອງຮັບ GPS');
+        return;
+      }
+      showToast('ກຳລັງດຶງພິກັດປັດຈຸບັນ...');
+      navigator.geolocation.getCurrentPosition(
+        pos => {
+          document.getElementById('admin-gps-lat').value = pos.coords.latitude.toFixed(7);
+          document.getElementById('admin-gps-lng').value = pos.coords.longitude.toFixed(6);
+          saveShopGPS();
+        },
+        () => showToast('ບໍ່ສາມາດດຶງພິກັດປັດຈຸບັນໄດ້'),
+        { enableHighAccuracy: true, timeout: 8000 }
+      );
+    }
+
+    function renderAdminReport() {
+      if (!adminUnlocked) return;
+      const month = document.getElementById('admin-month').value || getCurrentMonthISO();
+      const statsArr = computeStaffStats(month, 'ALL');
+
+      const tbody = document.getElementById('admin-report-tbody');
+      tbody.innerHTML = statsArr.map(s => `
+        <tr>
+          <td class="py-1.5 px-1.5 font-bold text-[#2C241B]">${s.name}</td>
+          <td class="py-1.5 px-1 text-center font-semibold text-[#1B4332]">${s.workdays}</td>
+          <td class="py-1.5 px-1 text-center font-semibold text-[#0D9488]">${s.earlyCount} (${s.earlyMinutesTotal}ນ.)</td>
+          <td class="py-1.5 px-1 text-center font-semibold text-[#DC2626]">${s.lateCount} (${s.lateMinutesTotal}ນ.)</td>
+          <td class="py-1.5 px-1 text-center font-semibold text-[#2563EB]">${s.fieldWorkCount}</td>
+          <td class="py-1.5 px-1 text-center font-semibold text-[#A8823A]">${s.leaveDays}</td>
+          <td class="py-1.5 px-1 text-center font-semibold ${s.excessLeave > 0 ? 'text-[#DC2626]' : 'text-[#7A6F62]'}">${s.excessLeave}</td>
+        </tr>
+      `).join('');
+
+      const attList = loadJSON(LS_KEYS.ATTENDANCE, []).filter(r => r.date.startsWith(month));
+      const attEl = document.getElementById('admin-attendance-list');
+      attEl.innerHTML = attList.length
+        ? attList.map(r => `
+            <div class="flex items-center justify-between gap-2 p-1.5 rounded-lg border border-[#E8DFC9] bg-[#FCFAF5] text-[10.5px]">
+              <div class="min-w-0 truncate">
+                <span class="font-bold">${r.staff}</span> • ${getModeLabel(r.mode)} • ${r.date} ${r.time}${r.fieldNote ? ' • ' + r.fieldNote : ''}
+              </div>
+              <button type="button" onclick="deleteAttendance(${r.id})" class="px-2 py-0.5 rounded bg-[#FEE2E2] text-[#DC2626] border border-[#FECACA] font-semibold shrink-0">ລຶບ</button>
+            </div>
+          `).join('')
+        : `<div class="text-[10.5px] text-[#9E9488] text-center py-2">ບໍ່ມີລາຍການ</div>`;
+
+      const leaveList = loadJSON(LS_KEYS.LEAVES, []).filter(l => l.date.startsWith(month));
+      const leaveEl = document.getElementById('admin-leave-list');
+      leaveEl.innerHTML = leaveList.length
+        ? leaveList.map(l => `
+            <div class="flex items-center justify-between gap-2 p-1.5 rounded-lg border border-[#E8DFC9] bg-[#FCFAF5] text-[10.5px]">
+              <div class="min-w-0 truncate">
+                <span class="font-bold">${l.staff}</span> • ${l.type} • ${l.date}
+              </div>
+              <button type="button" onclick="deleteLeave(${l.id})" class="px-2 py-0.5 rounded bg-[#FEE2E2] text-[#DC2626] border border-[#FECACA] font-semibold shrink-0">ລຶບ</button>
+            </div>
+          `).join('')
+        : `<div class="text-[10.5px] text-[#9E9488] text-center py-2">ບໍ່ມີລາຍການ</div>`;
+    }
+
+    function deleteAttendance(id) {
+      if (!adminUnlocked) return;
+      openConfirm('ຕ້ອງການລຶບລາຍການເຊັກອິນນີ້ບໍ່?', () => {
+        const list = loadJSON(LS_KEYS.ATTENDANCE, []).filter(r => r.id !== id);
+        saveJSON(LS_KEYS.ATTENDANCE, list);
+        updateFieldQuotaUI();
+        updateSubmitButtonState();
+        renderAdminReport();
+        renderTodayList();
+        renderHistory();
+        showToast('ລຶບລາຍການເຊັກອິນແລ້ວ');
+      });
+    }
+
+    function deleteLeave(id) {
+      if (!adminUnlocked) return;
+      openConfirm('ຕ້ອງການລຶບລາຍການລາພັກນີ້ບໍ່?', () => {
+        const list = loadJSON(LS_KEYS.LEAVES, []).filter(l => l.id !== id);
+        saveJSON(LS_KEYS.LEAVES, list);
+        renderAdminReport();
+        renderLeave();
+        showToast('ລຶບລາຍການລາພັກແລ້ວ');
+      });
+    }
+
+    function saveWebhook() {
+      if (!adminUnlocked) return;
+      const url = document.getElementById('webhook-url').value.trim();
+      localStorage.setItem(LS_KEYS.WEBHOOK, url);
+      showToast('ບັນທຶກ Google Sheets URL ສຳເລັດ');
+    }
+
+    function loadSampleData() {
+      if (!adminUnlocked) return;
+      const month = getCurrentMonthISO();
+      const today = getTodayISO();
+      const shop = getShopGPS();
+      const sampleAtt = [
+        { id: 101, date: today, time: '08:48:12', staff: 'ເປ້', mode: 'in', shift: 1, shiftLabel: 'ກະ 1', timingStatus: 'EARLY', timingLabel: 'ມາກ່ອນ 12 ນ.', earlyMinutes: 12, lateMinutes: 0, fieldNote: '', gpsDistance: 5, gpsOk: true, lat: shop.lat, lng: shop.lng, photo: '' },
+        { id: 102, date: today, time: '09:05:30', staff: 'ຈັນ', mode: 'in', shift: 1, shiftLabel: 'ກະ 1', timingStatus: 'ON_TIME', timingLabel: 'ຕົງເວລາ', earlyMinutes: 0, lateMinutes: 0, fieldNote: '', gpsDistance: 9, gpsOk: true, lat: shop.lat, lng: shop.lng, photo: '' },
+        { id: 103, date: today, time: '11:20:00', staff: 'ເປ້', mode: 'field_in', shift: 1, shiftLabel: 'ກະ 1', timingStatus: 'FIELD_IN', timingLabel: 'ອອກວຽກນອກ', earlyMinutes: 0, lateMinutes: 0, fieldNote: 'ຊື້ຂອງເຂົ້າຮ້ານ', gpsDistance: null, gpsOk: true, lat: null, lng: null, photo: '' },
+        { id: 104, date: `${month}-02`, time: '10:30:00', staff: 'ນີ່', mode: 'in', shift: 2, shiftLabel: 'ກະ 2', timingStatus: 'LATE', timingLabel: 'ມາຊ້າ 15 ນ.', earlyMinutes: 0, lateMinutes: 15, fieldNote: '', gpsDistance: 14, gpsOk: true, lat: shop.lat, lng: shop.lng, photo: '' }
+      ];
+      const sampleLeaves = [
+        { id: 201, staff: 'ໝູ', date: `${month}-05`, type: 'ລາພັກປະຈຳເດືອນ', note: 'ກັບບ້ານ' }
+      ];
+      saveJSON(LS_KEYS.ATTENDANCE, sampleAtt);
+      saveJSON(LS_KEYS.LEAVES, sampleLeaves);
+      updateFieldQuotaUI();
+      updateSubmitButtonState();
+      renderTodayList();
+      renderHistory();
+      renderLeave();
+      renderAdminReport();
+      showToast('ໂຫຼດຂໍ້ມູນຕົວຢ່າງສຳເລັດ');
+    }
+
+    function askResetData() {
+      if (!adminUnlocked) return;
+      openConfirm('ຕ້ອງການຣີເຊັດຂໍ້ມູນເຊັກອິນ ແລະ ລາພັກທັງໝົດບໍ່?', () => {
+        saveJSON(LS_KEYS.ATTENDANCE, []);
+        saveJSON(LS_KEYS.LEAVES, []);
+        updateFieldQuotaUI();
+        updateSubmitButtonState();
+        renderTodayList();
+        renderHistory();
+        renderLeave();
+        renderAdminReport();
+        showToast('ຣີເຊັດຂໍ້ມູນທັງໝົດແລ້ວ');
+      });
+    }
+
+    // ===========================
+    // Exports: CSV / Sheets / Excel / PDF
+    // ===========================
+    function getExportContext(source) {
+      const month = source === 'admin'
+        ? (document.getElementById('admin-month').value || getCurrentMonthISO())
+        : (document.getElementById('history-month').value || getCurrentMonthISO());
+      const staffFilter = source === 'admin'
+        ? 'ALL'
+        : (document.getElementById('history-staff').value || 'ALL');
+      const attendance = loadJSON(LS_KEYS.ATTENDANCE, []).filter(r =>
+        r.date.startsWith(month) && (staffFilter === 'ALL' || r.staff === staffFilter)
+      );
+      const leaves = loadJSON(LS_KEYS.LEAVES, []).filter(l =>
+        l.date.startsWith(month) && (staffFilter === 'ALL' || l.staff === staffFilter)
+      );
+      const summary = computeStaffStats(month, staffFilter);
+      return { month, staffFilter, attendance, leaves, summary };
+    }
+
+    function downloadCSV(ctx) {
+      const headers = ['ວັນທີ', 'ເວລາ', 'ພະນັກງານ', 'ປະເພດ', 'ກະ', 'ສະຖານະ', 'ມາກ່ອນ (ນາທີ)', 'ມາຊ້າ (ນາທີ)', 'ໝາຍເຫດ/ສະຖານທີ່', 'ໄລຍະ GPS (ມ.)'];
+      const rows = ctx.attendance.map(r => [
+        r.date,
+        r.time,
+        r.staff,
+        getModeLabel(r.mode),
+        r.shiftLabel || ('ກະ ' + r.shift),
+        r.timingLabel || '',
+        r.earlyMinutes || 0,
+        r.lateMinutes || 0,
+        r.fieldNote || '',
+        r.gpsDistance != null ? r.gpsDistance : 'GPS ນອກຮ້ານ'
+      ]);
+      const csv = '\uFEFF' + [headers, ...rows].map(row => row.map(v => `"${String(v).replace(/"/g, '""')}"`).join(',')).join('\n');
+      const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `trio-beauty-${ctx.month}.csv`;
+      a.click();
+      URL.revokeObjectURL(url);
+      showToast('ດາວໂຫຼດ CSV (UTF-8 BOM) ສຳເລັດ');
+    }
+
+    async function syncToSheets(source) {
+      const ctx = getExportContext(source);
+      const webhookUrl = (localStorage.getItem(LS_KEYS.WEBHOOK) || 'https://script.google.com/macros/s/AKfycbzABXM6sH5haA2N2OycWJpWAMcnL99NbJTDg7Zkasx59HGETl6byUfVaSkMVNTTa91G/exec').trim();
+      if (!webhookUrl) {
+        downloadCSV(ctx);
+        return;
+      }
       try {
-        const payload = {
-          spreadsheetId: '1Iiao2QNT8vH8eqxXsoj2dnLZ9Bk-H4e7IBnmurWjTgI',
-          updatedAt: new Date().toISOString(),
-          settings: state.settings,
-          transactions: state.transactions,
-          services: state.services,
-          payroll: calcPayroll()
-        };
-        await fetch(url, {
+        showToast('ກຳລັງສົ່ງຂໍ້ມູນໄປ Google Sheets...');
+        await fetch(webhookUrl, {
           method: 'POST',
           mode: 'no-cors',
           headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-          body: JSON.stringify(payload)
+          body: JSON.stringify(ctx)
         });
         showToast('ສົ່ງຂໍ້ມູນໄປ Google Sheets ສຳເລັດ');
-        closeModal('gsheets-modal');
-      } catch (err) {
-        showToast('ສົ່ງຂໍ້ມູນບໍ່ສຳເລັດ — ກວດສອບ URL Webhook');
+      } catch (e) {
+        downloadCSV(ctx);
       }
     }
 
-    function copyAppsScript() {
-      const snippet = `function doPost(e){var d=JSON.parse(e.postData.contents);var ss=SpreadsheetApp.getActiveSpreadsheet();var s=ss.getSheetByName('SyncLog')||ss.insertSheet('SyncLog');s.appendRow([new Date(),(d.transactions||[]).length,(d.services||[]).length,(d.payroll||[]).reduce(function(a,b){return a+(b.net||0);},0)]);return ContentService.createTextOutput('OK');}`;
-      const ta = document.createElement('textarea');
-      ta.value = snippet;
-      document.body.appendChild(ta);
-      ta.select();
-      document.execCommand('copy');
-      document.body.removeChild(ta);
-      showToast('ຄັດລອກໂຄ້ດ Apps Script ແລ້ວ');
+    function exportExcelWorkbook(source) {
+      if (typeof XLSX === 'undefined') {
+        showToast('ບໍ່ພົບ SheetJS ກະລຸນາກວດອິນເຕີເນັດ');
+        return;
+      }
+      const ctx = getExportContext(source);
+      const wb = XLSX.utils.book_new();
+
+      const attRows = ctx.attendance.map(r => ({
+        'ວັນທີ': r.date,
+        'ເວລາ': r.time,
+        'ພະນັກງານ': r.staff,
+        'ປະເພດ': getModeLabel(r.mode),
+        'ກະ': r.shiftLabel || ('ກະ ' + r.shift),
+        'ສະຖານະ': r.timingLabel || '',
+        'ມາກ່ອນ (ນາທີ)': r.earlyMinutes || 0,
+        'ມາຊ້າ (ນາທີ)': r.lateMinutes || 0,
+        'ໝາຍເຫດ/ສະຖານທີ່': r.fieldNote || '',
+        'ໄລຍະ GPS (ມ.)': r.gpsDistance != null ? r.gpsDistance : 'GPS ນອກຮ້ານ'
+      }));
+      XLSX.utils.book_append_sheet(wb, XLSX.utils.json_to_sheet(attRows), 'ປະຫວັດເຊັກອິນ');
+
+      const leaveRows = ctx.leaves.map(l => ({
+        'ວັນທີລາ': l.date,
+        'ພະນັກງານ': l.staff,
+        'ປະເພດການລາ': l.type,
+        'ໝາຍເຫດ': l.note || ''
+      }));
+      XLSX.utils.book_append_sheet(wb, XLSX.utils.json_to_sheet(leaveRows), 'ລາຍການລາພັກ');
+
+      const summaryRows = ctx.summary.map(s => ({
+        'ພະນັກງານ': s.name,
+        'ມາວຽກ': s.workdays,
+        'ມາກ່ອນ (ຄັ້ງ)': s.earlyCount,
+        'ມາກ່ອນ (ນາທີ)': s.earlyMinutesTotal,
+        'ມາຊ້າ (ຄັ້ງ)': s.lateCount,
+        'ມາຊ້າ (ນາທີ)': s.lateMinutesTotal,
+        'ອອກວຽກນອກ': s.fieldWorkCount,
+        'ລາພັກ': s.leaveDays,
+        'ລາເກີນ 4 ມື້': s.excessLeave
+      }));
+      XLSX.utils.book_append_sheet(wb, XLSX.utils.json_to_sheet(summaryRows), 'ສັງລວມປະຈຳເດືອນ');
+
+      XLSX.writeFile(wb, `trio-beauty-report-${ctx.month}.xlsx`);
+      showToast('ສົ່ງອອກໄຟລ໌ Excel (.xlsx) ສຳເລັດ');
     }
 
-    function deleteTransaction(id) {
-      state.transactions = state.transactions.filter(t => t.id !== id);
-      saveState();
-      showToast('ລົບລາຍການແລ້ວ');
-      render();
-    }
-
-    /* SHEET 3: SERVICES */
-    function viewServices() {
-      const staffOpts = `<option value="">--</option>` + state.staff.map(s => `<option value="${s.name}">${s.name}</option>`).join('');
-      const pctOpts = [0, 5, 10, 30].map(p => `<option value="${p}" ${p === 5 ? 'selected' : ''}>${p}%</option>`).join('');
-
-      return `
-        <form onsubmit="addService(event)" class="bg-white p-2.5 rounded shadow-sm mb-2 border border-yellow-300 space-y-2">
-          <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-9 gap-1.5">
-            <div><label class="block text-[10px]">ວັນທີ</label><input required name="date" type="date" value="2026-12-23" class="w-full border rounded"/></div>
-            <div><label class="block text-[10px]">ຊື່ລູກຄ້າ</label><input required name="customer" type="text" placeholder="ຊື່ລູກຄ້າ" class="w-full border rounded"/></div>
-            <div><label class="block text-[10px]">ປະເພດລູກຄ້າ</label><select name="type" class="w-full border rounded"><option>ວອກອິນ</option><option>ຊື້ຄອສ</option><option>ໃຊ້ຄອສ</option><option>VIP</option></select></div>
-            <div><label class="block text-[10px] font-semibold text-gray-800">ລະຫັດສະມາຊິກ</label><input name="memberId" type="text" placeholder="MB-001" class="w-full border rounded bg-yellow-50"/></div>
-            <div><label class="block text-[10px] font-semibold text-gray-800">ຈຳນວນຄອສ/ຄັ້ງ</label><input name="courseQty" type="text" placeholder="ເຊັ່ນ 1/5, 1" class="w-full border rounded bg-yellow-50"/></div>
-            <div><label class="block text-[10px]">ລາຍການບໍລິການ</label><input required name="item" type="text" placeholder="ລາຍການ..." class="w-full border rounded"/></div>
-            <div><label class="block text-[10px]">ຊ່ອງທາງ</label><select name="channel" class="w-full border rounded"><option>ເງິນໂອນ</option><option>ເງິນສົດ</option></select></div>
-            <div><label class="block text-[10px]">ສະກຸນ</label><select name="currency" class="w-full border rounded"><option>LAK</option><option>THB</option></select></div>
-            <div><label class="block text-[10px]">ລາຄາ</label><input required name="price" type="text" inputmode="decimal" oninput="formatMoneyInput(this)" placeholder="0" class="w-full border rounded text-right"/></div>
-          </div>
-          <div class="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-5 gap-1.5 items-end">
-            ${[1, 2, 3, 4].map(i => `
-              <div class="flex gap-1">
-                <div class="flex-1"><label class="block text-[10px]">ພະນັກງານ ${i}</label><select name="s${i}" class="w-full border rounded">${staffOpts}</select></div>
-                <div class="w-16"><label class="block text-[10px]">%</label><select name="p${i}" class="w-full border rounded">${pctOpts}</select></div>
-              </div>
-            `).join('')}
-            <button class="bg-gray-900 hover:bg-black text-yellow-400 font-bold py-1.5 px-2 rounded">+ ບັນທຶກບໍລິການ</button>
-          </div>
-        </form>
-
-        <div class="bg-white rounded shadow-sm overflow-x-auto">
-          <table class="w-full compact-table text-left">
+    function openPDFPreview(source) {
+      const ctx = getExportContext(source);
+      const html = `
+        <div class="text-center border-b border-[#E8DFC9] pb-3">
+          <h2 class="text-[18px] font-bold">ທຣິໂອ ບິວຕີ້ &amp; ຣີແລັກ (Trio Beauty &amp; Relax)</h2>
+          <p class="text-[12px] text-[#7A6F62]">ບ້ານວັງວຽງ • ລາຍງານປະຈຳເດືອນ ${ctx.month}</p>
+        </div>
+        <div>
+          <h3 class="text-[13px] font-bold mb-1.5">ສັງລວມປະຈຳເດືອນ</h3>
+          <table class="w-full text-[11px] border-collapse">
             <thead>
-              <tr>
-                <th>ວັນທີ</th><th>ຊື່ລູກຄ້າ</th><th>ປະເພດ</th><th class="bg-yellow-500 text-gray-900">ລະຫັດສະມາຊິກ</th><th class="bg-yellow-500 text-gray-900 text-center">ຈຳນວນຄອສ/ຄັ້ງ</th><th>ລາຍການບໍລິການ</th>
-                <th>ພນງ 1 (%)</th><th>ພນງ 2 (%)</th><th>ພນງ 3 (%)</th><th>ພນງ 4 (%)</th>
-                <th>ຊ່ອງທາງ</th><th class="text-right">ລາຄາ</th><th class="text-right">≈ ກີບ</th><th class="text-center">ລົບ</th>
+              <tr class="bg-[#FBF7EC]">
+                <th class="border border-[#D8C69E] p-1.5 text-left">ພະນັກງານ</th>
+                <th class="border border-[#D8C69E] p-1.5 text-center">ມາວຽກ</th>
+                <th class="border border-[#D8C69E] p-1.5 text-center">ມາກ່ອນ (ນາທີ)</th>
+                <th class="border border-[#D8C69E] p-1.5 text-center">ມາຊ້າ (ນາທີ)</th>
+                <th class="border border-[#D8C69E] p-1.5 text-center">ອອກວຽກນອກ</th>
+                <th class="border border-[#D8C69E] p-1.5 text-center">ລາພັກ</th>
+                <th class="border border-[#D8C69E] p-1.5 text-center">ລາເກີນ 4 ມື້</th>
               </tr>
             </thead>
             <tbody>
-              ${state.services.length === 0 ? `<tr><td colspan="14" class="text-center text-gray-400 py-4">ຍັງບໍ່ມີລາຍການບໍລິການ — ເພີ່ມໄດ້ຈາກຟອມດ້ານເທິງ (30% ໃຊ້ສະເພາະ ນີ່)</td></tr>` :
-                state.services.map(sv => `
-                  <tr>
-                    <td>${sv.date}</td>
-                    <td class="font-medium">${sv.customer}</td>
-                    <td><span class="bg-yellow-100 text-gray-900 px-1.5 py-0.5 rounded text-[10px]">${sv.type}</span></td>
-                    <td class="font-semibold text-gray-800">${sv.memberId || '-'}</td>
-                    <td class="text-center font-semibold text-blue-700">${sv.courseQty || '-'}</td>
-                    <td>${sv.item}</td>
-                    <td>${sv.s1 ? `${sv.s1} (${sv.p1}%)` : '-'}</td>
-                    <td>${sv.s2 ? `${sv.s2} (${sv.p2}%)` : '-'}</td>
-                    <td>${sv.s3 ? `${sv.s3} (${sv.p3}%)` : '-'}</td>
-                    <td>${sv.s4 ? `${sv.s4} (${sv.p4}%)` : '-'}</td>
-                    <td>${sv.channel}</td>
-                    <td class="text-right">${fmt(sv.price)} ${sv.currency}</td>
-                    <td class="text-right font-semibold">${fmt(toLAK(sv.price, sv.currency))}</td>
-                    <td class="text-center"><button onclick="deleteService('${sv.id}')" class="text-red-600 hover:underline">ລົບ</button></td>
-                  </tr>
-                `).join('')
-              }
-            </tbody>
-          </table>
-        </div>
-      `;
-    }
-
-    function addService(e) {
-      e.preventDefault();
-      const f = new FormData(e.target);
-      state.services.unshift({
-        id: 'sv' + Date.now(),
-        date: f.get('date'),
-        customer: f.get('customer'),
-        type: f.get('type'),
-        memberId: f.get('memberId') || '',
-        courseQty: f.get('courseQty') || '',
-        item: f.get('item'),
-        channel: f.get('channel'),
-        currency: f.get('currency'),
-        price: parseNum(f.get('price')),
-        s1: f.get('s1'), p1: Number(f.get('p1')),
-        s2: f.get('s2'), p2: Number(f.get('p2')),
-        s3: f.get('s3'), p3: Number(f.get('p3')),
-        s4: f.get('s4'), p4: Number(f.get('p4'))
-      });
-      saveState();
-      showToast('ບັນທຶກບໍລິການສຳເລັດ (+1 ຄະແນນ/ຄົນ)');
-      render();
-    }
-
-    function deleteService(id) {
-      state.services = state.services.filter(s => s.id !== id);
-      saveState();
-      render();
-    }
-
-    /* SHEET 4: ATTENDANCE & POINTS */
-    function viewAttendance() {
-      const payroll = calcPayroll();
-      const selDate = state.checkInDate || '2026-12-23';
-      const existingForDate = {};
-      state.attendanceLogs.filter(l => l.date === selDate).forEach(l => {
-        existingForDate[l.staff] = l;
-      });
-
-      return `
-        <div class="bg-white rounded shadow-sm border-2 border-yellow-400 mb-3 overflow-hidden">
-          <div class="bg-gray-900 text-yellow-400 px-3 py-2 flex flex-wrap items-center justify-between gap-2">
-            <div>
-              <div class="font-bold text-xs">ເຊັກອິນປະຈຳວັນພ້ອມກັນ (Daily Group Check-In)</div>
-              <div class="text-[10px] text-gray-300">ເລືອກວັນທີ ແລ້ວຕິກ ມາວຽກ/ພັກວຽກ/ຂາດວຽກ &amp; ຄະແນນ KPI ໃຫ້ທຸກຄົນພ້ອມກັນ</div>
-            </div>
-            <div class="flex flex-wrap items-center gap-1.5">
-              <input type="date" id="bulk-date" value="${selDate}" onchange="state.checkInDate=this.value; saveState(); render();" class="border rounded text-gray-900 bg-yellow-50 font-semibold px-2 py-1" />
-              <button type="button" onclick="markAllPresent()" class="bg-green-600 hover:bg-green-700 text-white font-semibold px-2.5 py-1 rounded text-[11px]">ເລືອກມາວຽກໝົດ</button>
-              <button type="button" onclick="saveBulkCheckIn()" class="bg-yellow-400 hover:bg-yellow-500 text-gray-900 font-bold px-3 py-1 rounded text-[11px]">ບັນທຶກເຊັກອິນໝົດທຸກຄົນ</button>
-              <button type="button" onclick="openClearAttModal()" class="bg-red-600 hover:bg-red-700 text-white font-bold px-2.5 py-1 rounded text-[11px]">ລ້າງໝາຍມື້ມາວຽກທັງໝົດ</button>
-            </div>
-          </div>
-
-          <div class="overflow-x-auto">
-            <table class="w-full compact-table text-left">
-              <thead>
+              ${ctx.summary.map(s => `
                 <tr>
-                  <th>ຊື່ພະນັກງານ</th>
-                  <th class="text-center">ສະຖານະ (ມາ/ພັກ/ຂາດ)</th>
-                  <th class="text-center">ດຸໝັ່ນ</th>
-                  <th class="text-center">ແຕ່ງໜ້າ</th>
-                  <th class="text-center">ການບໍລິການ</th>
-                  <th class="text-center">ຄວາມສະອາດ</th>
-                  <th class="text-center">ສ້າງຄອນເທັນ</th>
-                  <th class="text-center text-red-300">ມາຊ້າ (-${fmt(state.settings.lateDeduction)})</th>
-                </tr>
-              </thead>
-              <tbody id="bulk-checkin-body">
-                ${state.staff.map((st, idx) => {
-                  const rec = existingForDate[st.name] || { status: '', diligent: false, makeup: false, service: false, clean: false, content: false, late: false };
-                  const statusVal = rec.status || '';
-                  return `
-                    <tr data-staff-idx="${idx}" data-staff-name="${st.name}">
-                      <td class="font-semibold">${st.name} <span class="text-[10px] text-gray-400 font-normal block">${st.role}</span></td>
-                      <td class="text-center">
-                        <div class="inline-flex rounded border overflow-hidden text-[10.5px]">
-                          <label class="px-1.5 py-0.5 cursor-pointer flex items-center gap-0.5 bg-green-50 border-r">
-                            <input type="radio" name="st_${idx}" value="ມາວຽກ" ${statusVal === 'ມາວຽກ' ? 'checked' : ''}/> ມາ
-                          </label>
-                          <label class="px-1.5 py-0.5 cursor-pointer flex items-center gap-0.5 bg-yellow-50 border-r">
-                            <input type="radio" name="st_${idx}" value="ພັກວຽກ" ${statusVal === 'ພັກວຽກ' ? 'checked' : ''}/> ພັກ
-                          </label>
-                          <label class="px-1.5 py-0.5 cursor-pointer flex items-center gap-0.5 bg-red-50">
-                            <input type="radio" name="st_${idx}" value="ຂາດວຽກ" ${statusVal === 'ຂາດວຽກ' ? 'checked' : ''}/> ຂາດ
-                          </label>
-                        </div>
-                      </td>
-                      <td class="text-center"><input type="checkbox" class="kpi-diligent w-4 h-4 accent-yellow-500" ${rec.diligent ? 'checked' : ''}/></td>
-                      <td class="text-center"><input type="checkbox" class="kpi-makeup w-4 h-4 accent-yellow-500" ${rec.makeup ? 'checked' : ''}/></td>
-                      <td class="text-center"><input type="checkbox" class="kpi-service w-4 h-4 accent-yellow-500" ${rec.service ? 'checked' : ''}/></td>
-                      <td class="text-center"><input type="checkbox" class="kpi-clean w-4 h-4 accent-yellow-500" ${rec.clean ? 'checked' : ''}/></td>
-                      <td class="text-center"><input type="checkbox" class="kpi-content w-4 h-4 accent-yellow-500" ${rec.content ? 'checked' : ''}/></td>
-                      <td class="text-center"><input type="checkbox" class="kpi-late w-4 h-4 accent-red-600" ${rec.late ? 'checked' : ''}/></td>
-                    </tr>
-                  `;
-                }).join('')}
-              </tbody>
-            </table>
-          </div>
-        </div>
-
-        <div class="bg-white rounded shadow-sm overflow-x-auto mb-3">
-          <div class="bg-gray-900 text-yellow-400 px-3 py-1.5 font-semibold text-xs">ສະຫຼຸບມື້ມາວຽກ, ມື້ພັກວຽກ &amp; ຄະແນນພະນັກງານ (ໂຄຕ້າພັກ ${state.settings.leaveQuota} ມື້/ເດືອນ)</div>
-          <table class="w-full compact-table text-left">
-            <thead>
-              <tr>
-                <th>ພະນັກງານ</th>
-                <th class="text-center">ມື້ມາວຽກ (ລວມ)</th>
-                <th class="text-center">ມື້ພັກວຽກ (ລວມ)</th>
-                <th class="text-center">ວັນພັກຄົງເຫຼືອ</th>
-                <th class="text-center">ຂາດເກີນໂຄຕ້າ</th>
-                <th class="text-center">ລວມຄະແນນ</th>
-                <th class="text-right">ມູນຄ່າຄະແນນ</th>
-                <th class="text-center">ມາຊ້າ</th>
-                <th class="text-right">ຫັກຂາດເກີນ</th>
-                <th class="text-right">ເງິນກິນເຂົ້າ</th>
-                <th class="text-right">ຫັກກິນເຂົ້າ</th>
-                <th class="text-right">ເງິນບໍ່ພັກວຽກ</th>
-              </tr>
-            </thead>
-            <tbody>
-              ${payroll.map((p, idx) => `
-                <tr>
-                  <td class="font-semibold">${p.name}</td>
-                  <td class="text-center"><span class="font-bold text-green-700">${p.workDays}</span> <span class="text-[9.5px] text-gray-400">(ຕັ້ງຕົ້ນ ${state.staff[idx].workDays})</span></td>
-                  <td class="text-center"><span class="font-bold text-yellow-700">${p.leaveDays}</span> <span class="text-[9.5px] text-gray-400">(ຕັ້ງຕົ້ນ ${state.staff[idx].leaveDays})</span></td>
-                  <td class="text-center font-semibold text-green-700">${p.leaveRemain}</td>
-                  <td class="text-center ${p.excessLeave > 0 ? 'text-red-600 font-bold' : ''}">${p.excessLeave}</td>
-                  <td class="text-center">${p.totalPoints}</td>
-                  <td class="text-right">${fmt(p.pointValueLAK)}</td>
-                  <td class="text-center">${p.lateCount}</td>
-                  <td class="text-right text-red-600">${fmt(p.absenceDed)}</td>
-                  <td class="text-right">${fmt(p.mealAllowance)}</td>
-                  <td class="text-right text-red-600">${fmt(p.mealDed)}</td>
-                  <td class="text-right text-green-700 font-semibold">${fmt(p.noLeaveBonus)}</td>
+                  <td class="border border-[#D8C69E] p-1.5 font-semibold">${s.name}</td>
+                  <td class="border border-[#D8C69E] p-1.5 text-center">${s.workdays}</td>
+                  <td class="border border-[#D8C69E] p-1.5 text-center">${s.earlyCount} (${s.earlyMinutesTotal} ນ.)</td>
+                  <td class="border border-[#D8C69E] p-1.5 text-center">${s.lateCount} (${s.lateMinutesTotal} ນ.)</td>
+                  <td class="border border-[#D8C69E] p-1.5 text-center">${s.fieldWorkCount}</td>
+                  <td class="border border-[#D8C69E] p-1.5 text-center">${s.leaveDays}</td>
+                  <td class="border border-[#D8C69E] p-1.5 text-center">${s.excessLeave}</td>
                 </tr>
               `).join('')}
             </tbody>
           </table>
         </div>
-
-        <div class="bg-white rounded shadow-sm overflow-x-auto">
-          <div class="bg-gray-800 text-yellow-400 px-3 py-1.5 font-semibold text-xs">ປະຫວັດການເຊັກອິນ (${state.attendanceLogs.length} ລາຍການ)</div>
-          <table class="w-full compact-table text-left">
+        <div>
+          <h3 class="text-[13px] font-bold mb-1.5">ລາຍລະອຽດການເຊັກອິນ (${ctx.attendance.length} ລາຍການ)</h3>
+          <table class="w-full text-[10.5px] border-collapse">
             <thead>
-              <tr><th>ວັນທີ</th><th>ຊື່ພະນັກງານ</th><th>ສະຖານະ</th><th class="text-center">ຄະແນນ KPI</th><th class="text-center">ມາຊ້າ</th><th class="text-center">ລົບ</th></tr>
-            </thead>
-            <tbody>
-              ${state.attendanceLogs.length === 0 ? `<tr><td colspan="6" class="text-center text-gray-400 py-3">ຍັງບໍ່ມີປະຫວັດການເຊັກອິນເພີ່ມເຕີມ</td></tr>` :
-                state.attendanceLogs.map(l => {
-                  const pts = (l.diligent ? 1 : 0) + (l.makeup ? 1 : 0) + (l.service ? 1 : 0) + (l.clean ? 1 : 0) + (l.content ? 1 : 0);
-                  const st = l.status || 'ມາວຽກ';
-                  const badge = st === 'ມາວຽກ' ? 'bg-green-100 text-green-700' : (st === 'ພັກວຽກ' ? 'bg-yellow-100 text-yellow-800' : 'bg-red-100 text-red-700');
-                  return `
-                    <tr>
-                      <td>${l.date}</td>
-                      <td class="font-medium">${l.staff}</td>
-                      <td><span class="px-1.5 py-0.5 rounded text-[10px] font-semibold ${badge}">${st}</span></td>
-                      <td class="text-center font-semibold">+${pts}</td>
-                      <td class="text-center">${l.late ? '<span class="text-red-600 font-bold">ຊ້າ</span>' : '-'}</td>
-                      <td class="text-center"><button onclick="deleteAttendanceLog('${l.id}')" class="text-red-600 hover:underline">ລົບ</button></td>
-                    </tr>
-                  `;
-                }).join('')
-              }
-            </tbody>
-          </table>
-        </div>
-      `;
-    }
-
-    function markAllPresent() {
-      document.querySelectorAll('#bulk-checkin-body tr').forEach(tr => {
-        const presentRadio = tr.querySelector('input[type="radio"][value="ມາວຽກ"]');
-        if (presentRadio) presentRadio.checked = true;
-      });
-      showToast('ເລືອກ ມາວຽກ ໃຫ້ທຸກຄົນແລ້ວ');
-    }
-
-    function saveBulkCheckIn() {
-      const dateEl = document.getElementById('bulk-date');
-      const date = (dateEl && dateEl.value) ? dateEl.value : '2026-12-23';
-      state.checkInDate = date;
-      state.attendanceLogs = state.attendanceLogs.filter(l => l.date !== date);
-
-      let savedCount = 0;
-      document.querySelectorAll('#bulk-checkin-body tr').forEach(tr => {
-        const name = tr.dataset.staffName;
-        const checkedStatus = tr.querySelector('input[type="radio"]:checked');
-        const status = checkedStatus ? checkedStatus.value : '';
-        const diligent = tr.querySelector('.kpi-diligent').checked;
-        const makeup = tr.querySelector('.kpi-makeup').checked;
-        const service = tr.querySelector('.kpi-service').checked;
-        const clean = tr.querySelector('.kpi-clean').checked;
-        const content = tr.querySelector('.kpi-content').checked;
-        const late = tr.querySelector('.kpi-late').checked;
-
-        if (status || diligent || makeup || service || clean || content || late) {
-          state.attendanceLogs.unshift({
-            id: 'a' + Date.now() + '_' + savedCount,
-            date,
-            staff: name,
-            status: status || 'ມາວຽກ',
-            diligent, makeup, service, clean, content,
-            late
-          });
-          savedCount++;
-        }
-      });
-
-      saveState();
-      showToast(`ບັນທຶກເຊັກອິນວັນທີ ${date} (${savedCount} ຄົນ) ສຳເລັດ`);
-      render();
-    }
-
-    function deleteAttendanceLog(id) {
-      state.attendanceLogs = state.attendanceLogs.filter(l => l.id !== id);
-      saveState();
-      showToast('ລົບລາຍການເຊັກອິນແລ້ວ');
-      render();
-    }
-
-    function openClearAttModal() {
-      const el = document.getElementById('clear-att-modal');
-      if (el) el.classList.remove('hidden');
-    }
-
-    function confirmClearAllAttendance() {
-      state.attendanceLogs = [];
-      state.staff.forEach(st => {
-        st.workDays = 0;
-        st.leaveDays = 0;
-        st.lateCount = 0;
-        st.extraPoints = 0;
-      });
-      saveState();
-      closeModal('clear-att-modal');
-      showToast('ລ້າງໝາຍມື້ມາວຽກທັງໝົດເປັນ 0 ແລ້ວ');
-      render();
-    }
-
-    /* SHEET 5: PAYROLL */
-    function viewPayroll() {
-      const payroll = calcPayroll();
-      const sum = k => payroll.reduce((s, p) => s + (Number(p[k]) || 0), 0);
-
-      return `
-        <div class="bg-white rounded shadow-sm overflow-x-auto">
-          <table class="w-full compact-table text-left">
-            <thead>
-              <tr>
-                <th>ພະນັກງານ</th><th>ຕຳແໜ່ງ</th><th class="text-center">ມື້ມາວຽກ</th><th class="text-center">ມື້ພັກວຽກ</th>
-                <th class="text-right">ເງິນເດືອນພື້ນຖານ</th><th class="text-right">ເງິນກິນເຂົ້າ</th>
-                <th class="text-right">ຄ່າເປີເຊັນບໍລິການ</th>
-                <th class="text-center">ຄະແນນ</th><th class="text-right">ມູນຄ່າຄະແນນ</th>
-                <th class="text-right">OT/ຂະຫຍັນ</th><th class="text-center">ມື້ບໍ່ພັກເຫຼືອ</th><th class="text-right">ເງິນບໍ່ພັກ</th>
-                <th class="text-right">ມາຊ້າ</th><th class="text-right">ຂາດເກີນ</th><th class="text-right">ຫັກກິນເຂົ້າ</th>
-                <th class="text-right">ຫັກອື່ນໆ</th><th class="text-right">ເບີກລ່ວງໜ້າ</th>
-                <th class="text-right bg-yellow-400 text-gray-900">ສຸດທິ (ກີບ)</th>
+              <tr class="bg-[#FBF7EC]">
+                <th class="border border-[#D8C69E] p-1.5 text-left">ວັນທີ/ເວລາ</th>
+                <th class="border border-[#D8C69E] p-1.5 text-left">ພະນັກງານ</th>
+                <th class="border border-[#D8C69E] p-1.5 text-center">ປະເພດ</th>
+                <th class="border border-[#D8C69E] p-1.5 text-center">ກະ</th>
+                <th class="border border-[#D8C69E] p-1.5 text-center">ສະຖານະ / ໝາຍເຫດ</th>
               </tr>
             </thead>
             <tbody>
-              ${payroll.map(p => `
+              ${ctx.attendance.map(r => `
                 <tr>
-                  <td class="font-semibold">${p.name}</td>
-                  <td class="text-gray-600 text-[10.5px]">${p.role}</td>
-                  <td class="text-center">${p.workDays}</td>
-                  <td class="text-center">${p.leaveDays}</td>
-                  <td class="text-right">${fmt(p.baseSalary)}</td>
-                  <td class="text-right">${fmt(p.mealAllowance)}</td>
-                  <td class="text-right">${fmt(p.commLAK)}</td>
-                  <td class="text-center">${p.totalPoints}</td>
-                  <td class="text-right">${fmt(p.pointValueLAK)}</td>
-                  <td class="text-right">${fmt(p.ot)}</td>
-                  <td class="text-center">${p.leaveRemain}</td>
-                  <td class="text-right">${fmt(p.noLeaveBonus)}</td>
-                  <td class="text-right text-red-600">${fmt(p.lateDed)}</td>
-                  <td class="text-right text-red-600">${fmt(p.absenceDed)}</td>
-                  <td class="text-right text-red-600">${fmt(p.mealDed)}</td>
-                  <td class="text-right text-red-600">${fmt(p.otherDed)}</td>
-                  <td class="text-right text-red-600">${fmt(p.advance)}</td>
-                  <td class="text-right font-bold bg-yellow-50">${fmt(p.net)}</td>
-                </tr>
-              `).join('')}
-              <tr class="bg-gray-900 text-yellow-400 font-bold">
-                <td colspan="2">ລວມທັງໝົດ</td>
-                <td class="text-center">${sum('workDays')}</td>
-                <td class="text-center">${sum('leaveDays')}</td>
-                <td class="text-right">${fmt(sum('baseSalary'))}</td>
-                <td class="text-right">${fmt(sum('mealAllowance'))}</td>
-                <td class="text-right">${fmt(sum('commLAK'))}</td>
-                <td class="text-center">${sum('totalPoints')}</td>
-                <td class="text-right">${fmt(sum('pointValueLAK'))}</td>
-                <td class="text-right">${fmt(sum('ot'))}</td>
-                <td class="text-center">${sum('leaveRemain')}</td>
-                <td class="text-right">${fmt(sum('noLeaveBonus'))}</td>
-                <td class="text-right">${fmt(sum('lateDed'))}</td>
-                <td class="text-right">${fmt(sum('absenceDed'))}</td>
-                <td class="text-right">${fmt(sum('mealDed'))}</td>
-                <td class="text-right">${fmt(sum('otherDed'))}</td>
-                <td class="text-right">${fmt(sum('advance'))}</td>
-                <td class="text-right text-sm">${fmt(sum('net'))}</td>
-              </tr>
-            </tbody>
-          </table>
-        </div>
-      `;
-    }
-
-    /* SHEET 6: SETTINGS & STAFF */
-    function viewSettings() {
-      const s = state.settings;
-      return `
-        <div class="bg-white rounded shadow-sm p-3 mb-3 border-t-4 border-yellow-400">
-          <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
-            <h2 class="font-bold text-xs">ຕັ້ງຄ່າລະບົບ (System Parameters)</h2>
-            <div class="text-[10.5px] bg-yellow-50 border border-yellow-300 px-2 py-0.5 rounded font-semibold text-gray-800">
-              ຄ່າເປີເຊັນຄຳນວນຈາກຍອດບໍລິການຈິງ (0%, 5%, 10% | 30% ສະເພາະ ນີ່)
-            </div>
-          </div>
-          <div class="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-8 gap-2">
-            <div><label class="block text-[10px]">1 THB = ? LAK</label><input type="text" inputmode="decimal" value="${fmt(s.exchangeRate)}" oninput="formatMoneyInput(this)" onchange="updateSetting('exchangeRate',this.value)" class="w-full border rounded text-right"/></div>
-            <div><label class="block text-[10px]">ມູນຄ່າຄະແນນ</label><input type="text" inputmode="decimal" value="${fmt(s.pointValue)}" oninput="formatMoneyInput(this)" onchange="updateSetting('pointValue',this.value)" class="w-full border rounded text-right"/></div>
-            <div><label class="block text-[10px]">ກິນເຂົ້າ/ມື້</label><input type="text" inputmode="decimal" value="${fmt(s.mealDaily)}" oninput="formatMoneyInput(this)" onchange="updateSetting('mealDaily',this.value)" class="w-full border rounded text-right"/></div>
-            <div><label class="block text-[10px]">ກິນເຂົ້າ/ເດືອນ</label><input type="text" inputmode="decimal" value="${fmt(s.mealMonthly)}" oninput="formatMoneyInput(this)" onchange="updateSetting('mealMonthly',this.value)" class="w-full border rounded text-right"/></div>
-            <div><label class="block text-[10px]">ຫັກມາຊ້າ/ຄັ້ງ</label><input type="text" inputmode="decimal" value="${fmt(s.lateDeduction)}" oninput="formatMoneyInput(this)" onchange="updateSetting('lateDeduction',this.value)" class="w-full border rounded text-right"/></div>
-            <div><label class="block text-[10px]">ຫັກຂາດເກີນ/ມື້</label><input type="text" inputmode="decimal" value="${fmt(s.absenceDeduction)}" oninput="formatMoneyInput(this)" onchange="updateSetting('absenceDeduction',this.value)" class="w-full border rounded text-right"/></div>
-            <div><label class="block text-[10px]">ໂຄຕ້າພັກ (ມື້)</label><input type="number" value="${s.leaveQuota}" onchange="updateSetting('leaveQuota',this.value)" class="w-full border rounded text-right"/></div>
-            <div><label class="block text-[10px]">ໂບນັດບໍ່ພັກ/4ມື້</label><input type="text" inputmode="decimal" value="${fmt(s.noLeaveBonus)}" oninput="formatMoneyInput(this)" onchange="updateSetting('noLeaveBonus',this.value)" class="w-full border rounded text-right"/></div>
-          </div>
-        </div>
-
-        <div class="bg-white rounded shadow-sm overflow-x-auto">
-          <div class="bg-gray-900 text-yellow-400 px-3 py-1.5 font-semibold text-xs">ລາຍຊື່ພະນັກງານ (ແກ້ໄຂໄດ້ໂດຍກົງ)</div>
-          <table class="w-full compact-table text-left">
-            <thead>
-              <tr>
-                <th>ຊື່</th><th>ຕຳແໜ່ງ</th><th class="text-right">ເງິນເດືອນພື້ນຖານ</th>
-                <th class="text-center">ມື້ມາວຽກ</th>
-                <th class="text-center">ມື້ພັກວຽກ</th><th class="text-right">OT/ຂະຫຍັນ</th><th class="text-right">ຫັກອື່ນໆ</th><th class="text-right">ເບີກລ່ວງໜ້າ</th>
-              </tr>
-            </thead>
-            <tbody>
-              ${state.staff.map((st, idx) => `
-                <tr>
-                  <td><input value="${st.name}" onchange="updateStaff(${idx},'name',this.value)" class="w-32 border rounded"/></td>
-                  <td><input value="${st.role}" onchange="updateStaff(${idx},'role',this.value)" class="w-44 border rounded"/></td>
-                  <td class="text-right"><input type="text" inputmode="decimal" value="${fmt(st.baseSalary)}" oninput="formatMoneyInput(this)" onchange="updateStaff(${idx},'baseSalary',this.value)" class="w-24 border rounded text-right"/></td>
-                  <td class="text-center"><input type="number" value="${st.workDays}" onchange="updateStaff(${idx},'workDays',this.value)" class="w-14 border rounded text-center"/></td>
-                  <td class="text-center"><input type="number" value="${st.leaveDays}" onchange="updateStaff(${idx},'leaveDays',this.value)" class="w-14 border rounded text-center"/></td>
-                  <td class="text-right"><input type="text" inputmode="decimal" value="${fmt(st.ot)}" oninput="formatMoneyInput(this)" onchange="updateStaff(${idx},'ot',this.value)" class="w-20 border rounded text-right"/></td>
-                  <td class="text-right"><input type="text" inputmode="decimal" value="${fmt(st.otherDed)}" oninput="formatMoneyInput(this)" onchange="updateStaff(${idx},'otherDed',this.value)" class="w-20 border rounded text-right"/></td>
-                  <td class="text-right"><input type="text" inputmode="decimal" value="${fmt(st.advance)}" oninput="formatMoneyInput(this)" onchange="updateStaff(${idx},'advance',this.value)" class="w-20 border rounded text-right"/></td>
+                  <td class="border border-[#D8C69E] p-1.5">${r.date} ${r.time}</td>
+                  <td class="border border-[#D8C69E] p-1.5 font-semibold">${r.staff}</td>
+                  <td class="border border-[#D8C69E] p-1.5 text-center">${getModeLabel(r.mode)}</td>
+                  <td class="border border-[#D8C69E] p-1.5 text-center">${r.shiftLabel || ('ກະ ' + r.shift)}</td>
+                  <td class="border border-[#D8C69E] p-1.5 text-center">${r.timingLabel || ''}${r.fieldNote ? ' — ' + r.fieldNote : ''}</td>
                 </tr>
               `).join('')}
             </tbody>
           </table>
         </div>
       `;
+      document.getElementById('pdf-report-content').innerHTML = html;
+      document.getElementById('pdf-print-area').classList.remove('hidden');
     }
 
-    function updateSetting(key, val) {
-      state.settings[key] = parseNum(val);
-      saveState();
-      render();
+    function closePDFPreview() {
+      document.getElementById('pdf-print-area').classList.add('hidden');
     }
 
-    function updateStaff(idx, key, val) {
-      state.staff[idx][key] = (key === 'name' || key === 'role') ? val : parseNum(val);
-      saveState();
-      showToast('ອັບເດດຂໍ້ມູນແລ້ວ');
-      render();
+    // ===========================
+    // Initialization
+    // ===========================
+    function initApp() {
+      const month = getCurrentMonthISO();
+      const today = getTodayISO();
+      document.getElementById('history-month').value = month;
+      document.getElementById('leave-month').value = month;
+      document.getElementById('admin-month').value = month;
+      document.getElementById('leave-date').value = today;
+
+      renderStaffGrid();
+      updateFieldQuotaUI();
+      updateClockAndTiming();
+      setInterval(updateClockAndTiming, 1000);
+      updateGPSBadgeUI();
+      updateSubmitButtonState();
+      checkGPS(false);
+      renderTodayList();
+      renderHistory();
+      renderLeave();
     }
 
-    /* SHEET 7: PAYSLIPS */
-    function viewPayslips() {
-      const payroll = calcPayroll();
-      const filtered = state.selectedPayslipStaff === 'ALL'
-        ? payroll.filter(p => p.baseSalary > 0 || p.net !== 0)
-        : payroll.filter(p => p.name === state.selectedPayslipStaff);
-
-      return `
-        <div class="flex flex-wrap items-center justify-between gap-2 mb-3 no-print">
-          <div class="flex items-center gap-2">
-            <label class="font-semibold">ເລືອກພະນັກງານ:</label>
-            <select onchange="state.selectedPayslipStaff=this.value; render();" class="border rounded bg-white">
-              <option value="ALL" ${state.selectedPayslipStaff === 'ALL' ? 'selected' : ''}>ສະແດງທຸກຄົນ (ຫຼັກ)</option>
-              ${payroll.map(p => `<option value="${p.name}" ${state.selectedPayslipStaff === p.name ? 'selected' : ''}>${p.name}</option>`).join('')}
-            </select>
-          </div>
-          <button onclick="window.print()" class="bg-gray-900 text-yellow-400 font-bold px-3 py-1 rounded">ພິມສະລິບເງິນເດືອນ</button>
-        </div>
-
-        <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
-          ${filtered.map(p => `
-            <div class="bg-white border-2 border-gray-900 rounded p-3 print-break shadow-sm">
-              <div class="flex justify-between border-b-2 border-yellow-400 pb-1.5 mb-2">
-                <div>
-                  <div class="font-bold text-sm text-gray-900">Trio Beauty &amp; Relax</div>
-                  <div class="text-[10px] text-gray-500">ສະລິບເງິນເດືອນ • ທັນວາ 2026</div>
-                </div>
-                <div class="text-right">
-                  <div class="font-bold text-xs">${p.name}</div>
-                  <div class="text-[10px] text-gray-600">${p.role}</div>
-                </div>
-              </div>
-              <div class="flex justify-between text-[10.5px] bg-yellow-50 px-2 py-1 rounded mb-2">
-                <span>ມື້ມາວຽກ: <b>${p.workDays} ມື້</b></span>
-                <span>ມື້ພັກວຽກ: <b>${p.leaveDays} ມື້</b> (ເຫຼືອ ${p.leaveRemain})</span>
-                <span>ລວມຄ່າເປີເຊັນ: <b>${fmt(p.commLAK)}</b></span>
-              </div>
-              <div class="grid grid-cols-2 gap-3 text-[11px]">
-                <div>
-                  <div class="font-bold border-b mb-1 text-green-700">ລາຍຮັບ (Earnings)</div>
-                  <div class="flex justify-between"><span>ເງິນເດືອນພື້ນຖານ:</span><span>${fmt(p.baseSalary)}</span></div>
-                  <div class="flex justify-between"><span>ເງິນກິນເຂົ້າ:</span><span>${fmt(p.mealAllowance)}</span></div>
-                  <div class="mt-1 pt-1 border-t border-dashed border-gray-300">
-                    <div class="text-[10px] font-semibold text-gray-700 mb-0.5">ຄ່າເປີເຊັນບໍລິການ (Service Commission)</div>
-                    <div class="flex justify-between text-[10px] pl-1.5 text-gray-600">
-                      <span>• 0% (ຍອດ ${fmt(p.commByRate[0].sales)}):</span>
-                      <span>${fmt(p.commByRate[0].comm)}</span>
-                    </div>
-                    <div class="flex justify-between text-[10px] pl-1.5 text-gray-600">
-                      <span>• 5% (ຍອດ ${fmt(p.commByRate[5].sales)}):</span>
-                      <span>${fmt(p.commByRate[5].comm)}</span>
-                    </div>
-                    <div class="flex justify-between text-[10px] pl-1.5 text-gray-600">
-                      <span>• 10% (ຍອດ ${fmt(p.commByRate[10].sales)}):</span>
-                      <span>${fmt(p.commByRate[10].comm)}</span>
-                    </div>
-                    ${p.name === 'ນີ່' ? `
-                    <div class="flex justify-between text-[10px] pl-1.5 text-yellow-700 font-semibold">
-                      <span>• 30% (ຍອດ ${fmt(p.commByRate[30].sales)}):</span>
-                      <span>${fmt(p.commByRate[30].comm)}</span>
-                    </div>` : ''}
-                    <div class="flex justify-between font-semibold border-t border-gray-200 mt-0.5 pt-0.5">
-                      <span>ລວມຄ່າເປີເຊັນທັງໝົດ:</span>
-                      <span>${fmt(p.commLAK)}</span>
-                    </div>
-                  </div>
-                  <div class="flex justify-between mt-1"><span>ຄະແນນ (${p.totalPoints}):</span><span>${fmt(p.pointValueLAK)}</span></div>
-                  <div class="flex justify-between"><span>OT / ເງິນຂະຫຍັນ:</span><span>${fmt(p.ot)}</span></div>
-                  <div class="flex justify-between"><span>ເງິນບໍ່ພັກວຽກ:</span><span>${fmt(p.noLeaveBonus)}</span></div>
-                </div>
-                <div>
-                  <div class="font-bold border-b mb-1 text-red-700">ລາຍຫັກ (Deductions)</div>
-                  <div class="flex justify-between"><span>ມາຊ້າ (${p.lateCount}):</span><span>${fmt(p.lateDed)}</span></div>
-                  <div class="flex justify-between"><span>ຂາດເກີນໂຄຕ້າ:</span><span>${fmt(p.absenceDed)}</span></div>
-                  <div class="flex justify-between"><span>ຫັກກິນເຂົ້າ:</span><span>${fmt(p.mealDed)}</span></div>
-                  <div class="flex justify-between"><span>ຫັກອື່ນໆ:</span><span>${fmt(p.otherDed)}</span></div>
-                  <div class="flex justify-between"><span>ເບີກລ່ວງໜ້າ:</span><span>${fmt(p.advance)}</span></div>
-                </div>
-              </div>
-              <div class="bg-gray-900 text-yellow-400 font-bold flex justify-between px-3 py-1.5 rounded mt-2 text-xs">
-                <span>ເງິນເດືອນສຸດທິ (Net Pay):</span>
-                <span>${fmt(p.net)} ກີບ</span>
-              </div>
-              <div class="grid grid-cols-2 gap-4 text-center text-[10px] mt-5 pt-2">
-                <div><div class="border-t border-gray-400 pt-1">ລາຍເຊັນຜູ້ຈ່າຍ</div></div>
-                <div><div class="border-t border-gray-400 pt-1">ລາຍເຊັນຜູ້ຮັບ</div></div>
-              </div>
-            </div>
-          `).join('')}
-        </div>
-      `;
-    }
-
-    /* SHEET 8: FILTER */
-    function viewFilter() {
-      const f = state.filters;
-      const rows = state.transactions.filter(t => {
-        if (f.start && t.date < f.start) return false;
-        if (f.end && t.date > f.end) return false;
-        if (f.type && t.type !== f.type) return false;
-        if (f.category && t.category !== f.category) return false;
-        if (f.channel && t.channel !== f.channel) return false;
-        if (f.currency && t.currency !== f.currency) return false;
-        if (f.search && !(`${t.desc} ${t.note}`.toLowerCase().includes(f.search.toLowerCase()))) return false;
-        return true;
-      });
-      const inc = rows.filter(r => r.type === 'ລາຍຮັບ').reduce((s, r) => s + toLAK(r.amount, r.currency), 0);
-      const exp = rows.filter(r => r.type === 'ລາຍຈ່າຍ').reduce((s, r) => s + toLAK(r.amount, r.currency), 0);
-
-      return `
-        <div class="bg-white p-2.5 rounded shadow-sm mb-2 grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-7 gap-1.5">
-          <input type="date" value="${f.start}" onchange="state.filters.start=this.value;render();" class="border rounded"/>
-          <input type="date" value="${f.end}" onchange="state.filters.end=this.value;render();" class="border rounded"/>
-          <select onchange="state.filters.type=this.value;render();" class="border rounded"><option value="">ທຸກປະເພດ</option><option ${f.type === 'ລາຍຮັບ' ? 'selected' : ''}>ລາຍຮັບ</option><option ${f.type === 'ລາຍຈ່າຍ' ? 'selected' : ''}>ລາຍຈ່າຍ</option></select>
-          <select onchange="state.filters.category=this.value;render();" class="border rounded"><option value="">ທຸກໝວດ</option><option>ບໍລິການ</option><option>ຄ່ານ້ຳປະປາ</option><option>ຄ່າໄຟຟ້າ</option><option>ຄ່າເຊົ່າຮ້ານ/ອຸປະກອນ/ອື່ນໆ</option></select>
-          <select onchange="state.filters.channel=this.value;render();" class="border rounded"><option value="">ທຸກຊ່ອງທາງ</option><option>ເງິນໂອນ</option><option>ເງິນສົດ</option></select>
-          <select onchange="state.filters.currency=this.value;render();" class="border rounded"><option value="">ທຸກສະກຸນ</option><option>LAK</option><option>THB</option></select>
-          <input type="text" placeholder="ຄົ້ນຫາ..." value="${f.search}" oninput="state.filters.search=this.value;render();" class="border rounded"/>
-        </div>
-
-        <div class="grid grid-cols-2 sm:grid-cols-4 gap-2 mb-2">
-          <div class="bg-white p-2 rounded shadow-sm border-l-4 border-gray-800"><div class="text-[10px] text-gray-500">ຈຳນວນລາຍການ</div><div class="font-bold">${rows.length}</div></div>
-          <div class="bg-white p-2 rounded shadow-sm border-l-4 border-green-500"><div class="text-[10px] text-gray-500">ລວມລາຍຮັບ (LAK)</div><div class="font-bold text-green-700">${fmt(inc)}</div></div>
-          <div class="bg-white p-2 rounded shadow-sm border-l-4 border-red-500"><div class="text-[10px] text-gray-500">ລວມລາຍຈ່າຍ (LAK)</div><div class="font-bold text-red-600">${fmt(exp)}</div></div>
-          <div class="bg-gray-900 text-yellow-400 p-2 rounded shadow-sm"><div class="text-[10px] text-gray-300">ສຸດທິ (LAK)</div><div class="font-bold">${fmt(inc - exp)}</div></div>
-        </div>
-
-        <div class="bg-white rounded shadow-sm overflow-x-auto">
-          <table class="w-full compact-table text-left">
-            <thead><tr><th>ວັນທີ</th><th>ປະເພດ</th><th>ໝວດໝູ່</th><th>ລາຍລະອຽດ</th><th>ຊ່ອງທາງ</th><th class="text-right">≈ LAK</th></tr></thead>
-            <tbody>
-              ${rows.map(r => `<tr><td>${r.date}</td><td>${r.type}</td><td>${r.category}</td><td>${r.desc}</td><td>${r.channel}</td><td class="text-right">${fmt(toLAK(r.amount, r.currency))}</td></tr>`).join('')}
-            </tbody>
-          </table>
-        </div>
-      `;
-    }
-
-    /* SHEET 9: UTILITIES */
-    function viewUtilities() {
-      const months = ['ມັງກອນ','ກຸມພາ','ມີນາ','ເມສາ','ພຶດສະພາ','ມິຖຸນາ','ກໍລະກົດ','ສິງຫາ','ກັນຍາ','ຕຸລາ','ພະຈິກ','ທັນວາ'];
-      const rows = months.map((m, i) => {
-        const mm = String(i + 1).padStart(2, '0');
-        const water = state.transactions.filter(t => t.date.startsWith(`2026-${mm}`) && t.category === 'ຄ່ານ້ຳປະປາ').reduce((s, t) => s + toLAK(t.amount, t.currency), 0);
-        const elec = state.transactions.filter(t => t.date.startsWith(`2026-${mm}`) && t.category === 'ຄ່າໄຟຟ້າ').reduce((s, t) => s + toLAK(t.amount, t.currency), 0);
-        return { m, water, elec, total: water + elec };
-      });
-      const yTotal = rows.reduce((s, r) => s + r.total, 0);
-
-      return `
-        <div class="grid grid-cols-1 lg:grid-cols-2 gap-3">
-          <div class="bg-white rounded shadow-sm overflow-x-auto">
-            <div class="bg-gray-900 text-yellow-400 px-3 py-1.5 font-semibold text-xs">ສົມທຽບຄ່ານ້ຳ-ໄຟ ປະຈຳເດືອນ (ປີ 2026)</div>
-            <table class="w-full compact-table text-left">
-              <thead><tr><th>ເດືອນ</th><th class="text-right">ຄ່ານ້ຳປະປາ</th><th class="text-right">ຄ່າໄຟຟ້າ</th><th class="text-right">ລວມ (ກີບ)</th></tr></thead>
-              <tbody>
-                ${rows.map(r => `<tr><td>${r.m}</td><td class="text-right">${fmt(r.water)}</td><td class="text-right">${fmt(r.elec)}</td><td class="text-right font-semibold">${fmt(r.total)}</td></tr>`).join('')}
-                <tr class="bg-yellow-50 font-bold"><td>ລວມທັງໝົດປີ 2026</td><td class="text-right">${fmt(rows.reduce((s, r) => s + r.water, 0))}</td><td class="text-right">${fmt(rows.reduce((s, r) => s + r.elec, 0))}</td><td class="text-right">${fmt(yTotal)}</td></tr>
-              </tbody>
-            </table>
-          </div>
-
-          <div class="bg-white rounded shadow-sm overflow-x-auto">
-            <div class="bg-gray-900 text-yellow-400 px-3 py-1.5 font-semibold text-xs">ສົມທຽບລາຍປີ (YoY: 2024–2030)</div>
-            <table class="w-full compact-table text-left">
-              <thead><tr><th>ປີ</th><th class="text-right">ລວມຄ່ານ້ຳ-ໄຟ (ກີບ)</th><th class="text-right">ສະເລ່ຍ/ເດືອນ</th></tr></thead>
-              <tbody>
-                ${[2024, 2025, 2026, 2027, 2028, 2029, 2030].map(y => {
-                  const val = y === 2026 ? yTotal : 0;
-                  return `<tr class="${y === 2026 ? 'bg-yellow-50 font-bold' : ''}"><td>${y}</td><td class="text-right">${fmt(val)}</td><td class="text-right">${fmt(val / 12)}</td></tr>`;
-                }).join('')}
-              </tbody>
-            </table>
-          </div>
-        </div>
-      `;
-    }
-
-    function exportCSV() {
-      const payroll = calcPayroll();
-      let csv = '\uFEFFຊື່,ຕຳແໜ່ງ,ມື້ມາວຽກ,ມື້ພັກວຽກ,ເງິນເດືອນພື້ນຖານ,ຄ່າເປີເຊັນລວມ,ຄະແນນ,ມູນຄ່າຄະແນນ,OT,ເງິນບໍ່ພັກ,ຫັກອື່ນໆ,ເບີກລ່ວງໜ້າ,ສຸດທິ\n';
-      payroll.forEach(p => {
-        csv += `"${p.name}","${p.role}",${p.workDays},${p.leaveDays},${p.baseSalary},${p.commLAK},${p.totalPoints},${p.pointValueLAK},${p.ot},${p.noLeaveBonus},${p.otherDed},${p.advance},${p.net}\n`;
-      });
-      const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
-      const a = document.createElement('a');
-      a.href = URL.createObjectURL(blob);
-      a.download = 'Trio_Beauty_Payroll_2026-12.csv';
-      a.click();
-      showToast('Export CSV ສຳເລັດ');
-    }
-
-    function resetData() {
-      localStorage.removeItem(STORAGE_KEY);
-      state = clone(DEFAULT_STATE);
-      saveState();
-      showToast('Reset ຂໍ້ມູນກັບເປັນຄ່າເລີ່ມຕົ້ນແລ້ວ');
-      render();
-    }
-
-    // Start app cleanly on load
-    window.addEventListener('DOMContentLoaded', render);
+    document.addEventListener('DOMContentLoaded', initApp);
   </script>
 </body>
 </html>
