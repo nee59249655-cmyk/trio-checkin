@@ -12,7 +12,6 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Lao:wght@300;400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet" />
-
   <script>
     tailwind.config = {
       theme: {
@@ -35,7 +34,6 @@
       }
     };
   </script>
-
   <style>
     * {
       -webkit-tap-highlight-color: transparent;
@@ -109,10 +107,8 @@
   </style>
 </head>
 <body class="flex justify-center">
-
   <!-- Mobile-First App Shell (max-width: 420px) -->
   <div id="app-shell" class="w-full max-w-[420px] min-h-screen bg-[#FAF7F2] sm:shadow-2xl sm:border-x sm:border-[#E8DFC9] flex flex-col relative pb-8">
-
     <!-- Sticky Header & Navigation Tabs -->
     <header class="sticky top-0 z-30 bg-white/95 border-b border-[#E8DFC9] px-3 pt-2.5 pb-2 backdrop-blur-md">
       <div class="flex items-center justify-between gap-2 mb-2">
@@ -132,7 +128,6 @@
           <span>ພ້ອມໃຊ້ງານ</span>
         </div>
       </div>
-
       <!-- 4 Compact Navigation Tabs -->
       <nav class="grid grid-cols-4 gap-1 bg-[#F2ECE0] p-0.5 rounded-xl border border-[#E5DBC5]">
         <button type="button" onclick="switchTab('checkin')" id="tab-btn-checkin" class="tab-btn flex items-center justify-center gap-1 py-1.5 px-1 rounded-lg text-[11px] font-semibold transition-all bg-white text-[#A8823A] shadow-sm border border-[#E8DFC9]">
@@ -141,21 +136,18 @@
           </svg>
           <span>ເຊັກອິນ</span>
         </button>
-
         <button type="button" onclick="switchTab('history')" id="tab-btn-history" class="tab-btn flex items-center justify-center gap-1 py-1.5 px-1 rounded-lg text-[11px] font-medium transition-all text-[#6E6459] hover:text-[#2C241B]">
           <svg class="w-3 h-3 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
             <path stroke-linecap="round" stroke-linejoin="round" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-6 9h6m-6 4h4" />
           </svg>
           <span>ປະຫວັດ</span>
         </button>
-
         <button type="button" onclick="switchTab('leave')" id="tab-btn-leave" class="tab-btn flex items-center justify-center gap-1 py-1.5 px-1 rounded-lg text-[11px] font-medium transition-all text-[#6E6459] hover:text-[#2C241B]">
           <svg class="w-3 h-3 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
             <path stroke-linecap="round" stroke-linejoin="round" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z" />
           </svg>
           <span>ລາພັກ</span>
         </button>
-
         <button type="button" onclick="switchTab('admin')" id="tab-btn-admin" class="tab-btn flex items-center justify-center gap-1 py-1.5 px-1 rounded-lg text-[11px] font-medium transition-all text-[#6E6459] hover:text-[#2C241B]">
           <svg class="w-3 h-3 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
             <path stroke-linecap="round" stroke-linejoin="round" d="M5 16L3 6l5.5 4L12 4l3.5 6L21 6l-2 10H5zm0 3h14" />
@@ -164,15 +156,12 @@
         </button>
       </nav>
     </header>
-
     <!-- Main Content -->
     <main class="px-2.5 pt-2.5 flex-1 space-y-2.5">
-
       <!-- ========================================= -->
       <!-- TAB 1: ເຊັກອິນ (Check-In / Out & Field)  -->
       <!-- ========================================= -->
       <section id="tab-checkin" class="space-y-2.5 animate-fade-in">
-
         <!-- Live Lao Date & Clock Card -->
         <div class="bg-white rounded-xl border border-[#E8DFC9] shadow-luxury px-3 py-2 flex items-center justify-between">
           <div>
@@ -183,10 +172,8 @@
             00:00:00
           </div>
         </div>
-
         <!-- Check-In Form Card with 6 Clearly Marked Steps -->
         <div class="bg-white rounded-xl border border-[#E8DFC9] shadow-luxury p-2.5 space-y-2.5">
-
           <!-- STEP 1: ເລືອກປະເພດ -->
           <div class="rounded-xl border border-[#E8DFC9] bg-[#FCFAF5] p-2 space-y-1.5">
             <div class="flex items-center justify-between gap-1">
@@ -200,14 +187,12 @@
                 </svg>
                 <span>ເຂົ້າວຽກ (In)</span>
               </button>
-
               <button id="btn-mode-out" type="button" onclick="setMode('out')" class="flex items-center justify-center gap-1.5 py-2 px-2 rounded-lg font-semibold text-[11px] transition-all bg-white text-[#5C5347] border border-[#DDD3BE] hover:bg-[#FAF7F2]">
                 <svg class="w-3.5 h-3.5 shrink-0" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
                   <path stroke-linecap="round" stroke-linejoin="round" d="M17 16l4-4m0 0l-4-4m4 4H7m6 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h4a3 3 0 013 3v1" />
                 </svg>
                 <span>ເລີກວຽກ (Out)</span>
               </button>
-
               <button id="btn-mode-field-in" type="button" onclick="setMode('field_in')" class="flex flex-col items-center justify-center py-1.5 px-1.5 rounded-lg font-semibold text-[10.5px] leading-tight transition-all bg-white text-[#2563EB] border border-[#BFDBFE] hover:bg-[#EFF6FF]">
                 <span class="flex items-center gap-1">
                   <svg class="w-3 h-3 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
@@ -217,7 +202,6 @@
                 </span>
                 <span id="field-quota-pill" class="text-[9px] font-medium mt-0.5 px-1.5 py-0.2 rounded-full bg-[#DBEAFE] text-[#1D4ED8]">0/1 ຄັ້ງ</span>
               </button>
-
               <button id="btn-mode-field-out" type="button" onclick="setMode('field_out')" class="flex items-center justify-center gap-1 py-1.5 px-1.5 rounded-lg font-semibold text-[10.5px] leading-tight transition-all bg-white text-[#4338CA] border border-[#C7D2FE] hover:bg-[#EEF2FF]">
                 <svg class="w-3 h-3 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
                   <path stroke-linecap="round" stroke-linejoin="round" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6" />
@@ -227,7 +211,6 @@
             </div>
             <p id="field-work-warning" class="hidden text-[10px] font-semibold text-[#DC2626] bg-[#FEF2F2] border border-[#FECACA] rounded-md px-2 py-1"></p>
           </div>
-
           <!-- STEP 2: ເລືອກພະນັກງານ -->
           <div class="rounded-xl border border-[#E8DFC9] bg-[#FCFAF5] p-2 space-y-1.5">
             <div class="flex items-center justify-between gap-1">
@@ -245,7 +228,6 @@
             <div id="staff-grid" class="grid grid-cols-4 gap-1.5"></div>
             <input type="file" id="avatar-file-input" accept="image/*" class="hidden" onchange="handleAvatarUpload(event)" />
           </div>
-
           <!-- STEP 3: ເລືອກກະເຮັດວຽກ -->
           <div class="rounded-xl border border-[#E8DFC9] bg-[#FCFAF5] p-2 space-y-1.5">
             <div class="flex items-center justify-between gap-1">
@@ -266,7 +248,6 @@
               ✓ ຕົງເວລາ (ຜ່ອນຜັນ 15 ນາທີ)
             </div>
           </div>
-
           <!-- STEP 4: ພິກັດ GPS ຮ້ານ -->
           <div class="rounded-xl border border-[#E8DFC9] bg-[#FCFAF5] p-2 space-y-1.5">
             <div class="flex items-center justify-between gap-1">
@@ -292,7 +273,6 @@
               ກຳລັງກວດສອບພິກັດ GPS...
             </div>
           </div>
-
           <!-- STEP 5: ໝາຍເຫດ / ສະຖານທີ່ -->
           <div id="step-5-box" class="rounded-xl border border-[#E8DFC9] bg-[#FCFAF5] p-2 space-y-1.5">
             <div class="flex items-center justify-between gap-1">
@@ -303,7 +283,6 @@
             </div>
             <input type="text" id="field-work-note" oninput="updateSubmitButtonState()" placeholder="ເຊັ່ນ: ຊື້ຂອງເຂົ້າຮ້ານ, ໄປທະນາຄານ, ໄປຫາລູກຄ້າ..." class="w-full text-[11px] px-2.5 py-1.5 rounded-lg border border-[#DDD3BE] bg-white text-[#2C241B] focus:outline-none focus:border-[#C5A059]" />
           </div>
-
           <!-- STEP 6: ຖ່າຍຮູບເຊວຟີ່ (ມີລາຍນ້ຳ) -->
           <div class="rounded-xl border border-[#E8DFC9] bg-[#FCFAF5] p-2 space-y-1.5">
             <div class="flex items-center justify-between gap-1">
@@ -316,7 +295,6 @@
               </div>
               <span id="badge-step-6" class="text-[9.5px] font-semibold px-1.5 py-0.5 rounded-full bg-[#FEF2F2] text-[#DC2626] border border-[#FECACA]">! ຍັງບໍ່ຄົບ</span>
             </div>
-
             <div class="flex items-center gap-2.5">
               <div class="w-20 h-20 rounded-xl bg-[#201C18] border border-[#3D352D] overflow-hidden flex flex-col items-center justify-center relative shrink-0">
                 <img id="selfie-preview" class="hidden w-full h-full object-cover cursor-pointer" onclick="openImageModal(this.src)" alt="Selfie preview" />
@@ -327,7 +305,6 @@
                   <span class="text-[9px]">ຮູບເຊວຟີ່</span>
                 </div>
               </div>
-
               <div class="flex-1">
                 <input type="file" id="native-camera-input" accept="image/*" capture="user" class="hidden" onchange="handleNativeCameraCapture(event)" />
                 <button type="button" onclick="openNativeCamera()" class="w-full flex items-center justify-center gap-1.5 py-3 px-3 rounded-lg gold-gradient-soft text-[#8B6A2A] border border-[#DFC78D] text-[12px] font-semibold hover:brightness-95 active:scale-[0.98] transition shadow-sm">
@@ -341,7 +318,6 @@
             </div>
             <canvas id="watermark-canvas" class="hidden"></canvas>
           </div>
-
           <!-- Compact Checklist Summary Bar -->
           <div id="checklist-summary-box" class="rounded-xl border border-[#E8DFC9] bg-[#FAF7F2] p-2 space-y-1.5">
             <div class="flex items-center justify-between">
@@ -351,7 +327,6 @@
             <div id="checklist-pills" class="grid grid-cols-3 gap-1 text-[9.5px] font-medium"></div>
             <div id="submit-validation-warning" class="hidden text-[10px] font-semibold text-[#DC2626] bg-[#FEF2F2] border border-[#FECACA] rounded-lg px-2 py-1 leading-snug"></div>
           </div>
-
           <!-- Submit Button -->
           <button type="button" id="btn-submit-checkin" onclick="submitAttendance()" class="w-full py-2.5 px-3 rounded-xl gold-gradient text-white font-semibold text-[13px] shadow-gold flex items-center justify-center gap-1.5 transition-all">
             <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
@@ -360,7 +335,6 @@
             <span id="submit-btn-text">ບັນທຶກການເຊັກອິນ</span>
           </button>
         </div>
-
         <!-- Today's Check-In Log (NO DELETE BUTTONS) -->
         <div class="bg-white rounded-xl border border-[#E8DFC9] shadow-luxury p-2.5">
           <div class="flex items-center justify-between mb-2">
@@ -375,7 +349,6 @@
           <div id="today-list" class="space-y-1.5"></div>
         </div>
       </section>
-
       <!-- ========================================= -->
       <!-- TAB 2: ປະຫວັດ (History & Reports)          -->
       <!-- ========================================= -->
@@ -385,7 +358,6 @@
             <h2 class="text-[12.5px] font-bold text-[#2C241B]">ປະຫວັດ &amp; ລາຍງານ</h2>
             <span class="text-[10px] text-[#7A6F62]">ຄົ້ນຫາ &amp; ສົ່ງອອກ</span>
           </div>
-
           <!-- Month & Staff Filters -->
           <div class="grid grid-cols-2 gap-1.5">
             <input type="month" id="history-month" onchange="renderHistory()" class="text-[11px] px-2 py-1.5 rounded-lg border border-[#DDD3BE] bg-[#FCFAF5] text-[#2C241B] focus:outline-none focus:border-[#C5A059]" />
@@ -397,7 +369,6 @@
               <option value="ໝູ">ໝູ</option>
             </select>
           </div>
-
           <!-- Export Buttons -->
           <div class="grid grid-cols-3 gap-1.5">
             <button type="button" onclick="syncToSheets('history')" class="flex items-center justify-center py-1.5 px-1.5 rounded-lg border border-[#D8BF85] bg-[#FBF7EC] text-[#A8823A] text-[10.5px] font-semibold hover:bg-[#F2E7CA] transition">
@@ -410,7 +381,6 @@
               PDF
             </button>
           </div>
-
           <!-- 6-Column KPI Strip -->
           <div class="grid grid-cols-6 gap-1">
             <div class="rounded-lg bg-[#FAF7F2] border border-[#E8DFC9] py-1.5 px-0.5 text-center">
@@ -438,12 +408,10 @@
               <div class="text-[8px] text-[#7A6F62]">ເກີນໂຄຕ້າ</div>
             </div>
           </div>
-
           <!-- History Record Cards (NO DELETE BUTTONS) -->
           <div id="history-list" class="space-y-1.5 pt-0.5"></div>
         </div>
       </section>
-
       <!-- ========================================= -->
       <!-- TAB 3: ລາພັກ (Leave Management)            -->
       <!-- ========================================= -->
@@ -453,10 +421,8 @@
             <h2 class="text-[12.5px] font-bold text-[#2C241B]">ໂຄຕ້າລາພັກ (4 ມື້/ເດືອນ)</h2>
             <input type="month" id="leave-month" onchange="renderLeave()" class="text-[10.5px] px-2 py-1 rounded-lg border border-[#DDD3BE] bg-[#FCFAF5] text-[#2C241B] focus:outline-none focus:border-[#C5A059]" />
           </div>
-
           <!-- 2x2 Staff Quota Grid -->
           <div id="leave-quota-grid" class="grid grid-cols-2 gap-1.5"></div>
-
           <!-- Leave Entry Form -->
           <div class="rounded-xl border border-[#E8DFC9] bg-[#FCFAF5] p-2.5 space-y-2">
             <h3 class="text-[11.5px] font-bold text-[#2C241B]">ບັນທຶກການລາພັກ</h3>
@@ -491,7 +457,6 @@
               ບັນທຶກການລາພັກ
             </button>
           </div>
-
           <!-- Monthly Leave List (NO DELETE BUTTONS) -->
           <div>
             <h3 class="text-[11.5px] font-bold text-[#2C241B] mb-1.5">ລາຍການລາພັກເດືອນນີ້</h3>
@@ -499,12 +464,10 @@
           </div>
         </div>
       </section>
-
       <!-- ========================================= -->
       <!-- TAB 4: ແອັດມິນ (Admin Dashboard)           -->
       <!-- ========================================= -->
       <section id="tab-admin" class="hidden space-y-2.5 animate-fade-in">
-
         <!-- PIN Lock Screen (NO PIN HINTS OR DISPLAY) -->
         <div id="admin-lock-screen" class="bg-white rounded-xl border border-[#E8DFC9] shadow-luxury p-4 text-center space-y-3">
           <div class="w-10 h-10 rounded-full bg-[#FBF4E1] border border-[#E6D19E] mx-auto flex items-center justify-center text-[#A8823A]">
@@ -538,17 +501,14 @@
           </div>
           <p id="pin-error" class="text-[11px] text-[#DC2626] h-4"></p>
         </div>
-
         <!-- Unlocked Admin Dashboard -->
         <div id="admin-dashboard" class="hidden space-y-2.5">
-
           <!-- 1. Monthly Summary Table (NO point deduction columns) -->
           <div class="bg-white rounded-xl border border-[#E8DFC9] shadow-luxury p-2.5 space-y-2">
             <div class="flex items-center justify-between gap-2">
               <h2 class="text-[12.5px] font-bold text-[#2C241B]">ສັງລວມປະຈຳເດືອນ</h2>
               <input type="month" id="admin-month" onchange="renderAdminReport()" class="text-[10.5px] px-2 py-1 rounded-lg border border-[#DDD3BE] bg-[#FCFAF5]" />
             </div>
-
             <!-- 2. Export Buttons -->
             <div class="grid grid-cols-3 gap-1.5">
               <button type="button" onclick="syncToSheets('admin')" class="flex items-center justify-center py-1.5 px-1.5 rounded-lg border border-[#D8BF85] bg-[#FBF7EC] text-[#A8823A] text-[10.5px] font-semibold hover:bg-[#F2E7CA] transition">
@@ -561,7 +521,6 @@
                 PDF
               </button>
             </div>
-
             <div class="overflow-x-auto rounded-lg border border-[#E8DFC9]">
               <table class="w-full text-[9.5px]">
                 <thead class="bg-[#FBF7EC] text-[#7A6F62] border-b border-[#E8DFC9]">
@@ -579,7 +538,6 @@
               </table>
             </div>
           </div>
-
           <!-- 3. Shop GPS Configuration Card -->
           <div class="bg-white rounded-xl border border-[#E8DFC9] shadow-luxury p-2.5 space-y-2">
             <div class="flex items-center gap-1">
@@ -612,7 +570,6 @@
               </button>
             </div>
           </div>
-
           <!-- 4. Google Sheets Webhook URL Config -->
           <div class="bg-white rounded-xl border border-[#E8DFC9] shadow-luxury p-2.5 space-y-1.5">
             <h3 class="text-[12px] font-bold text-[#2C241B]">Google Sheets Webhook URL</h3>
@@ -623,7 +580,6 @@
             </div>
             <a href="https://docs.google.com/spreadsheets/d/1Iiao2QNT8vH8eqxXsoj2dnLZ9Bk-H4e7IBnmurWjTgI/edit" target="_blank" class="block text-center text-[10.5px] font-semibold text-[#1B4332] underline pt-0.5">ເປີດ Google Sheet (Check In Staff)</a>
           </div>
-
           <!-- 5. Admin-Only Record Management & Delete -->
           <div class="bg-white rounded-xl border border-[#E8DFC9] shadow-luxury p-2.5 space-y-2">
             <h3 class="text-[12px] font-bold text-[#2C241B]">ຈັດການ &amp; ລຶບລາຍການ - ສະເພາະແອັດມິນ</h3>
@@ -636,7 +592,6 @@
               <div id="admin-leave-list" class="space-y-1.5 max-h-40 overflow-y-auto pr-0.5"></div>
             </div>
           </div>
-
           <!-- 6 & 7. Quick Actions & Lock Admin -->
           <div class="bg-white rounded-xl border border-[#E8DFC9] shadow-luxury p-2.5 space-y-2">
             <div class="grid grid-cols-2 gap-1.5">
@@ -653,9 +608,7 @@
           </div>
         </div>
       </section>
-
     </main>
-
     <!-- QR Scan Modal -->
     <div id="qr-modal" class="hidden fixed inset-0 z-50 bg-black/50 flex items-center justify-center p-4">
       <div class="bg-white rounded-2xl border border-[#E8DFC9] w-full max-w-[340px] p-4 space-y-3 shadow-2xl">
@@ -677,12 +630,10 @@
         </div>
       </div>
     </div>
-
     <!-- Image Preview Modal -->
     <div id="image-modal" class="hidden fixed inset-0 z-50 bg-black/75 flex items-center justify-center p-4" onclick="this.classList.add('hidden')">
       <img id="modal-img-src" src="" class="max-w-full max-h-[85vh] rounded-2xl border-2 border-[#C5A059] shadow-2xl" alt="Preview" />
     </div>
-
     <!-- Custom Confirm Modal -->
     <div id="confirm-modal" class="hidden fixed inset-0 z-50 bg-black/50 flex items-center justify-center p-4">
       <div class="bg-white rounded-2xl border border-[#E8DFC9] w-full max-w-[320px] p-4 space-y-3 shadow-2xl text-center">
@@ -693,14 +644,11 @@
         </div>
       </div>
     </div>
-
     <!-- Toast Notification -->
     <div id="toast" class="hidden fixed bottom-5 left-1/2 -translate-x-1/2 z-50 px-4 py-2 rounded-full bg-[#2C241B] text-white text-[11.5px] font-medium shadow-xl whitespace-nowrap">
       ບັນທຶກສຳເລັດ
     </div>
-
   </div>
-
   <!-- Print-Ready PDF Preview Area -->
   <div id="pdf-print-area" class="hidden fixed inset-0 z-50 bg-black/60 flex flex-col items-center justify-start overflow-y-auto p-3 sm:p-6">
     <div class="w-full max-w-[800px] bg-white rounded-2xl shadow-2xl border border-[#E8DFC9] p-5 sm:p-7 space-y-4">
@@ -721,7 +669,6 @@
       <div id="pdf-report-content" class="space-y-4 text-[#2C241B]"></div>
     </div>
   </div>
-
   <script>
     // ===========================
     // Constants & App State
@@ -739,7 +686,7 @@
       lng: 102.623635,
       radius: 30
     };
-
+    const DEFAULT_WEBHOOK_URL = 'https://script.google.com/macros/s/AKfycbzABXM6sH5haA2N2OycWJpWAMcnL99NbJTDg7Zkasx59HGETl6byUfVaSkMVNTTa91G/exec';
     const LS_KEYS = {
       ATTENDANCE: 'trio_attendance_v2',
       LEAVES: 'trio_leaves_v2',
@@ -747,10 +694,8 @@
       WEBHOOK: 'trio_webhook_v2',
       SHOP_GPS: 'trio_shop_gps_v7'
     };
-
     const LAO_DAYS = ['ວັນອາທິດ', 'ວັນຈັນ', 'ວັນອັງຄານ', 'ວັນພຸດ', 'ວັນພະຫັດ', 'ວັນສຸກ', 'ວັນເສົາ'];
     const LAO_MONTHS = ['ມັງກອນ', 'ກຸມພາ', 'ມີນາ', 'ເມສາ', 'ພຶດສະພາ', 'ມິຖຸນາ', 'ກໍລະກົດ', 'ສິງຫາ', 'ກັນຍາ', 'ຕຸລາ', 'ພະຈິກ', 'ທັນວາ'];
-
     let currentMode = 'in';
     let selectedStaff = 'ເປ້';
     let avatarTargetStaff = null;
@@ -760,7 +705,6 @@
     let pinBuffer = '';
     let adminUnlocked = false;
     let confirmCallback = null;
-
     // ===========================
     // Storage & Date Helpers
     // ===========================
@@ -772,7 +716,6 @@
         return fallback;
       }
     }
-
     function saveJSON(key, val) {
       try {
         localStorage.setItem(key, JSON.stringify(val));
@@ -780,7 +723,6 @@
         showToast('ບໍ່ສາມາດບັນທຶກຂໍ້ມູນໄດ້');
       }
     }
-
     function getShopGPS() {
       const saved = loadJSON(LS_KEYS.SHOP_GPS, null);
       if (saved && typeof saved.lat === 'number' && typeof saved.lng === 'number') {
@@ -792,7 +734,6 @@
       }
       return { ...DEFAULT_SHOP_GPS };
     }
-
     function getTodayISO() {
       const d = new Date();
       const y = d.getFullYear();
@@ -800,18 +741,15 @@
       const day = String(d.getDate()).padStart(2, '0');
       return `${y}-${m}-${day}`;
     }
-
     function getCurrentMonthISO() {
       return getTodayISO().slice(0, 7);
     }
-
     function formatTime(dateObj) {
       const h = String(dateObj.getHours()).padStart(2, '0');
       const m = String(dateObj.getMinutes()).padStart(2, '0');
       const s = String(dateObj.getSeconds()).padStart(2, '0');
       return `${h}:${m}:${s}`;
     }
-
     // ===========================
     // Mode & Timing Helpers
     // ===========================
@@ -824,7 +762,6 @@
         default: return mode;
       }
     }
-
     function getModeBadgeClass(mode) {
       switch (mode) {
         case 'in': return 'bg-[#ECFDF5] text-[#1B4332] border border-[#A7F3D0]';
@@ -834,12 +771,10 @@
         default: return 'bg-[#FBF4E1] text-[#A8823A] border border-[#E6D19E]';
       }
     }
-
     function getCheckInTiming(shiftNum, nowDate) {
       const shift = SHIFTS[shiftNum] || SHIFTS[1];
       const nowMin = nowDate.getHours() * 60 + nowDate.getMinutes();
       const diff = nowMin - shift.startMin;
-
       if (diff < 0) {
         const earlyMinutes = Math.abs(diff);
         return {
@@ -871,7 +806,6 @@
         barClass: 'bg-[#FEF2F2] border-[#FECACA] text-[#DC2626]'
       };
     }
-
     function updateClockAndTiming() {
       const now = new Date();
       const dateStr = `${LAO_DAYS[now.getDay()]}, ${now.getDate()} ${LAO_MONTHS[now.getMonth()]} ${now.getFullYear()}`;
@@ -879,7 +813,6 @@
       const clockEl = document.getElementById('live-clock');
       if (dateEl) dateEl.textContent = dateStr;
       if (clockEl) clockEl.textContent = formatTime(now);
-
       const bar = document.getElementById('shift-status-bar');
       if (bar) {
         const t = getCheckInTiming(selectedShift, now);
@@ -887,7 +820,6 @@
         bar.className = `px-2.5 py-1.5 rounded-lg border text-[10.5px] font-medium flex items-center gap-1 ${t.barClass}`;
       }
     }
-
     // ===========================
     // Navigation & Selection UI
     // ===========================
@@ -908,7 +840,6 @@
       if (tab === 'leave') renderLeave();
       if (tab === 'admin' && adminUnlocked) renderAdminReport();
     }
-
     function setMode(mode) {
       currentMode = mode;
       const styles = {
@@ -932,7 +863,6 @@
       updateFieldQuotaUI();
       updateSubmitButtonState();
     }
-
     function setShift(num) {
       selectedShift = num;
       const b1 = document.getElementById('btn-shift-1');
@@ -948,7 +878,6 @@
       updateClockAndTiming();
       updateSubmitButtonState();
     }
-
     function renderStaffGrid() {
       const avatars = loadJSON(LS_KEYS.AVATARS, {});
       const grid = document.getElementById('staff-grid');
@@ -977,14 +906,12 @@
         `;
       }).join('');
     }
-
     function selectStaff(name) {
       selectedStaff = name;
       renderStaffGrid();
       updateFieldQuotaUI();
       updateSubmitButtonState();
     }
-
     function triggerAvatarUpload(name) {
       avatarTargetStaff = name;
       const input = document.getElementById('avatar-file-input');
@@ -993,7 +920,6 @@
         input.click();
       }
     }
-
     function handleAvatarUpload(event) {
       const file = event.target.files?.[0];
       if (!file || !avatarTargetStaff) return;
@@ -1007,21 +933,17 @@
       };
       reader.readAsDataURL(file);
     }
-
     function openQRModal() {
       document.getElementById('qr-modal').classList.remove('hidden');
     }
-
     function closeQRModal() {
       document.getElementById('qr-modal').classList.add('hidden');
     }
-
     function selectStaffFromQR(name) {
       selectStaff(name);
       closeQRModal();
       showToast(`ເລືອກພະນັກງານ: ${name}`);
     }
-
     // ===========================
     // GPS Geofencing (Haversine)
     // ===========================
@@ -1037,13 +959,11 @@
       const c = 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a));
       return Math.round(R * c);
     }
-
     function updateGPSBadgeUI() {
       const shop = getShopGPS();
       const badge = document.getElementById('gps-radius-badge');
       if (badge) badge.textContent = `${shop.radius} ມ.`;
     }
-
     function checkGPS(showNotice) {
       const shop = getShopGPS();
       const statusEl = document.getElementById('gps-status-text');
@@ -1053,7 +973,6 @@
         statusEl.className = 'text-[10.5px] font-medium text-[#A8823A] bg-[#FBF7EC] border border-[#E6D19E] rounded-lg px-2 py-1.5 flex items-center gap-1';
       }
       updateSubmitButtonState();
-
       if (!navigator.geolocation) {
         gpsState = { ok: false, verified: false, checking: false, distance: null, lat: null, lng: null, reason: 'NO_GPS' };
         if (statusEl) {
@@ -1063,7 +982,6 @@
         updateSubmitButtonState();
         return;
       }
-
       navigator.geolocation.getCurrentPosition(
         pos => {
           const lat = pos.coords.latitude;
@@ -1095,7 +1013,6 @@
         { enableHighAccuracy: true, timeout: 10000, maximumAge: 0 }
       );
     }
-
     // ===========================
     // Field Work Quota & 6-Step Validation
     // ===========================
@@ -1107,7 +1024,6 @@
         fieldOutCount: list.filter(r => r.mode === 'field_out').length
       };
     }
-
     function updateFieldQuotaUI() {
       const { fieldInCount } = getTodayFieldWorkCounts(selectedStaff);
       const pill = document.getElementById('field-quota-pill');
@@ -1127,7 +1043,6 @@
         }
       }
     }
-
     function setStepBadge(id, ok) {
       const el = document.getElementById(id);
       if (!el) return;
@@ -1139,7 +1054,6 @@
         el.className = 'text-[9.5px] font-semibold px-1.5 py-0.5 rounded-full bg-[#FEF2F2] text-[#DC2626] border border-[#FECACA] shrink-0';
       }
     }
-
     function updateSubmitButtonState() {
       const shop = getShopGPS();
       const isFieldIn = currentMode === 'field_in';
@@ -1147,27 +1061,23 @@
       const isField = isFieldIn || isFieldOut;
       const noteVal = (document.getElementById('field-work-note')?.value || '').trim();
       const { fieldInCount } = getTodayFieldWorkCounts(selectedStaff);
-
       const step1Ok = !!currentMode && !(isFieldIn && fieldInCount >= 1);
       const step2Ok = !!selectedStaff && STAFF_LIST.includes(selectedStaff);
       const step3Ok = !!selectedShift && !!SHIFTS[selectedShift];
       const step4Ok = isField ? true : (gpsState.ok && gpsState.verified);
       const step5Ok = isFieldIn ? noteVal.length > 0 : true;
       const step6Ok = !!(currentSelfieDataUrl && currentSelfieDataUrl.trim());
-
       const reqTag = document.getElementById('step-5-req-tag');
       if (reqTag) {
         reqTag.textContent = isFieldIn ? '(ບັງຄັບສຳລັບວຽກນອກ)' : '(ບໍ່ບັງຄັບ)';
         reqTag.className = isFieldIn ? 'text-[9.5px] font-semibold text-[#DC2626]' : 'text-[9.5px] font-normal text-[#7A6F62]';
       }
-
       setStepBadge('badge-step-1', step1Ok);
       setStepBadge('badge-step-2', step2Ok);
       setStepBadge('badge-step-3', step3Ok);
       setStepBadge('badge-step-4', step4Ok);
       setStepBadge('badge-step-5', step5Ok);
       setStepBadge('badge-step-6', step6Ok);
-
       const checks = [
         { label: '1. ປະເພດ', ok: step1Ok },
         { label: '2. ພະນັກງານ', ok: step2Ok },
@@ -1177,7 +1087,6 @@
         { label: '6. ຮູບເຊວຟີ່', ok: step6Ok }
       ];
       const passedCount = checks.filter(c => c.ok).length;
-
       const countBadge = document.getElementById('checklist-count-badge');
       if (countBadge) {
         countBadge.textContent = `${passedCount}/6 ຈຸດ`;
@@ -1185,14 +1094,12 @@
           ? 'text-[9.5px] font-semibold px-1.5 py-0.5 rounded-full bg-[#ECFDF5] text-[#1B4332] border border-[#A7F3D0]'
           : 'text-[9.5px] font-semibold px-1.5 py-0.5 rounded-full bg-[#FEF2F2] text-[#DC2626] border border-[#FECACA]';
       }
-
       const pillsEl = document.getElementById('checklist-pills');
       if (pillsEl) {
         pillsEl.innerHTML = checks.map(c =>
           `<div class="px-1.5 py-0.5 rounded border text-center truncate ${c.ok ? 'bg-[#ECFDF5] text-[#1B4332] border-[#A7F3D0]' : 'bg-[#FEF2F2] text-[#DC2626] border-[#FECACA]'}">${c.ok ? '✓' : '!'} ${c.label}</div>`
         ).join('');
       }
-
       const missing = [];
       if (!step1Ok) missing.push('ໂຄຕ້າອອກວຽກນອກຄົບ 1/1 ຄັ້ງແລ້ວ');
       if (!step2Ok) missing.push('ຍັງບໍ່ໄດ້ເລືອກພະນັກງານ');
@@ -1200,11 +1107,9 @@
       if (!step4Ok) missing.push(`GPS ຢູ່ນອກລັດສະໝີ ${shop.radius} ມ. ຫຼື ຍັງບໍ່ໄດ້ເປີດ Location`);
       if (!step5Ok) missing.push('ຍັງບໍ່ໄດ້ລະບຸສະຖານທີ່/ເຫດຜົນອອກວຽກນອກ');
       if (!step6Ok) missing.push('ຍັງບໍ່ໄດ້ຖ່າຍຮູບເຊວຟີ່ຄັດຕິດ');
-
       const warnBox = document.getElementById('submit-validation-warning');
       const submitBtn = document.getElementById('btn-submit-checkin');
       const allOk = passedCount === 6;
-
       if (warnBox) {
         if (allOk) {
           warnBox.classList.add('hidden');
@@ -1220,7 +1125,6 @@
           : 'w-full py-2.5 px-3 rounded-xl gold-gradient text-white font-semibold text-[13px] flex items-center justify-center gap-1.5 transition-all opacity-50 cursor-not-allowed grayscale';
       }
     }
-
     // ===========================
     // Verified Monthly Statistics
     // ===========================
@@ -1228,7 +1132,6 @@
       const attList = loadJSON(LS_KEYS.ATTENDANCE, []).filter(r => r.date.startsWith(month));
       const leaveList = loadJSON(LS_KEYS.LEAVES, []).filter(l => l.date.startsWith(month));
       const targets = staffFilter === 'ALL' ? STAFF_LIST : [staffFilter];
-
       return targets.map(name => {
         const myAtt = attList.filter(r => r.staff === name);
         const myIn = myAtt.filter(r => r.mode === 'in');
@@ -1240,11 +1143,9 @@
         const lateCount = lateList.length;
         const lateMinutesTotal = lateList.reduce((sum, r) => sum + (Number(r.lateMinutes) || 0), 0);
         const fieldWorkCount = myAtt.filter(r => r.mode === 'field_in').length;
-
         const leaveDays = leaveList.filter(l => l.staff === name).length;
         const remainingQuota = Math.max(0, LEAVE_QUOTA - leaveDays);
         const excessLeave = Math.max(0, leaveDays - LEAVE_QUOTA);
-
         return {
           name,
           workdays,
@@ -1259,7 +1160,6 @@
         };
       });
     }
-
     // ===========================
     // Modals & Toast
     // ===========================
@@ -1268,7 +1168,6 @@
       document.getElementById('modal-img-src').src = src;
       document.getElementById('image-modal').classList.remove('hidden');
     }
-
     function openConfirm(msg, cb) {
       document.getElementById('confirm-message').textContent = msg;
       confirmCallback = cb;
@@ -1280,12 +1179,10 @@
       };
       document.getElementById('confirm-modal').classList.remove('hidden');
     }
-
     function closeConfirm() {
       confirmCallback = null;
       document.getElementById('confirm-modal').classList.add('hidden');
     }
-
     let toastTimer = null;
     function showToast(msg) {
       const el = document.getElementById('toast');
@@ -1295,7 +1192,6 @@
       clearTimeout(toastTimer);
       toastTimer = setTimeout(() => el.classList.add('hidden'), 2600);
     }
-
     // ===========================
     // Native Camera & Watermarked Selfie
     // ===========================
@@ -1306,29 +1202,24 @@
         input.click();
       }
     }
-
     function applyWatermarkAndSetPreview(sourceDrawable, width, height) {
       const canvas = document.getElementById('watermark-canvas');
       canvas.width = width;
       canvas.height = height;
       const ctx = canvas.getContext('2d');
       ctx.drawImage(sourceDrawable, 0, 0, width, height);
-
       const barH = Math.max(54, Math.floor(height * 0.17));
       ctx.fillStyle = 'rgba(44, 36, 27, 0.78)';
       ctx.fillRect(0, height - barH, width, barH);
-
       ctx.fillStyle = '#E8D199';
       ctx.font = `bold ${Math.max(12, Math.floor(width * 0.038))}px "Noto Sans Lao", sans-serif`;
       const now = new Date();
       const actionText = getModeLabel(currentMode);
       const gpsText = gpsState.distance != null ? `${gpsState.distance} ມ.` : 'GPS ນອກຮ້ານ';
       ctx.fillText(`TRIO BEAUTY • ${selectedStaff} (${actionText})`, 12, height - barH + 20);
-
       ctx.fillStyle = '#FFFFFF';
       ctx.font = `${Math.max(11, Math.floor(width * 0.032))}px "Noto Sans Lao", sans-serif`;
       ctx.fillText(`${getTodayISO()} ${formatTime(now)} • GPS: ${gpsText}`, 12, height - 12);
-
       currentSelfieDataUrl = canvas.toDataURL('image/jpeg', 0.85);
       const preview = document.getElementById('selfie-preview');
       preview.src = currentSelfieDataUrl;
@@ -1336,7 +1227,6 @@
       document.getElementById('selfie-placeholder').classList.add('hidden');
       updateSubmitButtonState();
     }
-
     function handleNativeCameraCapture(event) {
       const file = event.target.files?.[0];
       if (!file) return;
@@ -1363,7 +1253,6 @@
       };
       reader.readAsDataURL(file);
     }
-
     // ===========================
     // Submit Attendance & Today Log
     // ===========================
@@ -1374,7 +1263,6 @@
       const isField = isFieldIn || isFieldOut;
       const fieldNoteInput = document.getElementById('field-work-note');
       const fieldNote = fieldNoteInput ? fieldNoteInput.value.trim() : '';
-
       // Double-guard all 6 steps
       if (!currentMode) {
         showToast('ກະລຸນາເລືອກປະເພດກ່ອນບັນທຶກ');
@@ -1415,13 +1303,11 @@
         updateSubmitButtonState();
         return;
       }
-
       const now = new Date();
       let timingStatus = '';
       let timingLabel = '';
       let earlyMinutes = 0;
       let lateMinutes = 0;
-
       if (currentMode === 'in') {
         const t = getCheckInTiming(selectedShift, now);
         timingStatus = t.code;
@@ -1438,7 +1324,6 @@
         timingStatus = 'FIELD_OUT';
         timingLabel = 'ກັບຈາກວຽກນອກ';
       }
-
       const record = {
         id: Date.now(),
         date: getTodayISO(),
@@ -1458,23 +1343,19 @@
         lng: gpsState.lng,
         photo: currentSelfieDataUrl
       };
-
       const list = loadJSON(LS_KEYS.ATTENDANCE, []);
       list.unshift(record);
       saveJSON(LS_KEYS.ATTENDANCE, list);
-
       // Reset note & selfie after successful save
       if (fieldNoteInput) fieldNoteInput.value = '';
       currentSelfieDataUrl = '';
       document.getElementById('selfie-preview').classList.add('hidden');
       document.getElementById('selfie-placeholder').classList.remove('hidden');
-
       updateFieldQuotaUI();
       updateSubmitButtonState();
       renderTodayList();
       showToast(`ບັນທຶກ ${getModeLabel(record.mode)} ສຳເລັດ: ${record.staff}`);
     }
-
     function renderAttendanceCard(r) {
       const gpsText = r.gpsDistance != null ? `GPS ${r.gpsDistance} ມ.` : 'GPS ນອກຮ້ານ';
       return `
@@ -1499,7 +1380,6 @@
         </div>
       `;
     }
-
     function renderTodayList() {
       const today = getTodayISO();
       const list = loadJSON(LS_KEYS.ATTENDANCE, []).filter(r => r.date === today);
@@ -1509,7 +1389,6 @@
         ? list.map(renderAttendanceCard).join('')
         : `<div class="text-[11px] text-[#9E9488] text-center py-4">ຍັງບໍ່ມີລາຍການເຊັກອິນໃນມື້ນີ້</div>`;
     }
-
     // ===========================
     // Tab 2: History & Reports
     // ===========================
@@ -1517,7 +1396,6 @@
       const month = document.getElementById('history-month').value || getCurrentMonthISO();
       const staffFilter = document.getElementById('history-staff').value || 'ALL';
       const statsArr = computeStaffStats(month, staffFilter);
-
       const totals = statsArr.reduce((acc, s) => ({
         workdays: acc.workdays + s.workdays,
         earlyCount: acc.earlyCount + s.earlyCount,
@@ -1526,14 +1404,12 @@
         fieldWorkCount: acc.fieldWorkCount + s.fieldWorkCount,
         excessLeave: acc.excessLeave + s.excessLeave
       }), { workdays: 0, earlyCount: 0, lateCount: 0, leaveDays: 0, fieldWorkCount: 0, excessLeave: 0 });
-
       document.getElementById('kpi-workdays').textContent = totals.workdays;
       document.getElementById('kpi-early').textContent = totals.earlyCount;
       document.getElementById('kpi-late').textContent = totals.lateCount;
       document.getElementById('kpi-leave').textContent = totals.leaveDays;
       document.getElementById('kpi-field').textContent = totals.fieldWorkCount;
       document.getElementById('kpi-excess').textContent = totals.excessLeave;
-
       const list = loadJSON(LS_KEYS.ATTENDANCE, []).filter(r =>
         r.date.startsWith(month) && (staffFilter === 'ALL' || r.staff === staffFilter)
       );
@@ -1542,14 +1418,12 @@
         ? list.map(renderAttendanceCard).join('')
         : `<div class="text-[11px] text-[#9E9488] text-center py-4">ບໍ່ພົບຂໍ້ມູນປະຫວັດໃນເງື່ອນໄຂທີ່ເລືອກ</div>`;
     }
-
     // ===========================
     // Tab 3: Leave Management
     // ===========================
     function renderLeave() {
       const month = document.getElementById('leave-month').value || getCurrentMonthISO();
       const statsArr = computeStaffStats(month, 'ALL');
-
       const grid = document.getElementById('leave-quota-grid');
       grid.innerHTML = statsArr.map(s => {
         const pct = Math.min(100, Math.round((s.leaveDays / LEAVE_QUOTA) * 100));
@@ -1569,7 +1443,6 @@
           </div>
         `;
       }).join('');
-
       const leaves = loadJSON(LS_KEYS.LEAVES, []).filter(l => l.date.startsWith(month));
       const listEl = document.getElementById('leave-list');
       listEl.innerHTML = leaves.length
@@ -1584,18 +1457,15 @@
           `).join('')
         : `<div class="text-[11px] text-[#9E9488] text-center py-3">ບໍ່ມີລາຍການລາພັກໃນເດືອນນີ້</div>`;
     }
-
     function addLeaveRecord() {
       const staff = document.getElementById('leave-staff').value;
       const date = document.getElementById('leave-date').value;
       const type = document.getElementById('leave-type').value;
       const note = document.getElementById('leave-note').value.trim();
-
       if (!date) {
         showToast('ກະລຸນາເລືອກວັນທີລາ');
         return;
       }
-
       const list = loadJSON(LS_KEYS.LEAVES, []);
       list.unshift({ id: Date.now(), staff, date, type, note });
       saveJSON(LS_KEYS.LEAVES, list);
@@ -1603,7 +1473,6 @@
       renderLeave();
       showToast(`ບັນທຶກການລາພັກສຳເລັດ: ${staff}`);
     }
-
     // ===========================
     // Tab 4: Admin PIN & Dashboard
     // ===========================
@@ -1617,20 +1486,18 @@
         }
       });
     }
-
     function pressPin(digit) {
       if (pinBuffer.length >= 4) return;
       pinBuffer += digit;
       document.getElementById('pin-error').textContent = '';
       updatePinDots();
-
       if (pinBuffer.length === 4) {
         if (pinBuffer === ADMIN_PIN) {
           adminUnlocked = true;
           document.getElementById('admin-lock-screen').classList.add('hidden');
           document.getElementById('admin-dashboard').classList.remove('hidden');
           loadShopGPSInputs();
-          document.getElementById('webhook-url').value = localStorage.getItem(LS_KEYS.WEBHOOK) || 'https://script.google.com/macros/s/AKfycbzABXM6sH5haA2N2OycWJpWAMcnL99NbJTDg7Zkasx59HGETl6byUfVaSkMVNTTa91G/exec';
+          document.getElementById('webhook-url').value = localStorage.getItem(LS_KEYS.WEBHOOK) || DEFAULT_WEBHOOK_URL;
           renderAdminReport();
           showToast('ເຂົ້າສູ່ລະບົບແອັດມິນສຳເລັດ');
         } else {
@@ -1642,18 +1509,15 @@
         }
       }
     }
-
     function clearPin() {
       pinBuffer = '';
       document.getElementById('pin-error').textContent = '';
       updatePinDots();
     }
-
     function backspacePin() {
       pinBuffer = pinBuffer.slice(0, -1);
       updatePinDots();
     }
-
     function lockAdmin() {
       adminUnlocked = false;
       pinBuffer = '';
@@ -1662,14 +1526,12 @@
       document.getElementById('admin-lock-screen').classList.remove('hidden');
       showToast('ລັອກໜ້າແອັດມິນແລ້ວ');
     }
-
     function loadShopGPSInputs() {
       const shop = getShopGPS();
       document.getElementById('admin-gps-lat').value = shop.lat;
       document.getElementById('admin-gps-lng').value = shop.lng;
       document.getElementById('admin-gps-radius').value = shop.radius;
     }
-
     function saveShopGPS() {
       if (!adminUnlocked) return;
       const lat = parseFloat(document.getElementById('admin-gps-lat').value);
@@ -1684,7 +1546,6 @@
       checkGPS(false);
       showToast(`ບັນທຶກພິກັດຮ້ານສຳເລັດ (ລັດສະໝີ ${radius} ມ.)`);
     }
-
     function useCurrentLocationAsShop() {
       if (!adminUnlocked || !navigator.geolocation) {
         showToast('ອຸປະກອນບໍ່ຮອງຮັບ GPS');
@@ -1701,12 +1562,10 @@
         { enableHighAccuracy: true, timeout: 8000 }
       );
     }
-
     function renderAdminReport() {
       if (!adminUnlocked) return;
       const month = document.getElementById('admin-month').value || getCurrentMonthISO();
       const statsArr = computeStaffStats(month, 'ALL');
-
       const tbody = document.getElementById('admin-report-tbody');
       tbody.innerHTML = statsArr.map(s => `
         <tr>
@@ -1719,7 +1578,6 @@
           <td class="py-1.5 px-1 text-center font-semibold ${s.excessLeave > 0 ? 'text-[#DC2626]' : 'text-[#7A6F62]'}">${s.excessLeave}</td>
         </tr>
       `).join('');
-
       const attList = loadJSON(LS_KEYS.ATTENDANCE, []).filter(r => r.date.startsWith(month));
       const attEl = document.getElementById('admin-attendance-list');
       attEl.innerHTML = attList.length
@@ -1732,7 +1590,6 @@
             </div>
           `).join('')
         : `<div class="text-[10.5px] text-[#9E9488] text-center py-2">ບໍ່ມີລາຍການ</div>`;
-
       const leaveList = loadJSON(LS_KEYS.LEAVES, []).filter(l => l.date.startsWith(month));
       const leaveEl = document.getElementById('admin-leave-list');
       leaveEl.innerHTML = leaveList.length
@@ -1746,7 +1603,6 @@
           `).join('')
         : `<div class="text-[10.5px] text-[#9E9488] text-center py-2">ບໍ່ມີລາຍການ</div>`;
     }
-
     function deleteAttendance(id) {
       if (!adminUnlocked) return;
       openConfirm('ຕ້ອງການລຶບລາຍການເຊັກອິນນີ້ບໍ່?', () => {
@@ -1760,7 +1616,6 @@
         showToast('ລຶບລາຍການເຊັກອິນແລ້ວ');
       });
     }
-
     function deleteLeave(id) {
       if (!adminUnlocked) return;
       openConfirm('ຕ້ອງການລຶບລາຍການລາພັກນີ້ບໍ່?', () => {
@@ -1771,14 +1626,12 @@
         showToast('ລຶບລາຍການລາພັກແລ້ວ');
       });
     }
-
     function saveWebhook() {
       if (!adminUnlocked) return;
       const url = document.getElementById('webhook-url').value.trim();
       localStorage.setItem(LS_KEYS.WEBHOOK, url);
       showToast('ບັນທຶກ Google Sheets URL ສຳເລັດ');
     }
-
     function loadSampleData() {
       if (!adminUnlocked) return;
       const month = getCurrentMonthISO();
@@ -1803,7 +1656,6 @@
       renderAdminReport();
       showToast('ໂຫຼດຂໍ້ມູນຕົວຢ່າງສຳເລັດ');
     }
-
     function askResetData() {
       if (!adminUnlocked) return;
       openConfirm('ຕ້ອງການຣີເຊັດຂໍ້ມູນເຊັກອິນ ແລະ ລາພັກທັງໝົດບໍ່?', () => {
@@ -1818,9 +1670,8 @@
         showToast('ຣີເຊັດຂໍ້ມູນທັງໝົດແລ້ວ');
       });
     }
-
     // ===========================
-    // Exports: CSV / Sheets / Excel / PDF
+    // Exports & Two-Way Google Sheets Sync
     // ===========================
     function getExportContext(source) {
       const month = source === 'admin'
@@ -1838,7 +1689,6 @@
       const summary = computeStaffStats(month, staffFilter);
       return { month, staffFilter, attendance, leaves, summary };
     }
-
     function downloadCSV(ctx) {
       const headers = ['ວັນທີ', 'ເວລາ', 'ພະນັກງານ', 'ປະເພດ', 'ກະ', 'ສະຖານະ', 'ມາກ່ອນ (ນາທີ)', 'ມາຊ້າ (ນາທີ)', 'ໝາຍເຫດ/ສະຖານທີ່', 'ໄລຍະ GPS (ມ.)'];
       const rows = ctx.attendance.map(r => [
@@ -1863,10 +1713,9 @@
       URL.revokeObjectURL(url);
       showToast('ດາວໂຫຼດ CSV (UTF-8 BOM) ສຳເລັດ');
     }
-
     async function syncToSheets(source) {
       const ctx = getExportContext(source);
-      const webhookUrl = (localStorage.getItem(LS_KEYS.WEBHOOK) || 'https://script.google.com/macros/s/AKfycbzABXM6sH5haA2N2OycWJpWAMcnL99NbJTDg7Zkasx59HGETl6byUfVaSkMVNTTa91G/exec').trim();
+      const webhookUrl = (localStorage.getItem(LS_KEYS.WEBHOOK) || DEFAULT_WEBHOOK_URL).trim();
       if (!webhookUrl) {
         downloadCSV(ctx);
         return;
@@ -1884,7 +1733,69 @@
         downloadCSV(ctx);
       }
     }
-
+    async function pullFromSheet() {
+      const webhookUrl = (localStorage.getItem(LS_KEYS.WEBHOOK) || DEFAULT_WEBHOOK_URL).trim();
+      if (!webhookUrl) return;
+      try {
+        const [attRes, leaveRes] = await Promise.all([
+          fetch(`${webhookUrl}?sheet=Checkins`),
+          fetch(`${webhookUrl}?sheet=Leaves`)
+        ]);
+        const attJson = await attRes.json();
+        const leaveJson = await leaveRes.json();
+        if (attJson.status === 'success' && Array.isArray(attJson.rows) && attJson.rows.length > 1) {
+          const [headers, ...rows] = attJson.rows;
+          const localAtt = loadJSON(LS_KEYS.ATTENDANCE, []);
+          const localPhotoMap = new Map(localAtt.map(r => [String(r.id), r.photo || '']));
+          const remoteAtt = rows.map(row => {
+            const obj = {};
+            headers.forEach((h, i) => { obj[h] = row[i]; });
+            const id = Number(obj.id) || Date.now() + Math.random();
+            return {
+              id,
+              date: String(obj.date || ''),
+              time: String(obj.time || ''),
+              staff: String(obj.staff || ''),
+              mode: String(obj.mode || 'in'),
+              shift: Number(obj.shift) || 1,
+              shiftLabel: String(obj.shiftLabel || ''),
+              timingStatus: String(obj.timingStatus || ''),
+              timingLabel: String(obj.timingLabel || ''),
+              earlyMinutes: Number(obj.earlyMinutes) || 0,
+              lateMinutes: Number(obj.lateMinutes) || 0,
+              fieldNote: String(obj.fieldNote || ''),
+              gpsDistance: obj.gpsDistance === '' || obj.gpsDistance == null ? null : Number(obj.gpsDistance),
+              gpsOk: obj.gpsOk === true || String(obj.gpsOk).toLowerCase() === 'true',
+              photo: localPhotoMap.get(String(id)) || ''
+            };
+          }).filter(r => r.date && r.staff);
+          saveJSON(LS_KEYS.ATTENDANCE, remoteAtt);
+        }
+        if (leaveJson.status === 'success' && Array.isArray(leaveJson.rows) && leaveJson.rows.length > 1) {
+          const [headers, ...rows] = leaveJson.rows;
+          const remoteLeaves = rows.map(row => {
+            const obj = {};
+            headers.forEach((h, i) => { obj[h] = row[i]; });
+            return {
+              id: Number(obj.id) || Date.now() + Math.random(),
+              staff: String(obj.staff || ''),
+              date: String(obj.date || ''),
+              type: String(obj.type || ''),
+              note: String(obj.note || '')
+            };
+          }).filter(l => l.date && l.staff);
+          saveJSON(LS_KEYS.LEAVES, remoteLeaves);
+        }
+        updateFieldQuotaUI();
+        updateSubmitButtonState();
+        renderTodayList();
+        renderHistory();
+        renderLeave();
+        if (adminUnlocked) renderAdminReport();
+      } catch (e) {
+        // Silent fallback if offline or sheet not yet initialized
+      }
+    }
     function exportExcelWorkbook(source) {
       if (typeof XLSX === 'undefined') {
         showToast('ບໍ່ພົບ SheetJS ກະລຸນາກວດອິນເຕີເນັດ');
@@ -1892,7 +1803,6 @@
       }
       const ctx = getExportContext(source);
       const wb = XLSX.utils.book_new();
-
       const attRows = ctx.attendance.map(r => ({
         'ວັນທີ': r.date,
         'ເວລາ': r.time,
@@ -1906,7 +1816,6 @@
         'ໄລຍະ GPS (ມ.)': r.gpsDistance != null ? r.gpsDistance : 'GPS ນອກຮ້ານ'
       }));
       XLSX.utils.book_append_sheet(wb, XLSX.utils.json_to_sheet(attRows), 'ປະຫວັດເຊັກອິນ');
-
       const leaveRows = ctx.leaves.map(l => ({
         'ວັນທີລາ': l.date,
         'ພະນັກງານ': l.staff,
@@ -1914,7 +1823,6 @@
         'ໝາຍເຫດ': l.note || ''
       }));
       XLSX.utils.book_append_sheet(wb, XLSX.utils.json_to_sheet(leaveRows), 'ລາຍການລາພັກ');
-
       const summaryRows = ctx.summary.map(s => ({
         'ພະນັກງານ': s.name,
         'ມາວຽກ': s.workdays,
@@ -1927,11 +1835,9 @@
         'ລາເກີນ 4 ມື້': s.excessLeave
       }));
       XLSX.utils.book_append_sheet(wb, XLSX.utils.json_to_sheet(summaryRows), 'ສັງລວມປະຈຳເດືອນ');
-
       XLSX.writeFile(wb, `trio-beauty-report-${ctx.month}.xlsx`);
       showToast('ສົ່ງອອກໄຟລ໌ Excel (.xlsx) ສຳເລັດ');
     }
-
     function openPDFPreview(source) {
       const ctx = getExportContext(source);
       const html = `
@@ -1997,11 +1903,9 @@
       document.getElementById('pdf-report-content').innerHTML = html;
       document.getElementById('pdf-print-area').classList.remove('hidden');
     }
-
     function closePDFPreview() {
       document.getElementById('pdf-print-area').classList.add('hidden');
     }
-
     // ===========================
     // Initialization
     // ===========================
@@ -2012,7 +1916,6 @@
       document.getElementById('leave-month').value = month;
       document.getElementById('admin-month').value = month;
       document.getElementById('leave-date').value = today;
-
       renderStaffGrid();
       updateFieldQuotaUI();
       updateClockAndTiming();
@@ -2023,8 +1926,8 @@
       renderTodayList();
       renderHistory();
       renderLeave();
+      pullFromSheet();
     }
-
     document.addEventListener('DOMContentLoaded', initApp);
   </script>
 </body>
